@@ -58,3 +58,6 @@ scripts/.avexchange-bot-last-check.json
 
 # local Claude Code / IDE config
 .claude/
+
+# candidate-review dry-run output
+scripts/candidate-review/runs/

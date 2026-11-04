@@ -36,6 +36,7 @@ const candidate: CandidateRow = {
   listing_count: 3,
   merged_with_component_id: null,
   quality_score: null,
+  review_evidence: null,
   review_notes: null,
   reviewed_at: null,
   reviewed_by: null,

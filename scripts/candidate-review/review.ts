@@ -1,0 +1,450 @@
+/**
+ * Candidate-review CLI. The AI proposes verdicts; this code decides and writes.
+ *
+ *   rules   [--dry-run] [--limit N] [--run-dir DIR]
+ *   next    --limit N
+ *   apply   <verdict.json> [--dry-run] [--run-dir DIR]
+ *   report  <run-dir>
+ *   invalidate
+ *
+ * Exit codes: 0 ok, 1 error, 2 RACE (a candidate changed under us; stop the run).
+ */
+import './db' // loads env first (db.ts imports ../eval/load-env before anything else)
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs'
+import { join, basename } from 'path'
+import type { Json } from '@/types/supabase'
+import { CATEGORY } from '@/lib/component-categories'
+import { normalizeName } from '@/lib/candidate-review/normalize'
+import { checkCandidateRules, findExactDuplicate, type CatalogEntry } from '@/lib/candidate-review/rules'
+import { createPageFetcher, type PageResult } from '@/lib/candidate-review/fetch-page'
+import { modelAppearsOnPage } from '@/lib/candidate-review/value-check'
+import { parseAiVerdict, type AiVerdict } from '@/lib/candidate-review/verdict'
+import {
+  decideOutcome,
+  isTrustedIdentityHost,
+  outcomeForInvalidAi,
+  type GateOutcome,
+} from '@/lib/candidate-review/gate'
+import {
+  buildComponentInsert,
+  insertComponentFromCandidate,
+  type CandidateRow,
+} from '@/lib/candidate-review/insert-component'
+import { buildApprovalOverrides } from '@/lib/candidate-review/approval'
+import { getCandidate, getClient, listPending, loadCatalog, writeVerdict } from './db'
+
+const BOT = 'candidate-review-bot'
+const VERSION = 'v1'
+const RUNS_DIR = join(__dirname, 'runs')
+const RULES_FILE = 'rules.json'
+
+class RaceError extends Error {}
+
+// ---------------------------------------------------------------------------
+// args
+// ---------------------------------------------------------------------------
+
+type Args = { positional: string[]; dryRun: boolean; limit?: number; runDir?: string }
+
+function parseArgs(argv: string[]): Args {
+  const out: Args = { positional: [], dryRun: false }
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (a === '--dry-run') out.dryRun = true
+    else if (a === '--limit') {
+      const n = Number(argv[++i])
+      if (!Number.isInteger(n) || n < 1) throw new Error('--limit needs a positive integer')
+      out.limit = n
+    } else if (a === '--run-dir') {
+      const d = argv[++i]
+      if (!d) throw new Error('--run-dir needs a directory')
+      out.runDir = d
+    } else if (a.startsWith('--')) throw new Error(`unknown flag ${a}`)
+    else out.positional.push(a)
+  }
+  return out
+}
+
+function resolveRunDir(args: Args): string {
+  const dir = args.runDir ?? join(RUNS_DIR, new Date().toISOString().replace(/:/g, '-'))
+  mkdirSync(dir, { recursive: true })
+  return dir
+}
+
+// ---------------------------------------------------------------------------
+// shared helpers
+// ---------------------------------------------------------------------------
+
+const wwwStripped = (url: string): string | null => {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, '')
+  } catch {
+    return null
+  }
+}
+
+/** Catalog rows of the candidate's brand or the AI-corrected brand (spelling-insensitive). */
+function sameBrand(catalog: CatalogEntry[], ...brands: string[]): CatalogEntry[] {
+  const keys = new Set(brands.map(normalizeName).filter(Boolean))
+  return catalog.filter((c) => keys.has(normalizeName(c.brand)))
+}
+
+function manufacturerHostsOf(rows: CatalogEntry[]): string[] {
+  const hosts = rows.map((r) => (r.manufacturer_url ? wwwStripped(r.manufacturer_url) : null))
+  return [...new Set(hosts.filter((h): h is string => h !== null))]
+}
+
+const noteLine = (status: string, detail: string) => `${BOT} ${VERSION}: ${status}${detail}`
+
+// ---------------------------------------------------------------------------
+// rules
+// ---------------------------------------------------------------------------
+
+type RulesEntry = {
+  id: string
+  brand: string
+  model: string
+  reasons: string[]
+  status: 'merged' | 'rejected' | 'survivor'
+  duplicateOf: string | null
+}
+
+async function cmdRules(args: Args): Promise<void> {
+  const [catalog, pending] = await Promise.all([loadCatalog(), listPending(args.limit)])
+  const entries: RulesEntry[] = []
+  let skipped = 0
+
+  for (const c of pending) {
+    const { reasons, duplicateOf } = checkCandidateRules(c, catalog)
+    // Ruling R11: a duplicate merges; any other reason rejects; none leaves the row alone.
+    const status: RulesEntry['status'] = reasons.includes('duplicate') && duplicateOf
+      ? 'merged'
+      : reasons.length > 0
+        ? 'rejected'
+        : 'survivor'
+    entries.push({
+      id: c.id,
+      brand: c.brand,
+      model: c.model,
+      reasons,
+      status,
+      duplicateOf: status === 'merged' ? duplicateOf!.id : null,
+    })
+    if (status === 'survivor' || args.dryRun) continue
+
+    const evidence: Json = { pipeline_version: VERSION, stage: 'rules', reasons }
+    const ok = await writeVerdict(c.id, {
+      status,
+      merged_with_component_id: status === 'merged' ? duplicateOf!.id : null,
+      review_evidence: evidence,
+      review_notes: noteLine(`rules ${status}`, ` (${reasons.join(', ')})`),
+      reviewed_at: new Date().toISOString(),
+      reviewed_by: BOT,
+    })
+    if (!ok) {
+      skipped++
+      console.log(`skip ${c.id} not pending`)
+    }
+  }
+
+  const count = (s: RulesEntry['status']) => entries.filter((e) => e.status === s).length
+  console.log(`rules: ${count('rejected')} rejected, ${count('merged')} merged, ${count('survivor')} survivors`)
+  if (skipped) console.log(`rules: ${skipped} skipped (no longer pending)`)
+
+  if (args.dryRun) {
+    const dir = resolveRunDir(args)
+    writeFileSync(join(dir, RULES_FILE), JSON.stringify(entries, null, 2))
+    console.log(`dry run: wrote ${join(dir, RULES_FILE)}`)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// next
+// ---------------------------------------------------------------------------
+
+async function cmdNext(args: Args): Promise<void> {
+  if (!args.limit) throw new Error('next needs --limit N')
+  const [catalog, pending] = await Promise.all([loadCatalog(), listPending(args.limit)])
+  const categories = Object.values(CATEGORY)
+  const batch = pending.map((candidate) => ({
+    candidate,
+    sameBrandCatalog: sameBrand(catalog, candidate.brand),
+    categories,
+  }))
+  console.log(JSON.stringify(batch, null, 2))
+}
+
+// ---------------------------------------------------------------------------
+// apply
+// ---------------------------------------------------------------------------
+
+type VerdictFile = { candidate_id: string; raw: string }
+
+function readVerdictFile(path: string): VerdictFile {
+  const data: unknown = JSON.parse(readFileSync(path, 'utf8'))
+  const d = data as Record<string, unknown> | null
+  if (!d || typeof d.candidate_id !== 'string' || typeof d.raw !== 'string') {
+    throw new Error(`${path} must be {"candidate_id": string, "raw": string}`)
+  }
+  return { candidate_id: d.candidate_id, raw: d.raw }
+}
+
+async function cmdApply(args: Args): Promise<void> {
+  const file = args.positional[0]
+  if (!file) throw new Error('apply needs <verdict-file>')
+  const { candidate_id, raw } = readVerdictFile(file)
+
+  const candidate = await getCandidate(candidate_id)
+  if (!candidate) throw new Error(`candidate ${candidate_id} not found`)
+  if (candidate.status !== 'pending') {
+    console.log(`skip ${candidate_id} not pending`)
+    return
+  }
+
+  const runDir = args.dryRun ? resolveRunDir(args) : null
+  const runId = args.runDir ? basename(args.runDir) : new Date().toISOString().replace(/:/g, '-')
+
+  const parsed = parseAiVerdict(raw)
+  const ai: AiVerdict | null = parsed.ok ? parsed.verdict : null
+  const brand = ai?.brand ?? candidate.brand
+  const model = ai?.model ?? candidate.model
+
+  const catalog = await loadCatalog()
+  const brandRows = sameBrand(catalog, candidate.brand, ...(ai ? [ai.brand] : []))
+  const manufacturerHosts = manufacturerHostsOf(brandRows)
+
+  let outcome: GateOutcome
+  let identityPage: PageResult | null = null
+  if (!ai) {
+    outcome = outcomeForInvalidAi()
+  } else {
+    // One fetcher: serial, cached, retries 429 once. Only an approval needs pages.
+    const fetchPage = createPageFetcher()
+    const specPages: Record<string, PageResult> = {}
+    if (ai.verdict === 'approve') {
+      if (ai.identity_url) identityPage = await fetchPage(ai.identity_url)
+      for (const url of new Set(ai.specs.map((s) => s.url))) specPages[url] = await fetchPage(url)
+    }
+    outcome = decideOutcome({
+      ai,
+      identityPage,
+      specPages,
+      sameBrandCatalog: brandRows,
+      manufacturerHosts,
+    })
+  }
+
+  // A crash between insert and update must not double-insert: re-check against fresh data.
+  let freshDuplicate: CatalogEntry | null = null
+  if (ai && outcome.status === 'approved') {
+    const fresh = sameBrand(await loadCatalog(), candidate.brand, ai.brand)
+    freshDuplicate = findExactDuplicate(ai.brand, ai.model, fresh)
+    if (freshDuplicate) {
+      outcome = { ...outcome, status: 'merged', failed: [], mergeComponentId: freshDuplicate.id }
+    }
+  }
+
+  const hostKind = ai?.identity_url
+    ? isTrustedIdentityHost(ai.identity_url, ai.brand, manufacturerHosts)
+    : null
+
+  const evidence = {
+    pipeline_version: VERSION,
+    stage: 'ai',
+    run_id: runId,
+    ai: ai ?? { raw, error: parsed.ok ? '' : parsed.error },
+    identity: {
+      url: ai?.identity_url ?? null,
+      ok: identityPage?.ok ?? false,
+      status: identityPage?.status ?? null,
+      model_found: !!(ai && identityPage?.ok && modelAppearsOnPage(ai.model, identityPage.text)),
+    },
+    specs: outcome.specs,
+    gate: { status: outcome.status, failed: outcome.failed },
+  }
+
+  const wouldBeComponent =
+    ai && outcome.status === 'approved'
+      ? buildComponentInsert(candidate, buildApprovalOverrides(candidate, ai, outcome.specs, hostKind))
+      : null
+
+  const failedText = outcome.failed.length ? ` ${outcome.failed.join(',')}` : ''
+  const line = `${outcome.status} ${brand} ${model}${failedText}`
+
+  if (runDir) {
+    writeFileSync(
+      join(runDir, `${candidate_id}.json`),
+      JSON.stringify(
+        { candidate_id, brand: candidate.brand, model: candidate.model, status: outcome.status, evidence, component: wouldBeComponent },
+        null,
+        2,
+      ),
+    )
+    console.log(`${line}  [dry run -> ${join(runDir, `${candidate_id}.json`)}]`)
+    return
+  }
+
+  let detail = outcome.failed.length ? ` (${outcome.failed.join(', ')})` : ''
+  const status = outcome.status
+  if (ai && status === 'approved') {
+    const row = await insertComponentFromCandidate(
+      getClient(),
+      candidate,
+      buildApprovalOverrides(candidate, ai, outcome.specs, hostKind),
+    )
+    detail = ` → component ${row.id}`
+  } else if (status === 'merged') {
+    detail = ` → component ${outcome.mergeComponentId}`
+  }
+
+  const ok = await writeVerdict(candidate_id, {
+    status,
+    merged_with_component_id: status === 'merged' ? outcome.mergeComponentId : null,
+    review_evidence: evidence as unknown as Json,
+    review_notes: noteLine(status, detail),
+    reviewed_at: new Date().toISOString(),
+    reviewed_by: BOT,
+  })
+  if (!ok) {
+    if (ai && status === 'approved') throw new RaceError(candidate_id)
+    console.log(`skip ${candidate_id} not pending`)
+    return
+  }
+  console.log(line)
+}
+
+// ---------------------------------------------------------------------------
+// report
+// ---------------------------------------------------------------------------
+
+type RunFile = {
+  candidate_id: string
+  brand: string
+  model: string
+  status: string
+  evidence: {
+    ai: Partial<AiVerdict> & { raw?: string; error?: string }
+    identity: { url: string | null; ok: boolean; model_found: boolean }
+    specs: { field: string; value: unknown; verified: boolean }[]
+    gate: { status: string; failed: string[] }
+  }
+  component: Record<string, unknown> | null
+}
+
+const cell = (s: unknown) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')
+
+function cmdReport(args: Args): void {
+  const dir = args.positional[0]
+  if (!dir || !existsSync(dir)) throw new Error('report needs an existing <run-dir>')
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== RULES_FILE).sort()
+  const runs: RunFile[] = files.map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')))
+  const rulesPath = join(dir, RULES_FILE)
+  const rules: RulesEntry[] = existsSync(rulesPath) ? JSON.parse(readFileSync(rulesPath, 'utf8')) : []
+
+  const tally = (items: string[]) => {
+    const m = new Map<string, number>()
+    for (const s of items) m.set(s, (m.get(s) ?? 0) + 1)
+    return [...m].sort().map(([k, v]) => `- ${k}: ${v}`).join('\n') || '- none'
+  }
+
+  const out: string[] = [`# Candidate review dry run: ${basename(dir)}`, '']
+
+  if (rules.length) {
+    out.push('## Rules stage', '', tally(rules.map((r) => r.status)), '')
+    const hit = rules.filter((r) => r.status !== 'survivor')
+    if (hit.length) {
+      out.push('| Would-be status | Brand | Model | Reasons |', '|---|---|---|---|')
+      for (const r of hit) out.push(`| ${r.status} | ${cell(r.brand)} | ${cell(r.model)} | ${cell(r.reasons.join(', '))} |`)
+      out.push('')
+    }
+  }
+
+  out.push('## AI stage', '', `Candidates: ${runs.length}`, '', tally(runs.map((r) => r.status)), '')
+  if (runs.length) {
+    out.push(
+      '| Status | Brand | Model | AI verdict | Failed codes | Specs (verified / nulled) | Identity URL |',
+      '|---|---|---|---|---|---|---|',
+    )
+    for (const r of runs) {
+      const ev = r.evidence
+      const verified = ev.specs.filter((s) => s.verified).map((s) => s.field)
+      const nulled = ev.specs.filter((s) => !s.verified).map((s) => s.field)
+      out.push(
+        `| ${r.status} | ${cell(r.brand)} | ${cell(r.model)} | ${cell(ev.ai.verdict ?? 'invalid')} | ${cell(ev.gate.failed.join(', '))} | ${cell(verified.join(', ') || '-')} / ${cell(nulled.join(', ') || '-')} | ${cell(ev.identity.url ?? '-')} |`,
+      )
+    }
+    out.push('')
+  }
+
+  const approvals = runs.filter((r) => r.status === 'approved')
+  out.push('## Approvals', '')
+  if (!approvals.length) out.push('None.', '')
+  for (const r of approvals) {
+    out.push(
+      `### ${r.brand} ${r.model}`,
+      '',
+      `Identity: ${r.evidence.identity.url ?? '-'}`,
+      '',
+      '```json',
+      JSON.stringify(r.component, null, 2),
+      '```',
+      '',
+    )
+  }
+
+  writeFileSync(join(dir, 'report.md'), out.join('\n'))
+  console.log(`wrote ${join(dir, 'report.md')}`)
+}
+
+// ---------------------------------------------------------------------------
+// invalidate
+// ---------------------------------------------------------------------------
+
+async function cmdInvalidate(): Promise<void> {
+  const base = process.env.SITE_URL ?? 'https://hifinder.app'
+  const secret = process.env.CRON_SECRET
+  if (!secret) {
+    console.warn('warning: CRON_SECRET not set, skipping cache invalidation')
+    return
+  }
+  try {
+    const res = await fetch(`${base}/api/cache/invalidate`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tag: 'recommendations' }),
+      signal: AbortSignal.timeout(10_000),
+    })
+    if (!res.ok) console.warn(`warning: cache invalidation returned ${res.status}`)
+    else console.log('cache invalidated')
+  } catch (e) {
+    console.warn(`warning: cache invalidation failed: ${e instanceof Error ? e.message : String(e)}`)
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+async function main(): Promise<void> {
+  const [cmd, ...rest] = process.argv.slice(2)
+  const args = parseArgs(rest)
+  switch (cmd) {
+    case 'rules': return cmdRules(args)
+    case 'next': return cmdNext(args)
+    case 'apply': return cmdApply(args)
+    case 'report': return cmdReport(args)
+    case 'invalidate': return cmdInvalidate()
+    default:
+      throw new Error('usage: review.ts rules|next|apply|report|invalidate (see file header)')
+  }
+}
+
+main().then(
+  () => process.exit(0),
+  (e: unknown) => {
+    if (e instanceof RaceError) {
+      console.error(`RACE ${e.message}`)
+      process.exit(2)
+    }
+    console.error(e instanceof Error ? e.message : JSON.stringify(e))
+    process.exit(1)
+  },
+)
