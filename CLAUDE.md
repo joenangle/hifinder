@@ -102,6 +102,53 @@ errors. Used by `/api/subscribe` (10/h per IP, 3/day per address) and
 `/api/analytics/affiliate-click` (60/min per IP). Use it for any new public
 endpoint that writes or sends email.
 
+## Candidate Review Pipeline
+
+**Source of truth:** `src/lib/candidate-review/` (`normalize`, `rules`, `fetch-page`,
+`value-check`, `verdict`, `gate`, `approval`, `insert-component`, `digest`) and
+`scripts/candidate-review/` (`review.ts`, `db.ts`, `verifier-prompt.md`, `NIGHTLY.md`).
+Design: `docs/superpowers/specs/2026-11-03-candidate-review-pipeline-design.md`.
+
+**AI proposes, code decides.** `new_component_candidates.status = 'pending'` means "no
+verdict yet"; every write is conditional on `.eq('status', 'pending')`. Evidence lands in
+`review_evidence` jsonb (`pipeline_version: 'v1'`) with `reviewed_by = 'candidate-review-bot'`.
+Stages: deterministic rules, then a Sonnet verifier (one candidate at a time, max 3 searches
+and 2 fetches), then a mechanical re-fetch of every cited page, then `decideOutcome`
+(`gate.ts`), which alone approves.
+
+```bash
+npm run --silent review:candidates -- rules [--dry-run] [--limit N] [--run-dir DIR]
+npm run --silent review:candidates -- next --limit N              # JSON batch to stdout
+npm run --silent review:candidates -- apply <verdict.json> [--dry-run] [--run-dir DIR]
+npm run --silent review:candidates -- report <run-dir>            # writes report.md
+npm run --silent review:candidates -- digest [--days 7] [--send]  # sends to REVIEW_DIGEST_TO
+npm run --silent review:candidates -- invalidate                  # after approvals
+```
+`--silent` matters whenever output is piped: npm's banner goes to stdout and breaks JSON.
+
+**Approval gate** (all must hold, every failure is recorded): identity URL fetched OK; model
+appears on the page; brand appears on the page; host is trusted (brand's registrable domain,
+incl. `audio`/`hifi`-style suffixes and `co.uk`-type suffixes, or a reference site such as
+crinacle/ASR/rtings); category in the enum and clear; no conflicts; no exact duplicate.
+Specs count only if the value appears as a standalone token (not inside a larger number or SKU) on a trusted page naming the model; unverified specs are
+dropped and never block approval. Only a USD `msrp` goes to `price_new`; `manufacturer_url`
+comes only from a manufacturer identity URL.
+
+**Outcomes.** `rejected` is permanent, so rules are high-precision and "couldn't find it" is
+never a reject. `needs_research` is parked: nobody reviews it, it just isn't in the catalog.
+Approval needs no price. `price_used_min/max` are seeded from observed prices only with
+>= 2 listings, both > 0, and max <= 2x min; otherwise null. The daily Reverb job
+(`scripts/reverb-priceguide-scraper.js`, now including `dac_amp`) fills prices for unpriced components.
+
+**Schedule.** Nightly `7 3 * * *` (50 candidates, prompt = `NIGHTLY.md`), weekly digest
+`13 9 * * 1` to `REVIEW_DIGEST_TO`. Scheduled tasks run only while the desktop app is open
+and run from `/Users/joe/hifinder`, so code must be merged there. Exit code 2 (`ORPHAN` or
+`RACE`) stops the nightly run: a component may exist without its candidate updated, so a
+human must look.
+
+**Known gaps:** digital audio players aren't a catalog category (they park in `needs_research`);
+a candidate "X" can match an "X Pro" page lexically (the verifier is told to copy the page's full model name).
+
 ## Tech Stack
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript 5, Tailwind CSS v4
 - Supabase (database + auth), Framer Motion, Recharts, Lucide icons
