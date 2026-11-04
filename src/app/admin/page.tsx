@@ -38,6 +38,11 @@ interface ScraperStats {
   bySource: Record<string, number>
 }
 
+// The two shapes the review pipeline writes into review_evidence
+type ReviewEvidence =
+  | { pipeline_version: string; stage: 'rules'; reasons: string[] }
+  | { pipeline_version: string; stage: 'ai'; gate: { status: string; failed: string[] }; [key: string]: unknown }
+
 interface ComponentCandidate {
   id: string
   brand: string
@@ -57,6 +62,8 @@ interface ComponentCandidate {
   needs_amp: boolean | null
   manufacturer_url: string | null
   review_notes: string | null
+  // Written by the review pipeline; the column may not exist yet
+  review_evidence?: ReviewEvidence | null
 }
 
 interface CandidatesResponse {
@@ -87,8 +94,13 @@ interface CandidateDetailsResponse {
   }>
 }
 
-// Helper function to calculate quality score breakdown
-function calculateQualityBreakdown(candidate: ComponentCandidate) {
+/**
+ * Breaks the data-completeness score into per-group point totals. It counts
+ * which fields are filled in. It is NOT an approval signal: a fully filled
+ * candidate can still be the wrong product. Approvals come from the review
+ * pipeline's verdict (`review_evidence`).
+ */
+function calculateCompletenessBreakdown(candidate: ComponentCandidate) {
   const breakdown = {
     core: 0,      // Brand (20) + Model (20) = 40
     category: 0,  // Category (15)
@@ -181,7 +193,7 @@ export default function AdminPage() {
           const data = await res.json()
           setScraperStats(data)
         } else if (activeTab === 'candidates') {
-          const res = await fetch('/api/admin/component-candidates?status=pending&sortBy=quality_score&sortOrder=desc')
+          const res = await fetch('/api/admin/component-candidates?status=pending&sortBy=listing_count&sortOrder=desc')
           const data = await res.json()
           setCandidates(data)
         } else if (activeTab === 'users') {
@@ -323,7 +335,7 @@ export default function AdminPage() {
         alert(`✅ ${data.message}`)
         // Refresh candidates list
         setSelectedCandidate(null)
-        const refreshRes = await fetch('/api/admin/component-candidates?status=pending&sortBy=quality_score&sortOrder=desc')
+        const refreshRes = await fetch('/api/admin/component-candidates?status=pending&sortBy=listing_count&sortOrder=desc')
         const refreshData = await refreshRes.json()
         setCandidates(refreshData)
       } else {
@@ -348,7 +360,7 @@ export default function AdminPage() {
       if (res.ok) {
         alert('✅ Candidate rejected')
         setSelectedCandidate(null)
-        const refreshRes = await fetch('/api/admin/component-candidates?status=pending&sortBy=quality_score&sortOrder=desc')
+        const refreshRes = await fetch('/api/admin/component-candidates?status=pending&sortBy=listing_count&sortOrder=desc')
         const refreshData = await refreshRes.json()
         setCandidates(refreshData)
       } else {
@@ -785,7 +797,7 @@ export default function AdminPage() {
                       </div>
                       <div className="text-right w-48">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs text-tertiary">Quality</span>
+                          <span className="text-xs text-tertiary">Data completeness</span>
                           <span className="text-lg font-bold text-accent">
                             {candidate.quality_score}%
                           </span>
@@ -795,7 +807,7 @@ export default function AdminPage() {
                         <div className="relative group">
                           <div className="h-2 bg-surface-hover rounded-full overflow-hidden flex">
                             {(() => {
-                              const breakdown = calculateQualityBreakdown(candidate)
+                              const breakdown = calculateCompletenessBreakdown(candidate)
                               return (
                                 <>
                                   {/* Core ID (Brand + Model) */}
@@ -858,10 +870,10 @@ export default function AdminPage() {
 
                           {/* Hover tooltip */}
                           <div className="absolute left-0 bottom-full mb-2 w-56 p-3 bg-surface-secondary border rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-[opacity,visibility] duration-200 z-10 pointer-events-none">
-                            <div className="text-xs font-semibold text-primary mb-2">Quality Breakdown</div>
+                            <div className="text-xs font-semibold text-primary mb-2">Data Completeness Breakdown</div>
                             <div className="space-y-1 text-xs">
                               {(() => {
-                                const breakdown = calculateQualityBreakdown(candidate)
+                                const breakdown = calculateCompletenessBreakdown(candidate)
                                 return (
                                   <>
                                     <div className="flex items-center gap-2">
@@ -897,6 +909,23 @@ export default function AdminPage() {
                         </div>
                       </div>
                     </div>
+                    {candidate.review_evidence && (
+                      <div className="mt-3 pt-3 border-t text-xs text-secondary">
+                        {'gate' in candidate.review_evidence && candidate.review_evidence.gate ? (
+                          <>
+                            <span className="font-semibold text-primary">Review gate: {candidate.review_evidence.gate.status}</span>
+                            {candidate.review_evidence.gate.failed?.length > 0 && (
+                              <span> (failed: {candidate.review_evidence.gate.failed.join(', ')})</span>
+                            )}
+                          </>
+                        ) : 'reasons' in candidate.review_evidence && Array.isArray(candidate.review_evidence.reasons) ? (
+                          <>
+                            <span className="font-semibold text-primary">Rules check: </span>
+                            {candidate.review_evidence.reasons.join(', ')}
+                          </>
+                        ) : null}
+                      </div>
+                    )}
                   </div>
                 ))
               )}

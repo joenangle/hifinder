@@ -253,7 +253,10 @@ function isAccessory(title) {
 }
 
 /**
- * Calculate quality score (0-100) based on data completeness
+ * Calculate quality score (0-100) based on data completeness.
+ * This counts filled fields only. It is NOT an approval signal: a fully
+ * filled candidate can still be the wrong product. Approvals come from the
+ * review pipeline's verdict (review_evidence).
  */
 function calculateQualityScore(candidate) {
   let score = 0;
