@@ -1,24 +1,24 @@
 // Letters NFD cannot decompose into base + combining mark.
 const TRANSLITERATIONS: Record<string, string> = {
-  'ø': 'o', // ø
-  'æ': 'ae', // æ
-  'œ': 'oe', // œ
-  'ß': 'ss', // ß
-  'ł': 'l', // ł
-  'đ': 'd', // đ
+  '\u00f8': 'o', // o-stroke
+  '\u00e6': 'ae', // ae ligature
+  '\u0153': 'oe', // oe ligature
+  '\u00df': 'ss', // sharp s
+  '\u0142': 'l', // l-stroke
+  '\u0111': 'd', // d-stroke
 }
 
 /**
- * Shared folding step: lowercase, `&amp;` -> `&`, transliterate ø/æ/œ/ß/ł/đ,
+ * Shared folding step: lowercase, `&amp;` -> `&`, transliterate the letters above,
  * strip diacritics. Everything else is left as-is for the caller.
  */
 export function foldName(s: string | null | undefined): string {
   return (s ?? '')
     .toLowerCase()
     .replace(/&amp;/g, '&')
-    .replace(/[øæœßłđ]/g, (ch) => TRANSLITERATIONS[ch])
+    .replace(/[\u00f8\u00e6\u0153\u00df\u0142\u0111]/g, (ch) => TRANSLITERATIONS[ch])
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
 }
 
 /**
