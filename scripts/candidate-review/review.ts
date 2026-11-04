@@ -6,6 +6,7 @@
  *   apply   <verdict.json> [--dry-run] [--run-dir DIR]
  *   report  <run-dir>
  *   invalidate
+ *   digest  [--days 7] [--send]
  *
  * Exit codes: 0 ok, 1 error, 2 RACE (a candidate changed under us; stop the run).
  */
@@ -31,6 +32,8 @@ import {
   type CandidateRow,
 } from '@/lib/candidate-review/insert-component'
 import { buildApprovalOverrides } from '@/lib/candidate-review/approval'
+import { buildDigest } from '@/lib/candidate-review/digest'
+import { Resend } from 'resend'
 import { getCandidate, getClient, listPending, loadCatalog, writeVerdict } from './db'
 
 const BOT = 'candidate-review-bot'
@@ -57,13 +60,19 @@ const STAMP = new Date().toISOString().replace(/:/g, '-')
 // args
 // ---------------------------------------------------------------------------
 
-type Args = { positional: string[]; dryRun: boolean; limit?: number; runDir?: string }
+type Args = { positional: string[]; dryRun: boolean; limit?: number; runDir?: string; days: number; send: boolean }
 
 function parseArgs(argv: string[]): Args {
-  const out: Args = { positional: [], dryRun: false }
+  const out: Args = { positional: [], dryRun: false, days: 7, send: false }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '--dry-run') out.dryRun = true
+    else if (a === '--send') out.send = true
+    else if (a === '--days') {
+      const n = Number(argv[++i])
+      if (!Number.isInteger(n) || n < 1) throw new Error('--days needs a positive integer')
+      out.days = n
+    }
     else if (a === '--limit') {
       const n = Number(argv[++i])
       if (!Number.isInteger(n) || n < 1) throw new Error('--limit needs a positive integer')
@@ -461,6 +470,56 @@ async function cmdInvalidate(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// digest
+// ---------------------------------------------------------------------------
+
+async function cmdDigest(args: Args): Promise<void> {
+  const to = process.env.REVIEW_DIGEST_TO
+  if (args.send && !to) throw new Error('REVIEW_DIGEST_TO is not set')
+
+  const since = new Date(Date.now() - args.days * 24 * 60 * 60 * 1000).toISOString()
+  const db = getClient()
+  const rows: CandidateRow[] = []
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db
+      .from('new_component_candidates')
+      .select('*')
+      .eq('reviewed_by', BOT)
+      .gte('reviewed_at', since)
+      .order('reviewed_at')
+      .order('id')
+      .range(from, from + 999)
+    if (error) throw error
+    rows.push(...data)
+    if (data.length < 1000) break
+  }
+
+  const counts: Record<string, number> = {}
+  for (const r of rows) counts[r.status ?? 'unknown'] = (counts[r.status ?? 'unknown'] ?? 0) + 1
+  const approved = rows.filter((r) => r.status === 'approved')
+  // The AI said approve but the gate decided otherwise.
+  const overridden = rows.filter((r) => {
+    const ev = r.review_evidence as { ai?: { verdict?: unknown } } | null
+    return r.status !== 'approved' && ev?.ai?.verdict === 'approve'
+  })
+
+  const { subject, text, html } = buildDigest({ approved, overridden, counts, days: args.days })
+  if (!args.send) {
+    console.log(`Subject: ${subject}\n\n${text}`)
+    return
+  }
+  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+    from: 'HiFinder <hello@hifinder.app>',
+    to: to!,
+    subject,
+    text,
+    html,
+  })
+  if (error) throw new Error(`digest send failed: ${error.message}`)
+  console.log(`digest sent to ${to}`)
+}
+
+// ---------------------------------------------------------------------------
 
 async function main(): Promise<void> {
   const [cmd, ...rest] = process.argv.slice(2)
@@ -471,8 +530,9 @@ async function main(): Promise<void> {
     case 'apply': return cmdApply(args)
     case 'report': return cmdReport(args)
     case 'invalidate': return cmdInvalidate()
+    case 'digest': return cmdDigest(args)
     default:
-      throw new Error('usage: review.ts rules|next|apply|report|invalidate (see file header)')
+      throw new Error('usage: review.ts rules|next|apply|report|invalidate|digest (see file header)')
   }
 }
 
