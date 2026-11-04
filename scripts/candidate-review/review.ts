@@ -177,7 +177,12 @@ async function cmdRules(args: Args): Promise<void> {
 
 async function cmdNext(args: Args): Promise<void> {
   if (!args.limit) throw new Error('next needs --limit N')
-  const [catalog, pending] = await Promise.all([loadCatalog(), listPending(args.limit)])
+  // Rule-flagged rows never reach the AI (so a dry run, which writes nothing, stays clean).
+  // Oldest first; fill up to --limit with survivors.
+  const [catalog, allPending] = await Promise.all([loadCatalog(), listPending()])
+  const pending = allPending
+    .filter((c) => checkCandidateRules(c, catalog).reasons.length === 0)
+    .slice(0, args.limit)
   const categories = Object.values(CATEGORY)
   const batch = pending.map((candidate) => ({
     candidate,

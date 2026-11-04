@@ -4,8 +4,6 @@ Prompt body for the scheduled task (`7 3 * * *`). Run unattended. Never push, ne
 
 Work in `/Users/joe/hifinder` (the main checkout, which has `.env.local`). The shell does not persist between commands: prefix EVERY command with `cd /Users/joe/hifinder &&`, and reuse the literal `$RUN` path string (never a variable) after step 2.
 
-Start by reading `scripts/candidate-review/verifier-prompt.md` once. Reuse its full text, unchanged, for every subagent.
-
 ## Real run
 
 1. `cd /Users/joe/hifinder && git status --porcelain`. If it prints anything, stop and report that the tree is dirty. Do not stash, reset, or clean.
@@ -15,8 +13,9 @@ Start by reading `scripts/candidate-review/verifier-prompt.md` once. Reuse its f
    `node -e 'const b=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));if(!Array.isArray(b))throw new Error("not an array");console.log(b.length);b.forEach((x,i)=>console.log(i,x.candidate.id))' "$RUN/batch.json"`
    If it fails to parse or is not a JSON array, stop and report. An empty array is the only "nothing to do" case: skip to step 6.
 5. For each index `i` of the batch, strictly one at a time (no parallel subagents):
-   a. Get element i: `node -e 'const b=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(JSON.stringify(b[+process.argv[2]]))' "$RUN/batch.json" <i>`
-   b. Spawn one subagent with `model: sonnet`. Prompt: the full verifier-prompt text, then that JSON object.
+   a. Write element i to its input file:
+      `cd /Users/joe/hifinder && node -e 'const fs=require("fs");const b=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));const x=b[+process.argv[2]];fs.writeFileSync(process.argv[3],JSON.stringify(x))' "$RUN/batch.json" <i> "$RUN/<id>.input.json"` (use the absolute path `/Users/joe/hifinder/$RUN/...` in the subagent prompt).
+   b. Spawn one subagent with `model: sonnet` and this short prompt: "Read /Users/joe/hifinder/scripts/candidate-review/verifier-prompt.md and follow it exactly; your input JSON is in /Users/joe/hifinder/<RUN>/<id>.input.json; do not spawn subagents or modify files; your final message must be exactly the one JSON verdict."
    c. Save the subagent's final reply verbatim with the Write tool to `$RUN/<id>.raw.txt`. Never echo or heredoc the reply. Then build the verdict file:
       `node -e 'const fs=require("fs");const [r,id,o]=process.argv.slice(1);fs.writeFileSync(o,JSON.stringify({candidate_id:id,raw:fs.readFileSync(r,"utf8")}))' "$RUN/<id>.raw.txt" "<id>" "$RUN/<id>.verdict.json"`
    d. Immediately: `npm run review:candidates -- apply $RUN/<id>.verdict.json --run-dir $RUN`. It prints one line on stdout: `<status> <brand> <model> [failed codes]`, or `skip <id> not pending`.

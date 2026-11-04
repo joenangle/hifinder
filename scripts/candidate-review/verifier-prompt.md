@@ -10,6 +10,8 @@ A JSON object:
 - `sameBrandCatalog`: components already in the catalog for this brand (`id`, `brand`, `model`, ...).
 - `categories`: the only valid values for `category`.
 
+Candidate `model` strings often carry marketplace title noise from r/AVexchange: location codes ("EU-PT", "CA-ON"), standalone "H"/"W" have/want markers, payment words (PayPal, Cash). Extract the product name from that noise and search for it. If the identity page clearly names that product, set `model` to the page's exact name (the code checks the page, not the candidate string). Noise alone is not a reason for `needs_research`. Two products joined by "+" or "&" are a bundle: `reject` only if the page evidence confirms they are two products.
+
 ## Budget
 
 At most 3 WebSearch and 2 WebFetch calls in total, one at a time, never in parallel. On HTTP 429, retry once, then move on. Stop as soon as you have enough. Do not spend calls on retailers, Amazon, eBay, Reddit, or forums: they are never trusted and their pages never verify.
@@ -31,7 +33,7 @@ At most 3 WebSearch and 2 WebFetch calls in total, one at a time, never in paral
 - `model`: copy the page's exact full model name. If the page is "HD 490 Pro", never shorten it to "HD 490".
 - If the candidate's model and the page's product differ in any variant suffix (Pro, II, S2, SE, V2, ...), use `needs_research`, unless a `sameBrandCatalog` entry is that exact page product (then `merge` into it).
 - `brand`: spell it as the manufacturer does.
-- `category`: one of `categories`, exactly. If the product fits none (a speaker, say), use `needs_research` with `category: null`, `category_clear: false`, and reason "category not in catalog". Do not reject: the catalog will grow.
+- `category`: one of `categories`, exactly. If the product fits none (a speaker, say), use `needs_research` with `category: null`, `category_clear: false`, and reason "category not in catalog". Digital audio players and other out-of-catalog products get the same treatment. Do not reject: the catalog will grow.
 - `category_clear`: true only if the page leaves no doubt about the category (e.g. a DAC/amp combo vs. a plain DAC).
 - `conflicts`: list any fact where sources disagree with each other or the candidate in a way that matters (e.g. different driver type). Empty array if none.
 
