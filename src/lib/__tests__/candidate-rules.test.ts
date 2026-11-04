@@ -30,6 +30,8 @@ describe('normalizeName', () => {
     expect(normalizeName('HD 660S2')).toBe('hd660s2')
     expect(normalizeName('Blessing 3 &amp; Chu 2')).toBe('blessing3chu2')
     expect(normalizeName('Éclat')).toBe('eclat')
+    expect(normalizeName('Sørensen')).toBe('sorensen')
+    expect(normalizeName('Straße Æon Łódź Đ Œuvre')).toBe('strasseaeonlodzdoeuvre')
     expect(normalizeName(null)).toBe('')
     expect(normalizeName(undefined)).toBe('')
   })
@@ -81,6 +83,71 @@ describe('checkCandidateRules', () => {
   })
 })
 
+describe('precision (no permanent rejects on real names)', () => {
+  const sets = (brand: string, model: string) => run(brand, model).reasons
+  const catWith = (...brands: string[]) => [
+    ...catalog,
+    ...brands.map((b, i) => entry(`x${i}`, b, 'Something')),
+  ]
+
+  it('keeps phone-named audio products (Galaxy Buds2 Pro)', () => {
+    expect(sets('Samsung', 'Galaxy Buds2 Pro')).toEqual([])
+  })
+  it('keeps Pixel Buds Pro', () => {
+    expect(sets('Google', 'Pixel Buds Pro')).toEqual([])
+  })
+  it('keeps a DAP whose name carries storage size', () => {
+    expect(sets('FiiO', 'M11 Plus 64GB')).toEqual([])
+  })
+  it('still flags a bare phone', () => {
+    expect(sets('Sony', 'Xperia 5 III')).toContain('not-audio')
+  })
+  it('flags a power supply even when an audio word is present', () => {
+    expect(sets('Schiit', 'Magni power supply')).toContain('not-audio')
+  })
+  it('flags PSU', () => {
+    expect(sets('Schiit', 'PSU')).toContain('not-audio')
+  })
+
+  it('keeps a numeric slash (Bifrost 2/64)', () => {
+    expect(sets('Schiit', 'Bifrost 2/64')).toEqual([])
+  })
+  it('keeps the DAC/AMP category pair', () => {
+    expect(sets('FiiO', 'K13 R2R DAC/AMP')).toEqual([])
+  })
+  it('keeps a comma in a model name', () => {
+    expect(sets('Audeze', 'LCD-2 Classic, Closed')).toEqual([])
+  })
+  it('still flags "with"', () => {
+    expect(sets('FiiO', 'JM21 with warranty')).toContain('multi-product')
+  })
+  it('flags a spaced ampersand as multi-product', () => {
+    expect(sets('Moondrop', 'Blessing 3 & Chu 2')).toContain('multi-product')
+  })
+
+  it('keeps a brand word in the middle of a model', () => {
+    const r = checkCandidateRules(
+      { brand: 'Campfire Audio', model: 'Andromeda Final Edition' },
+      catWith('Final'),
+    )
+    expect(r.reasons).toEqual([])
+  })
+  it('flags a leading other brand', () => {
+    const r = checkCandidateRules({ brand: 'Drop', model: 'Sennheiser HD6XX' }, catalog.concat(entry('s2', 'Sennheiser', 'HD 800')))
+    expect(r.reasons).toContain('other-brand:sennheiser')
+  })
+
+  it('flags a dollar price', () => {
+    expect(sets('Etymotic', 'ER4SR $475')).toContain('listing-noise')
+  })
+  it('flags a numeric html entity', () => {
+    expect(sets('Moondrop', 'Chu &#123; 2')).toContain('html-entity')
+  })
+  it('lets a non-Latin model through instead of no-model', () => {
+    expect(sets('Sennheiser', 'ゼンハイザー')).toEqual([])
+  })
+})
+
 describe('findExactDuplicate', () => {
   it('returns null when nothing matches', () => {
     expect(findExactDuplicate('Sennheiser', 'HD 800', catalog)).toBeNull()
@@ -110,7 +177,6 @@ describe('spike regression (60 real candidates)', () => {
         manufacturer_url: null,
       }))
       const flagged = sample.filter((c) => checkCandidateRules(c, cat).reasons.length > 0)
-      console.log(`spike regression: flagged ${flagged.length}/${sample.length}`)
       expect(sample.length).toBe(60)
       expect(flagged.length).toBeGreaterThanOrEqual(19)
     },

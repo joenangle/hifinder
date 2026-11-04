@@ -1,4 +1,4 @@
-import { normalizeName } from './normalize'
+import { normalizeName, spacedName } from './normalize'
 
 export type CatalogEntry = {
   id: string
@@ -27,33 +27,37 @@ export const GENERIC_BRAND_WORDS = [
 
 const MIN_BRAND_LENGTH = 3
 
-/** Like normalizeName, but keeps word boundaries (single spaces) for \b matching. */
-function spaced(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/&amp;/g, '&')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-}
-
 export function findExactDuplicate(
   brand: string,
   model: string,
   catalog: CatalogEntry[],
 ): CatalogEntry | null {
-  const key = normalizeName(brand) + normalizeName(model)
+  const modelKey = normalizeName(model)
+  if (!modelKey) return null // non-Latin or empty: nothing to compare on
+  const key = normalizeName(brand) + modelKey
   return catalog.find((c) => normalizeName(c.brand) + normalizeName(c.name) === key) ?? null
 }
 
 const HTML_ENTITY = /&[a-z]+;|&#\d+;/i
-const MULTI_PRODUCT =
-  /,|\s\+\s|\s&(amp;)?\s|\band\b|\bw\/|\bwith\b|[a-z0-9]\/[a-z0-9]|\bstack\b/i
+const MULTI_PRODUCT = /\s\+\s|\s&(amp;)?\s|\band\b|\bw\/|\bwith\b|\bstack\b/i
+// A/B where both sides are plain words of 3+ letters ("Magnius/Modius").
+// Digits ("Bifrost 2/64") and category pairs ("DAC/AMP") are not two products.
+const SLASH_PAIR = /(?<![a-z0-9])([a-z]{3,})\/([a-z]{3,})(?![a-z0-9])/gi
 const LISTING_NOISE =
   /\b(price|sold|wts|wtb|shipped|shipping|obo|local|trade)\b|paypal|venmo|zelle|cashapp|repost|bnib|bnis|\b\d+[.,]\d{2}\b|[€£$]\s?\d/i
-const NOT_AUDIO =
-  /\b\d+\s?(gb|tb)\b|\b(xperia|iphone|galaxy|pixel|macbook|ipad)\b|power supply|\bpsu\b/i
+const DEVICE_NAME = /\b(xperia|iphone|galaxy|pixel|macbook|ipad)\b/i
+const POWER_SUPPLY = /power supply|\bpsu\b/i
+// A phone-like name is fine when the product is clearly audio gear.
+const AUDIO_WORD = /\b(buds?\d*|earbuds?\d*|earphones?|headphones?|iems?|dap|player|dac|amp)\b/i
+
+function hasMultiProduct(model: string): boolean {
+  if (MULTI_PRODUCT.test(model)) return true
+  for (const m of model.matchAll(SLASH_PAIR)) {
+    const pair = `${m[1]}/${m[2]}`.toLowerCase()
+    if (pair !== 'dac/amp' && pair !== 'amp/dac') return true
+  }
+  return false
+}
 
 export function checkCandidateRules(
   c: { brand: string; model: string },
@@ -63,12 +67,14 @@ export function checkCandidateRules(
   const raw = `${c.brand} ${c.model}`
 
   if (HTML_ENTITY.test(raw)) reasons.push('html-entity')
-  if (MULTI_PRODUCT.test(c.model)) reasons.push('multi-product')
+  if (hasMultiProduct(c.model)) reasons.push('multi-product')
   if (LISTING_NOISE.test(c.model)) reasons.push('listing-noise')
-  if (NOT_AUDIO.test(raw)) reasons.push('not-audio')
+  if (POWER_SUPPLY.test(raw) || (DEVICE_NAME.test(raw) && !AUDIO_WORD.test(raw))) {
+    reasons.push('not-audio')
+  }
 
   const ownBrand = normalizeName(c.brand)
-  const modelWords = spaced(c.model)
+  const modelWords = spacedName(c.model)
   const seen = new Set<string>()
   for (const entry of catalog) {
     const norm = normalizeName(entry.brand)
@@ -76,8 +82,14 @@ export function checkCandidateRules(
     seen.add(norm)
     if (norm.length < MIN_BRAND_LENGTH || GENERIC_BRAND_WORDS.includes(norm)) continue
     if (norm === ownBrand) continue
-    const words = spaced(entry.brand).replace(/[^a-z0-9 ]/g, '')
-    if (new RegExp(`\\b${words}\\b`).test(modelWords)) {
+    const words = spacedName(entry.brand)
+    // Only a leading or trailing brand ("HD6XX Sennheiser") counts; a brand
+    // word mid-model ("Andromeda Final Edition") is usually part of the name.
+    if (
+      modelWords === words ||
+      modelWords.startsWith(`${words} `) ||
+      modelWords.endsWith(` ${words}`)
+    ) {
       reasons.push(`other-brand:${norm}`)
       break
     }
@@ -85,7 +97,10 @@ export function checkCandidateRules(
 
   const duplicateOf = findExactDuplicate(c.brand, c.model, catalog)
   if (duplicateOf) reasons.push('duplicate')
-  if (normalizeName(c.model).length < 2) reasons.push('no-model')
+  // A model in a non-Latin script normalizes to "" but is not missing.
+  const modelKey = normalizeName(c.model)
+  const nonLatin = modelKey === '' && /[\p{L}\p{N}]/u.test(c.model)
+  if (modelKey.length < 2 && !nonLatin) reasons.push('no-model')
 
   return { reasons, duplicateOf }
 }
