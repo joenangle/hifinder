@@ -38,7 +38,20 @@ const VERSION = 'v1'
 const RUNS_DIR = join(__dirname, 'runs')
 const RULES_FILE = 'rules.json'
 
-class RaceError extends Error {}
+/** Failure after a component was inserted: the next run's rules stage will merge the leftover candidate. */
+class OrphanError extends Error {
+  constructor(
+    readonly candidateId: string,
+    readonly componentId: string,
+    readonly race: boolean,
+    readonly cause2?: unknown,
+  ) {
+    super(race ? `RACE ${candidateId} component ${componentId}` : `ORPHAN component ${componentId} candidate ${candidateId}`)
+  }
+}
+
+/** One timestamp per process: names the default run dir and is the run_id. */
+const STAMP = new Date().toISOString().replace(/:/g, '-')
 
 // ---------------------------------------------------------------------------
 // args
@@ -66,7 +79,7 @@ function parseArgs(argv: string[]): Args {
 }
 
 function resolveRunDir(args: Args): string {
-  const dir = args.runDir ?? join(RUNS_DIR, new Date().toISOString().replace(/:/g, '-'))
+  const dir = args.runDir ?? join(RUNS_DIR, STAMP)
   mkdirSync(dir, { recursive: true })
   return dir
 }
@@ -202,7 +215,7 @@ async function cmdApply(args: Args): Promise<void> {
   }
 
   const runDir = args.dryRun ? resolveRunDir(args) : null
-  const runId = args.runDir ? basename(args.runDir) : new Date().toISOString().replace(/:/g, '-')
+  const runId = args.runDir ? basename(args.runDir) : STAMP
 
   const parsed = parseAiVerdict(raw)
   const ai: AiVerdict | null = parsed.ok ? parsed.verdict : null
@@ -222,8 +235,12 @@ async function cmdApply(args: Args): Promise<void> {
     const fetchPage = createPageFetcher()
     const specPages: Record<string, PageResult> = {}
     if (ai.verdict === 'approve') {
-      if (ai.identity_url) identityPage = await fetchPage(ai.identity_url)
-      for (const url of new Set(ai.specs.map((s) => s.url))) specPages[url] = await fetchPage(url)
+      // Only trusted hosts are fetched; the gate fails untrusted URLs without a page.
+      const trusted = (url: string) => isTrustedIdentityHost(url, ai.brand, manufacturerHosts) !== null
+      if (ai.identity_url && trusted(ai.identity_url)) identityPage = await fetchPage(ai.identity_url)
+      for (const url of new Set(ai.specs.map((s) => s.url))) {
+        if (trusted(url)) specPages[url] = await fetchPage(url)
+      }
     }
     outcome = decideOutcome({
       ai,
@@ -240,7 +257,7 @@ async function cmdApply(args: Args): Promise<void> {
     const fresh = sameBrand(await loadCatalog(), candidate.brand, ai.brand)
     freshDuplicate = findExactDuplicate(ai.brand, ai.model, fresh)
     if (freshDuplicate) {
-      outcome = { ...outcome, status: 'merged', failed: [], mergeComponentId: freshDuplicate.id }
+      outcome = { ...outcome, status: 'merged', failed: ['duplicate_at_insert'], mergeComponentId: freshDuplicate.id }
     }
   }
 
@@ -255,8 +272,8 @@ async function cmdApply(args: Args): Promise<void> {
     ai: ai ?? { raw, error: parsed.ok ? '' : parsed.error },
     identity: {
       url: ai?.identity_url ?? null,
-      ok: identityPage?.ok ?? false,
-      status: identityPage?.status ?? null,
+      ok: identityPage ? identityPage.ok : null,
+      status: identityPage ? identityPage.status : null,
       model_found: !!(ai && identityPage?.ok && modelAppearsOnPage(ai.model, identityPage.text)),
     },
     specs: outcome.specs,
@@ -286,27 +303,35 @@ async function cmdApply(args: Args): Promise<void> {
 
   let detail = outcome.failed.length ? ` (${outcome.failed.join(', ')})` : ''
   const status = outcome.status
+  let insertedId: string | null = null
   if (ai && status === 'approved') {
     const row = await insertComponentFromCandidate(
       getClient(),
       candidate,
       buildApprovalOverrides(candidate, ai, outcome.specs, hostKind),
     )
+    insertedId = row.id
     detail = ` → component ${row.id}`
   } else if (status === 'merged') {
     detail = ` → component ${outcome.mergeComponentId}`
   }
 
-  const ok = await writeVerdict(candidate_id, {
-    status,
-    merged_with_component_id: status === 'merged' ? outcome.mergeComponentId : null,
-    review_evidence: evidence as unknown as Json,
-    review_notes: noteLine(status, detail),
-    reviewed_at: new Date().toISOString(),
-    reviewed_by: BOT,
-  })
+  let ok: boolean
+  try {
+    ok = await writeVerdict(candidate_id, {
+      status,
+      merged_with_component_id: status === 'merged' ? outcome.mergeComponentId : null,
+      review_evidence: evidence as unknown as Json,
+      review_notes: noteLine(status, detail),
+      reviewed_at: new Date().toISOString(),
+      reviewed_by: BOT,
+    })
+  } catch (e) {
+    if (insertedId) throw new OrphanError(candidate_id, insertedId, false, e)
+    throw e
+  }
   if (!ok) {
-    if (ai && status === 'approved') throw new RaceError(candidate_id)
+    if (insertedId) throw new OrphanError(candidate_id, insertedId, true)
     console.log(`skip ${candidate_id} not pending`)
     return
   }
@@ -324,7 +349,7 @@ type RunFile = {
   status: string
   evidence: {
     ai: Partial<AiVerdict> & { raw?: string; error?: string }
-    identity: { url: string | null; ok: boolean; model_found: boolean }
+    identity: { url: string | null; ok: boolean | null; model_found: boolean }
     specs: { field: string; value: unknown; verified: boolean }[]
     gate: { status: string; failed: string[] }
   }
@@ -337,7 +362,16 @@ function cmdReport(args: Args): void {
   const dir = args.positional[0]
   if (!dir || !existsSync(dir)) throw new Error('report needs an existing <run-dir>')
   const files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== RULES_FILE).sort()
-  const runs: RunFile[] = files.map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')))
+  const runs: RunFile[] = []
+  for (const f of files) {
+    try {
+      const data = JSON.parse(readFileSync(join(dir, f), 'utf8'))
+      if (data?.evidence?.gate && data.evidence.stage === 'ai') runs.push(data)
+      else console.error(`warning: skipping ${f} (not an evidence file)`)
+    } catch (e) {
+      console.error(`warning: skipping ${f} (${e instanceof Error ? e.message : String(e)})`)
+    }
+  }
   const rulesPath = join(dir, RULES_FILE)
   const rules: RulesEntry[] = existsSync(rulesPath) ? JSON.parse(readFileSync(rulesPath, 'utf8')) : []
 
@@ -437,14 +471,19 @@ async function main(): Promise<void> {
   }
 }
 
+// Set exitCode instead of calling process.exit so piped stdout is flushed.
 main().then(
-  () => process.exit(0),
+  () => {
+    process.exitCode = 0
+  },
   (e: unknown) => {
-    if (e instanceof RaceError) {
-      console.error(`RACE ${e.message}`)
-      process.exit(2)
+    if (e instanceof OrphanError) {
+      console.error(e.message)
+      if (e.cause2) console.error(e.cause2 instanceof Error ? e.cause2.message : JSON.stringify(e.cause2))
+      process.exitCode = 2
+      return
     }
     console.error(e instanceof Error ? e.message : JSON.stringify(e))
-    process.exit(1)
+    process.exitCode = 1
   },
 )

@@ -68,8 +68,11 @@ export function buildApprovalOverrides(
 
   for (const spec of specs) {
     if (!spec.verified) continue
-    const column = SPEC_COLUMN_MAP[spec.field]
-    if (column) {
+    const column = Object.hasOwn(SPEC_COLUMN_MAP, spec.field) ? SPEC_COLUMN_MAP[spec.field] : undefined
+    // manufacturer_url comes only from the trusted identity page, below.
+    // A price only lands in price_new when it is stated in USD.
+    const usdOnly = spec.field === 'msrp' && !(typeof spec.unit === 'string' && spec.unit.trim().toUpperCase() === 'USD')
+    if (column && column !== 'manufacturer_url' && !usdOnly) {
       if (assigned.has(column)) continue
       if (NUMERIC_COLUMNS.includes(column)) {
         const n = toFiniteNumber(spec.value)
@@ -85,7 +88,9 @@ export function buildApprovalOverrides(
         continue
       }
     }
-    technical[spec.field] ??= { value: spec.value, unit: spec.unit ?? null, url: spec.url }
+    if (!Object.hasOwn(technical, spec.field)) {
+      technical[spec.field] = { value: spec.value, unit: spec.unit ?? null, url: spec.url }
+    }
   }
 
   if (Object.keys(technical).length > 0) overrides.technical_specs = technical

@@ -123,6 +123,28 @@ describe('buildApprovalOverrides', () => {
     expect(o.price_new).toBe(499)
   })
 
+  it('writes msrp to price_new only in USD', () => {
+    const jpy = buildApprovalOverrides(candidate, ai, [spec('msrp', 198000, true, 'JPY')], null)
+    expect(jpy.price_new).toBeNull()
+    expect(jpy.technical_specs).toHaveProperty('msrp')
+    expect(buildApprovalOverrides(candidate, ai, [spec('msrp', 399, true, 'usd')], null).price_new).toBe(399)
+    const none = buildApprovalOverrides(candidate, ai, [spec('msrp', 399, true)], null)
+    expect(none.price_new).toBeNull()
+    expect(none.technical_specs).toHaveProperty('msrp')
+  })
+
+  it('never takes manufacturer_url from a spec', () => {
+    const o = buildApprovalOverrides(candidate, ai, [spec('manufacturer_url', 'https://not-final.example/x', true)], 'reference')
+    expect(o.manufacturer_url).toBeNull()
+    expect(o.technical_specs).toHaveProperty('manufacturer_url')
+  })
+
+  it('treats inherited property names as unknown fields', () => {
+    const o = buildApprovalOverrides(candidate, ai, [spec('constructor', 'x', true)], null)
+    expect(Object.keys(o.technical_specs as object)).toEqual(['constructor'])
+    expect(Object.hasOwn(o, 'constructor')).toBe(false)
+  })
+
   it('maps a verified driver_type string', () => {
     const o = buildApprovalOverrides(candidate, ai, [spec('driver_type', 'dynamic', true)], null)
     expect(o.driver_type).toBe('dynamic')
