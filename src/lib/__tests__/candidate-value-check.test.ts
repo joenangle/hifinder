@@ -184,3 +184,44 @@ describe('htmlToText', () => {
     expect(() => htmlToText('&#99999999999; ok')).not.toThrow()
   })
 })
+
+describe('regression: neighboring units and currencies', () => {
+  const ohm300 = claim({ field: 'impedance', value: 300, unit: 'ohm' })
+  const usd = (v: number) => claim({ field: 'msrp', value: v, unit: 'USD' })
+  const eur = (v: number) => claim({ field: 'msrp', value: v, unit: 'EUR' })
+
+  it('units must follow the number', () => {
+    expect(valueAppearsOnPage(ohm300, 'Spec: 32 ohm, 300 mW')).toBe(false)
+    expect(valueAppearsOnPage(claim({ field: 'f_high', value: 40, unit: 'Hz' }), '20 Hz - 40 kHz')).toBe(false)
+    expect(valueAppearsOnPage(ohm300, '300 Ω')).toBe(true)
+    expect(valueAppearsOnPage(ohm300, '300 ohms')).toBe(true)
+  })
+
+  it('a currency symbol belonging to a neighboring number does not vouch', () => {
+    expect(valueAppearsOnPage(usd(399), '€399 / $449')).toBe(false)
+    expect(valueAppearsOnPage(usd(399), 'Price €399/$449')).toBe(false)
+    expect(valueAppearsOnPage(eur(399), '$399 – €499')).toBe(false)
+    expect(valueAppearsOnPage(usd(449), '€399 / $449')).toBe(true)
+    expect(valueAppearsOnPage(eur(399), '399 EUR')).toBe(true)
+    expect(valueAppearsOnPage(usd(399), '$399.00')).toBe(true)
+  })
+
+  it('thousands grouping is strict', () => {
+    expect(valueAppearsOnPage(usd(399), '$0.399')).toBe(false)
+    expect(valueAppearsOnPage(eur(1299), '€1,299.00')).toBe(true)
+    expect(valueAppearsOnPage(eur(1299), '1.299,00 €')).toBe(true)
+  })
+
+  it('string claims match on word boundaries', () => {
+    const s = (value: string) => claim({ field: 'driver_type', value })
+    expect(valueAppearsOnPage(s('32'), 'model 1325')).toBe(false)
+    expect(valueAppearsOnPage(s('open'), 'bottle opener')).toBe(false)
+    expect(valueAppearsOnPage(s('dynamic'), 'Dynamic driver')).toBe(true)
+    expect(valueAppearsOnPage(s('planar magnetic'), 'Planar-Magnetic')).toBe(true)
+  })
+
+  it('htmlToText decodes Omega, dashes and thin space', () => {
+    expect(valueAppearsOnPage(ohm300, htmlToText('<td>300&nbsp;&Omega;</td>'))).toBe(true)
+    expect(htmlToText('&ohm;&ndash;&mdash;a&thinsp;b')).toBe('Ω–—a b')
+  })
+})
