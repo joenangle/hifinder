@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { invalidateRecommendationCache } from '@/lib/cache-recommendations'
 import { requireAdmin } from '@/lib/auth'
 import { supabaseServer } from '@/lib/supabase-server'
+import { insertComponentFromCandidate } from '@/lib/candidate-review/insert-component'
 
 /**
  * POST /api/admin/component-candidates/[id]/approve
@@ -55,38 +56,8 @@ export async function POST(
       )
     }
 
-    // Build component object
-    const newComponent = {
-      brand: candidate.brand,
-      name: candidate.model,
-      category: candidate.category,
-      price_new: candidate.price_estimate_new,
-      price_used_min: candidate.price_used_min,
-      price_used_max: candidate.price_used_max,
-      sound_signature: candidate.sound_signature,
-      driver_type: candidate.driver_type,
-      impedance: candidate.impedance,
-      needs_amp: candidate.needs_amp,
-      manufacturer_url: candidate.manufacturer_url,
-      source: 'candidate_approval',
-      // Expert data
-      asr_sinad: candidate.asr_sinad,
-      asr_review_url: candidate.asr_review_url,
-      crin_rank: candidate.crin_rank,
-      crin_tone: candidate.crin_tone,
-      crin_tech: candidate.crin_tech,
-      crin_value: candidate.crin_value,
-      crin_signature: candidate.crin_signature
-    }
-
     // Insert into components table
-    const { data: newComponentData, error: insertError } = await supabaseServer
-      .from('components')
-      .insert(newComponent)
-      .select()
-      .single()
-
-    if (insertError) throw insertError
+    const newComponentData = await insertComponentFromCandidate(supabaseServer, candidate)
 
     // Update candidate status
     const { error: updateError } = await supabaseServer
