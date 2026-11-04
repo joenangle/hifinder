@@ -50,8 +50,19 @@ const POWER_SUPPLY = /power supply|\bpsu\b/i
 // A phone-like name is fine when the product is clearly audio gear.
 const AUDIO_WORD = /\b(buds?\d*|earbuds?\d*|earphones?|headphones?|iems?|dap|player|dac|amp)\b/i
 
+// A token mixing letters and digits ("K712", "LCD-2", "DS2"). Plain words don't count.
+const MODEL_TOKEN = /(?<![a-z0-9-])(?=[a-z0-9-]*\d)(?=[a-z0-9-]*[a-z])[a-z0-9-]+(?![a-z0-9-])/i
+
+// A comma list is several products when it has 3+ items, or 2+ items that
+// each carry a model token. "LCD-2 Classic, Closed" is one product.
+function isCommaList(model: string): boolean {
+  const parts = model.split(',').map((s) => s.trim()).filter(Boolean)
+  if (parts.length >= 3) return true
+  return parts.length >= 2 && parts.filter((p) => MODEL_TOKEN.test(p)).length >= 2
+}
+
 function hasMultiProduct(model: string): boolean {
-  if (MULTI_PRODUCT.test(model)) return true
+  if (MULTI_PRODUCT.test(model) || isCommaList(model)) return true
   for (const m of model.matchAll(SLASH_PAIR)) {
     const pair = `${m[1]}/${m[2]}`.toLowerCase()
     if (pair !== 'dac/amp' && pair !== 'amp/dac') return true

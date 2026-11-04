@@ -118,6 +118,14 @@ describe('precision (no permanent rejects on real names)', () => {
   it('keeps a comma in a model name', () => {
     expect(sets('Audeze', 'LCD-2 Classic, Closed')).toEqual([])
   })
+  it('flags a two-item comma list where both items have model tokens', () => {
+    expect(sets('Akg', 'K712 Pro, LCD-2 Classic')).toContain('multi-product')
+  })
+  it('flags a comma list of 3+ items', () => {
+    expect(
+      sets('Unique Melody', 'Couple of IEMs, Aful DawnX, Apevoix Nebula, UXUE'),
+    ).toContain('multi-product')
+  })
   it('still flags "with"', () => {
     expect(sets('FiiO', 'JM21 with warranty')).toContain('multi-product')
   })
