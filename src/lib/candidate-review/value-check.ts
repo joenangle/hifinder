@@ -1,4 +1,4 @@
-import { normalizeName, spacedName } from './normalize'
+import { foldName, normalizeName, spacedName } from './normalize'
 
 export type SpecClaim = {
   field: string
@@ -53,21 +53,16 @@ export function htmlToText(html: string): string {
 // ---------------------------------------------------------------------------
 
 /**
- * True when the normalized model appears in the normalized page text and is not
- * immediately followed by a digit ("hd66" must not match "hd660s2").
+ * True when the model appears in the folded page text as a standalone token run:
+ * not preceded by an alphanumeric ("K7" must not match "AK7") and not followed by a
+ * digit ("hd66" must not match "hd660s2"). Spaces, hyphens, and other punctuation
+ * between the model's characters are optional ("HD 660 S2" matches "HD660S2").
  */
 export function modelAppearsOnPage(model: string, text: string): boolean {
   const needle = normalizeName(model)
   if (!needle) return false
-  const haystack = normalizeName(text)
-  let from = 0
-  for (;;) {
-    const at = haystack.indexOf(needle, from)
-    if (at === -1) return false
-    const next = haystack[at + needle.length]
-    if (next === undefined || !/\d/.test(next)) return true
-    from = at + 1
-  }
+  const pattern = needle.split('').join('[^a-z0-9]*')
+  return new RegExp(`(?<![a-z0-9])${pattern}(?![0-9])`).test(foldName(text))
 }
 
 // ---------------------------------------------------------------------------

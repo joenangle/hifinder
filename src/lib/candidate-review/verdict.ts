@@ -61,9 +61,10 @@ export function parseAiVerdict(raw: string): ParseResult {
     return fail(`unknown verdict: ${JSON.stringify(verdict)}`)
   }
 
-  for (const key of ['brand', 'model', 'reason'] as const) {
-    if (typeof data[key] !== 'string') return fail(`${key} must be a string`)
+  for (const key of ['brand', 'model'] as const) {
+    if (typeof data[key] !== 'string' || !data[key].trim()) return fail(`${key} must be a non-empty string`)
   }
+  if (typeof data.reason !== 'string') return fail('reason must be a string')
   if (typeof data.category_clear !== 'boolean') return fail('category_clear must be a boolean')
 
   for (const key of ['category', 'merge_component_id', 'identity_url'] as const) {

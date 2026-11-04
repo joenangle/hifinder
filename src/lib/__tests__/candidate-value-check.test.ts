@@ -225,3 +225,13 @@ describe('regression: neighboring units and currencies', () => {
     expect(htmlToText('&ohm;&ndash;&mdash;a&thinsp;b')).toBe('Ω–—a b')
   })
 })
+
+describe('modelAppearsOnPage: left boundary', () => {
+  it('does not match inside a longer token', () => {
+    expect(modelAppearsOnPage('K7', 'Fiio AK7 player')).toBe(false)
+  })
+  it('matches a standalone model', () => {
+    expect(modelAppearsOnPage('K7', 'FiiO K7 DAC')).toBe(true)
+    expect(modelAppearsOnPage('K7', 'fiio-k7 dac')).toBe(true)
+  })
+})

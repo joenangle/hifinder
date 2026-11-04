@@ -16,6 +16,38 @@ export const REFERENCE_HOSTS = [
 
 const MIN_BRAND_SLUG = 3
 
+// Two-part public suffixes where the brand label sits one position further left.
+const TWO_PART_SUFFIXES = [
+  'co.uk',
+  'com.au',
+  'co.jp',
+  'com.cn',
+  'co.kr',
+  'com.tw',
+  'com.hk',
+  'co.nz',
+]
+const BRAND_SITE_SUFFIXES = [
+  'audio',
+  'hearing',
+  'acoustics',
+  'electronics',
+  'official',
+  'global',
+  'usa',
+  'uk',
+  'europe',
+  'hifi',
+]
+
+/** Second-to-last host label, or third-to-last under a known two-part suffix. */
+function registrableLabel(host: string): string {
+  const labels = host.split('.')
+  const lastTwo = labels.slice(-2).join('.')
+  const idx = TWO_PART_SUFFIXES.includes(lastTwo) ? -3 : -2
+  return labels.at(idx) ?? ''
+}
+
 function hostOf(url: string): string | null {
   try {
     const u = new URL(url)
@@ -42,8 +74,9 @@ export function isTrustedIdentityHost(
     return 'manufacturer'
   }
   const slug = normalizeName(brand)
-  if (slug.length >= MIN_BRAND_SLUG && host.replace(/[^a-z0-9]/g, '').includes(slug)) {
-    return 'manufacturer'
+  if (slug.length >= MIN_BRAND_SLUG) {
+    const label = normalizeName(registrableLabel(host))
+    if (label === slug || BRAND_SITE_SUFFIXES.some((x) => label === slug + x)) return 'manufacturer'
   }
   if (REFERENCE_HOSTS.some((r) => host === r || host.endsWith(`.${r}`))) return 'reference'
   return null
@@ -53,6 +86,7 @@ export type GateInput = {
   ai: AiVerdict
   identityPage: PageResult | null
   specPages: Record<string, PageResult>
+  /** The caller must pass only the candidate's own brand's components. */
   sameBrandCatalog: CatalogEntry[]
   manufacturerHosts: string[]
 }
@@ -82,7 +116,13 @@ export function decideOutcome(input: GateInput): GateOutcome {
 
   const specs: VerifiedSpec[] = ai.specs.map((spec) => {
     const page = specPages[spec.url]
-    return { ...spec, verified: !!page?.ok && valueAppearsOnPage(spec, page.text) }
+    // Evidence counts only from a trusted host whose page names the model.
+    const verified =
+      !!page?.ok &&
+      isTrustedIdentityHost(spec.url, ai.brand, manufacturerHosts) !== null &&
+      modelAppearsOnPage(ai.model, page.text) &&
+      valueAppearsOnPage(spec, page.text)
+    return { ...spec, verified }
   })
   const outcome = (
     status: GateOutcome['status'],
@@ -107,7 +147,12 @@ export function decideOutcome(input: GateInput): GateOutcome {
     failed.push('no_identity_url')
   } else {
     if (!identityPage || !identityPage.ok) failed.push('identity_fetch_failed')
-    else if (!modelAppearsOnPage(ai.model, identityPage.text)) failed.push('identity_not_on_page')
+    else {
+      if (!modelAppearsOnPage(ai.model, identityPage.text)) failed.push('identity_not_on_page')
+      if (!normalizeName(identityPage.text).includes(normalizeName(ai.brand))) {
+        failed.push('brand_not_on_page')
+      }
+    }
     if (isTrustedIdentityHost(ai.identity_url, ai.brand, manufacturerHosts) === null) {
       failed.push('identity_host_untrusted')
     }

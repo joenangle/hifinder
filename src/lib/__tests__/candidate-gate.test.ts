@@ -84,9 +84,17 @@ describe('decideOutcome: approve path', () => {
       'untrusted host',
       {
         ai: baseAi({ identity_url: 'https://www.amazon.com/dp/B0' }),
-        identityPage: page('https://www.amazon.com/dp/B0', 'HD 490 Pro on sale'),
+        identityPage: page('https://www.amazon.com/dp/B0', 'Sennheiser HD 490 Pro on sale'),
       },
       'identity_host_untrusted',
+    ],
+    [
+      'wrong brand on a reference page that has the model',
+      {
+        ai: baseAi({ identity_url: 'https://crinacle.com/hd490' }),
+        identityPage: page('https://crinacle.com/hd490', 'Beyerdynamic HD 490 Pro review'),
+      },
+      'brand_not_on_page',
     ],
     ['category null', { ai: baseAi({ category: null }) }, 'category_invalid'],
     ['category outside enum', { ai: baseAi({ category: 'speaker' }) }, 'category_invalid'],
@@ -120,7 +128,8 @@ describe('decideOutcome: approve path', () => {
       happy({ identityPage: page(IDENTITY_URL, 'Just a moment... Checking your browser') }),
     )
     expect(out.status).toBe('needs_research')
-    expect(out.failed).toEqual(['identity_not_on_page'])
+    // The wall page names neither model nor brand; it is never an identity_fetch_failed.
+    expect(out.failed).toEqual(['identity_not_on_page', 'brand_not_on_page'])
   })
 
   it('trusts a reference host as identity source', () => {
@@ -180,7 +189,7 @@ describe('decideOutcome: spec verification', () => {
     const out = decideOutcome(
       happy({
         ai: baseAi({ specs }),
-        specPages: { [SPEC_URL]: page(SPEC_URL, 'Nominal impedance 120 ohm. Weight 260 g') },
+        specPages: { [SPEC_URL]: page(SPEC_URL, 'Sennheiser HD 490 Pro. Nominal impedance 120 ohm. Weight 260 g') },
       }),
     )
     expect(out.status).toBe('approved')
@@ -195,7 +204,28 @@ describe('decideOutcome: spec verification', () => {
     const out = decideOutcome(
       happy({
         ai: baseAi({ specs: [specs[0]] }),
-        specPages: { [SPEC_URL]: page(SPEC_URL, '120 ohm', { ok: false, status: 500 }) },
+        specPages: { [SPEC_URL]: page(SPEC_URL, 'HD 490 Pro 120 ohm', { ok: false, status: 500 }) },
+      }),
+    )
+    expect(out.specs[0].verified).toBe(false)
+  })
+
+  it('does not verify a value found on an untrusted host', () => {
+    const url = 'https://www.randomshop.com/hd490'
+    const out = decideOutcome(
+      happy({
+        ai: baseAi({ specs: [{ field: 'impedance', value: 120, unit: 'ohm', url }] }),
+        specPages: { [url]: page(url, 'Sennheiser HD 490 Pro impedance 120 ohm') },
+      }),
+    )
+    expect(out.specs[0].verified).toBe(false)
+  })
+
+  it('does not verify a value on a trusted page that lacks the model', () => {
+    const out = decideOutcome(
+      happy({
+        ai: baseAi({ specs: [specs[0]] }),
+        specPages: { [SPEC_URL]: page(SPEC_URL, 'Sennheiser HD 600 impedance 120 ohm') },
       }),
     )
     expect(out.specs[0].verified).toBe(false)
@@ -205,7 +235,7 @@ describe('decideOutcome: spec verification', () => {
     const out = decideOutcome(
       happy({
         ai: baseAi({ verdict: 'reject', specs: [specs[0]] }),
-        specPages: { [SPEC_URL]: page(SPEC_URL, 'impedance 120 ohm') },
+        specPages: { [SPEC_URL]: page(SPEC_URL, 'Sennheiser HD 490 Pro impedance 120 ohm') },
       }),
     )
     expect(out.specs[0].verified).toBe(true)
@@ -252,9 +282,9 @@ describe('parseAiVerdict', () => {
     }
   })
 
-  it('parses JSON wrapped in prose', () => {
+  it('parses fenced JSON; prose with a trailing brace after the JSON fails safe', () => {
     const r = parseAiVerdict(`Here is my verdict:\n${JSON.stringify(valid)}\nHope that helps {really}`)
-    // the trailing "{really}" makes first-{ to last-} invalid: must not throw
+    // the trailing "{really}" makes first-{ to last-} invalid: ok:false, never throws
     expect(r.ok).toBe(false)
     const r2 = parseAiVerdict(`Here is my verdict:\n\`\`\`json\n${JSON.stringify(valid)}\n\`\`\``)
     expect(r2.ok).toBe(true)
@@ -294,6 +324,12 @@ describe('parseAiVerdict', () => {
     expect(parseAiVerdict(withOver({ conflicts: 'none' })).ok).toBe(false)
     expect(parseAiVerdict(withOver({ conflicts: [1] })).ok).toBe(false)
     expect(parseAiVerdict(withOver({ identity_url: 7 })).ok).toBe(false)
+  })
+
+  it('rejects an empty or whitespace brand or model', () => {
+    expect(parseAiVerdict(withOver({ brand: '' })).ok).toBe(false)
+    expect(parseAiVerdict(withOver({ brand: '   ' })).ok).toBe(false)
+    expect(parseAiVerdict(withOver({ model: ' ' })).ok).toBe(false)
   })
 
   it('rejects a non-object payload', () => {
@@ -362,6 +398,22 @@ describe('isTrustedIdentityHost', () => {
     expect(isTrustedIdentityHost('https://www.audio-technica.com/x', 'Audio-technica', [])).toBe('manufacturer')
     expect(isTrustedIdentityHost('https://www.audio-technica.com/x', 'Audio-Technica', [])).toBe('manufacturer')
     expect(isTrustedIdentityHost('https://www.fiio.com/x', 'FIIO', [])).toBe('manufacturer')
+  })
+  it.each([
+    ['https://www.sennheiser-hearing.com/x', 'Sennheiser'],
+    ['https://shop.fiio.com/x', 'FIIO'],
+    ['https://www.fiio.co.uk/x', 'Fiio'],
+  ])('trusts brand site %s', (url, brand) => {
+    expect(isTrustedIdentityHost(url, brand, [])).toBe('manufacturer')
+  })
+  it.each([
+    ['https://sonyrumors.com/x', 'Sony'],
+    ['https://fiio.aliexpress.com/x', 'Fiio'],
+    ['https://fiio-store.myshopify.com/x', 'Fiio'],
+    ['https://sennheiser.fakeshop.io/x', 'Sennheiser'],
+    ['https://akgfans.com/x', 'AKG'],
+  ])('does not trust lookalike %s', (url, brand) => {
+    expect(isTrustedIdentityHost(url, brand, [])).toBeNull()
   })
   it('does not slug-match a 2-letter brand', () => {
     expect(isTrustedIdentityHost('https://www.lg.com/x', 'LG', [])).toBeNull()
