@@ -460,7 +460,8 @@ async function main() {
   let query = supabase
     .from('components')
     .select('id, name, brand, category, price_used_min, price_used_max')
-    .in('category', ['cans', 'iems', 'dac', 'amp', 'combo'])
+    // Mirrors CATEGORY in src/lib/component-categories.ts (CommonJS script, cannot import the TS module)
+    .in('category', ['cans', 'iems', 'dac', 'amp', 'dac_amp'])
     .order('brand', { ascending: true })
     .order('name', { ascending: true });
 
