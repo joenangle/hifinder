@@ -39,10 +39,12 @@ export function findExactDuplicate(
 }
 
 const HTML_ENTITY = /&[a-z]+;|&#\d+;/i
-const MULTI_PRODUCT = /\s\+\s|\s&(amp;)?\s|\band\b|\bw\/|\bwith\b|\bstack\b/i
+// "w/" is left out: it usually adds an accessory ("C200 DAC/AMP w/Remote"), not a product.
+const MULTI_PRODUCT = /\s\+\s|\s&(amp;)?\s|\band\b|\bwith\b|\bstack\b/i
 // A/B where both sides are plain words of 3+ letters ("Magnius/Modius").
-// Digits ("Bifrost 2/64") and category pairs ("DAC/AMP") are not two products.
+// Digits ("Bifrost 2/64") and pairs of category words ("DAC/Headphone Amp") are not two products.
 const SLASH_PAIR = /(?<![a-z0-9])([a-z]{3,})\/([a-z]{3,})(?![a-z0-9])/gi
+const CATEGORY_WORDS = ['dac', 'amp', 'headphone', 'headphones', 'preamp']
 const LISTING_NOISE =
   /\b(price|sold|wts|wtb|shipped|shipping|obo|local|trade)\b|paypal|venmo|zelle|cashapp|repost|bnib|bnis|\b\d+[.,]\d{2}\b|[€£$]\s?\d/i
 const DEVICE_NAME = /\b(xperia|iphone|galaxy|pixel|macbook|ipad)\b/i
@@ -63,11 +65,8 @@ function isCommaList(model: string): boolean {
 
 function hasMultiProduct(model: string): boolean {
   if (MULTI_PRODUCT.test(model) || isCommaList(model)) return true
-  for (const m of model.matchAll(SLASH_PAIR)) {
-    const pair = `${m[1]}/${m[2]}`.toLowerCase()
-    if (pair !== 'dac/amp' && pair !== 'amp/dac') return true
-  }
-  return false
+  const isCategoryWord = (w: string) => CATEGORY_WORDS.includes(w.toLowerCase())
+  return [...model.matchAll(SLASH_PAIR)].some((m) => !isCategoryWord(m[1]) || !isCategoryWord(m[2]))
 }
 
 export function checkCandidateRules(

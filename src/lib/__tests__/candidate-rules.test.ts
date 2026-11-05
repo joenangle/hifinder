@@ -112,8 +112,18 @@ describe('precision (no permanent rejects on real names)', () => {
   it('keeps a numeric slash (Bifrost 2/64)', () => {
     expect(sets('Schiit', 'Bifrost 2/64')).toEqual([])
   })
-  it('keeps the DAC/AMP category pair', () => {
+  it('keeps a pair of category words', () => {
     expect(sets('FiiO', 'K13 R2R DAC/AMP')).toEqual([])
+    expect(sets('Fiio', 'K17 DAC/Headphone Amp')).toEqual([])
+    expect(sets('Topping', 'Headphones/Preamp')).toEqual([])
+  })
+  it('keeps a product with an included accessory after w/', () => {
+    expect(sets('Smsl', 'C200 DAC/AMP w/Remote')).toEqual([])
+    expect(sets('Hifiman', 'Sundara w/ stock pads')).toEqual([])
+  })
+  it('still flags a pair with a non-category word', () => {
+    expect(sets('Schiit', 'Magnius/Modius')).toContain('multi-product')
+    expect(sets('Schiit', 'Magnius/Amp')).toContain('multi-product')
   })
   it('keeps a comma in a model name', () => {
     expect(sets('Audeze', 'LCD-2 Classic, Closed')).toEqual([])
