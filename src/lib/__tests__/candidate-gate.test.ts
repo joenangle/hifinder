@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseAiVerdict, type AiVerdict } from '../candidate-review/verdict'
+import { invalidVerdictLine, parseAiVerdict, type AiVerdict } from '../candidate-review/verdict'
 import {
   buildTrustedBrandSlugs,
   decideOutcome,
@@ -254,6 +254,12 @@ describe('outcomeForInvalidAi', () => {
       mergeComponentId: null,
       specs: [],
     })
+  })
+})
+
+describe('invalidVerdictLine', () => {
+  it('is one line a runbook can match on', () => {
+    expect(invalidVerdictLine('abc', 'no JSON\n  object found')).toBe('invalid abc no JSON object found')
   })
 })
 

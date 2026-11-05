@@ -39,6 +39,11 @@ function parseSpec(raw: unknown, i: number): SpecClaim | string {
   return { field, value, unit: unit ?? null, url }
 }
 
+/** The `apply` stdout line for unparseable AI output: `invalid <id> <error>`, always one line. */
+export function invalidVerdictLine(candidateId: string, error: string): string {
+  return `invalid ${candidateId} ${error.replace(/\s+/g, ' ').trim()}`
+}
+
 /**
  * Parse the verifier's JSON verdict. Takes the first `{` to the last `}` of the
  * raw text, validates every field by hand, and never throws.

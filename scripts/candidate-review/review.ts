@@ -9,6 +9,8 @@
  *   digest  [--days 7] [--send]
  *
  * Exit codes: 0 ok, 1 error, 2 RACE (a candidate changed under us; stop the run).
+ * `apply` on unparseable AI output prints `invalid <id> <error>`, exits 0 and writes
+ * nothing to the DB (only `<run-dir>/<id>.invalid.json`).
  */
 import './db' // loads env first (db.ts imports ../eval/load-env before anything else)
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs'
@@ -19,14 +21,13 @@ import { normalizeName } from '@/lib/candidate-review/normalize'
 import { checkCandidateRules, findExactDuplicate, type CatalogEntry } from '@/lib/candidate-review/rules'
 import { createPageFetcher, type PageResult } from '@/lib/candidate-review/fetch-page'
 import { modelAppearsOnPage } from '@/lib/candidate-review/value-check'
-import { parseAiVerdict, type AiVerdict } from '@/lib/candidate-review/verdict'
+import { invalidVerdictLine, parseAiVerdict, type AiVerdict } from '@/lib/candidate-review/verdict'
 import {
   buildTrustedBrandSlugs,
   decideOutcome,
   guardRedirect,
   isTrustedIdentityHost,
   outcomeForInvalidAi,
-  type GateOutcome,
 } from '@/lib/candidate-review/gate'
 import {
   buildComponentInsert,
@@ -218,6 +219,28 @@ function readVerdictFile(path: string): VerdictFile {
   return { candidate_id: d.candidate_id, raw: d.raw }
 }
 
+/** Dry-run evidence for unparseable AI output, so the report still lists the candidate. */
+function writeInvalidEvidence(dir: string, candidate: CandidateRow, raw: string, error: string, runId: string): void {
+  const outcome = outcomeForInvalidAi()
+  const evidence = {
+    pipeline_version: VERSION,
+    stage: 'ai',
+    run_id: runId,
+    ai: { raw, error },
+    identity: { url: null, ok: null, status: null, model_found: false },
+    specs: outcome.specs,
+    gate: { status: outcome.status, failed: outcome.failed },
+  }
+  writeFileSync(
+    join(dir, `${candidate.id}.json`),
+    JSON.stringify(
+      { candidate_id: candidate.id, brand: candidate.brand, model: candidate.model, status: outcome.status, evidence, component: null },
+      null,
+      2,
+    ),
+  )
+}
+
 async function cmdApply(args: Args): Promise<void> {
   const file = args.positional[0]
   if (!file) throw new Error('apply needs <verdict-file>')
@@ -234,55 +257,59 @@ async function cmdApply(args: Args): Promise<void> {
   const runId = args.runDir ? basename(args.runDir) : STAMP
 
   const parsed = parseAiVerdict(raw)
-  const ai: AiVerdict | null = parsed.ok ? parsed.verdict : null
-  const brand = ai?.brand ?? candidate.brand
-  const model = ai?.model ?? candidate.model
+  if (!parsed.ok) {
+    // A garbled reply is usually transient: nothing reaches the DB, so the row stays
+    // pending and is retried next run. The runbook stops after 3 of these in a row.
+    const dir = resolveRunDir(args)
+    writeFileSync(
+      join(dir, `${candidate_id}.invalid.json`),
+      JSON.stringify({ candidate_id, raw, error: parsed.error }, null, 2),
+    )
+    if (runDir) writeInvalidEvidence(runDir, candidate, raw, parsed.error, runId)
+    console.log(invalidVerdictLine(candidate_id, parsed.error))
+    return
+  }
+  const ai = parsed.verdict
 
   const catalog = await loadCatalog()
-  const brandRows = sameBrand(catalog, candidate.brand, ...(ai ? [ai.brand] : []))
+  const brandRows = sameBrand(catalog, candidate.brand, ai.brand)
   const manufacturerHosts = manufacturerHostsOf(brandRows)
   const trustedBrandSlugs = buildTrustedBrandSlugs(candidate.brand, catalog)
 
-  let outcome: GateOutcome
+  // One fetcher: serial, cached, retries 429 once. Only an approval needs pages.
+  const fetchPage = createPageFetcher()
+  const specPages: Record<string, PageResult> = {}
   let identityPage: PageResult | null = null
-  if (!ai) {
-    outcome = outcomeForInvalidAi()
-  } else {
-    // One fetcher: serial, cached, retries 429 once. Only an approval needs pages.
-    const fetchPage = createPageFetcher()
-    const specPages: Record<string, PageResult> = {}
-    if (ai.verdict === 'approve') {
-      // Only trusted hosts are fetched; the gate fails untrusted URLs without a page.
-      const trusted = (url: string) =>
-        isTrustedIdentityHost(url, ai.brand, manufacturerHosts, trustedBrandSlugs) !== null
-      // A redirect to an untrusted host is a failed fetch.
-      const fetchTrusted = async (url: string) => guardRedirect(await fetchPage(url), trusted)
-      if (ai.identity_url && trusted(ai.identity_url)) identityPage = await fetchTrusted(ai.identity_url)
-      for (const url of new Set(ai.specs.map((s) => s.url))) {
-        if (trusted(url)) specPages[url] = await fetchTrusted(url)
-      }
+  if (ai.verdict === 'approve') {
+    // Only trusted hosts are fetched; the gate fails untrusted URLs without a page.
+    const trusted = (url: string) =>
+      isTrustedIdentityHost(url, ai.brand, manufacturerHosts, trustedBrandSlugs) !== null
+    // A redirect to an untrusted host is a failed fetch.
+    const fetchTrusted = async (url: string) => guardRedirect(await fetchPage(url), trusted)
+    if (ai.identity_url && trusted(ai.identity_url)) identityPage = await fetchTrusted(ai.identity_url)
+    for (const url of new Set(ai.specs.map((s) => s.url))) {
+      if (trusted(url)) specPages[url] = await fetchTrusted(url)
     }
-    outcome = decideOutcome({
-      ai,
-      identityPage,
-      specPages,
-      sameBrandCatalog: brandRows,
-      manufacturerHosts,
-      trustedBrandSlugs,
-    })
   }
+  let outcome = decideOutcome({
+    ai,
+    identityPage,
+    specPages,
+    sameBrandCatalog: brandRows,
+    manufacturerHosts,
+    trustedBrandSlugs,
+  })
 
   // A crash between insert and update must not double-insert: re-check against fresh data.
-  let freshDuplicate: CatalogEntry | null = null
-  if (ai && outcome.status === 'approved') {
+  if (outcome.status === 'approved') {
     const fresh = sameBrand(await loadCatalog(), candidate.brand, ai.brand)
-    freshDuplicate = findExactDuplicate(ai.brand, ai.model, fresh)
+    const freshDuplicate = findExactDuplicate(ai.brand, ai.model, fresh)
     if (freshDuplicate) {
       outcome = { ...outcome, status: 'merged', failed: ['duplicate_at_insert'], mergeComponentId: freshDuplicate.id }
     }
   }
 
-  const hostKind = ai?.identity_url
+  const hostKind = ai.identity_url
     ? isTrustedIdentityHost(ai.identity_url, ai.brand, manufacturerHosts, trustedBrandSlugs)
     : null
 
@@ -290,24 +317,24 @@ async function cmdApply(args: Args): Promise<void> {
     pipeline_version: VERSION,
     stage: 'ai',
     run_id: runId,
-    ai: ai ?? { raw, error: parsed.ok ? '' : parsed.error },
+    ai,
     identity: {
-      url: ai?.identity_url ?? null,
+      url: ai.identity_url,
       ok: identityPage ? identityPage.ok : null,
       status: identityPage ? identityPage.status : null,
-      model_found: !!(ai && identityPage?.ok && modelAppearsOnPage(ai.model, identityPage.text)),
+      model_found: !!(identityPage?.ok && modelAppearsOnPage(ai.model, identityPage.text)),
     },
     specs: outcome.specs,
     gate: { status: outcome.status, failed: outcome.failed },
   }
 
   const wouldBeComponent =
-    ai && outcome.status === 'approved'
+    outcome.status === 'approved'
       ? buildComponentInsert(candidate, buildApprovalOverrides(candidate, ai, outcome.specs, hostKind))
       : null
 
   const failedText = outcome.failed.length ? ` ${outcome.failed.join(',')}` : ''
-  const line = `${outcome.status} ${brand} ${model}${failedText}`
+  const line = `${outcome.status} ${ai.brand} ${ai.model}${failedText}`
 
   if (runDir) {
     writeFileSync(
@@ -325,7 +352,7 @@ async function cmdApply(args: Args): Promise<void> {
   let detail = outcome.failed.length ? ` (${outcome.failed.join(', ')})` : ''
   const status = outcome.status
   let insertedId: string | null = null
-  if (ai && status === 'approved') {
+  if (status === 'approved') {
     const row = await insertComponentFromCandidate(
       getClient(),
       candidate,
@@ -377,12 +404,16 @@ type RunFile = {
   component: Record<string, unknown> | null
 }
 
+/** Run dirs also hold the batch and each candidate's input, verdict and invalid files. */
+const isEvidenceFile = (f: string) =>
+  f.endsWith('.json') && f !== RULES_FILE && f !== 'batch.json' && !/\.(input|verdict|invalid)\.json$/.test(f)
+
 const cell = (s: unknown) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')
 
 function cmdReport(args: Args): void {
   const dir = args.positional[0]
   if (!dir || !existsSync(dir)) throw new Error('report needs an existing <run-dir>')
-  const files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== RULES_FILE).sort()
+  const files = readdirSync(dir).filter(isEvidenceFile).sort()
   const runs: RunFile[] = []
   for (const f of files) {
     try {

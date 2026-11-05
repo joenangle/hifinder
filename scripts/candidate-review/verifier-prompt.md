@@ -7,7 +7,7 @@ You verify ONE audio-gear candidate for the HiFinder catalog using web search, t
 A JSON object:
 
 - `candidate`: the row to verify (`id`, `brand`, `model`, `category`, price estimate / observed price fields, source info; any field may be null or wrong).
-- `sameBrandCatalog`: components already in the catalog for this brand (`id`, `brand`, `model`, ...).
+- `sameBrandCatalog`: components already in the catalog for this brand (`id`, `brand`, `name`, `category`, `manufacturer_url`). The product name is in `name`.
 - `categories`: the only valid values for `category`.
 
 Candidate `model` strings often carry marketplace title noise from r/AVexchange: location codes ("EU-PT", "CA-ON"), standalone "H"/"W" have/want markers, payment words (PayPal, Cash). Extract the product name from that noise and search for it. If the identity page clearly names that product, set `model` to the page's exact name (the code checks the page, not the candidate string). Noise alone is not a reason for `needs_research`. Two products joined by "+" or "&" are a bundle: `reject` only if the page evidence confirms they are two products.
@@ -41,11 +41,11 @@ At most 3 WebSearch and 2 WebFetch calls in total, one at a time, never in paral
 
 `specs` is optional evidence: at most about 5, and `[]` is better than a guess.
 
-- Include only values you saw verbatim on the page you cite. Prefer citing the `identity_url` page itself.
-- `url`: the page where you saw it. `unit`: the shortest unit token that directly follows the number on the page (e.g. "dB" for "105 dB SPL/mW").
-- The unit must follow the number on the page ("32 Ω", "105 dB"). A currency symbol or code must sit next to the price.
+- Include only values you saw verbatim on the page you cite. Cite the `identity_url` page itself whenever you can: only specs cited from that exact page can fill a catalog column. Specs from any other page are kept as extra specs.
+- `url`: the page where you saw it. `unit`: the full unit exactly as printed right after the number, including any compound ("Ω", "dB/mW", "dB SPL/mW", "dB/Vrms"). Never shorten "105 dB SPL/mW" to "dB".
+- The unit must follow the number on the page ("32 Ω", "105 dB/mW"). A currency symbol or code must sit next to the price.
 - For price use `field: "msrp"`, `value` as a number, and `unit` = the ISO currency code shown ("USD", "EUR", "GBP", "JPY", "CAD", "AUD"). Never convert currencies.
-- Useful field names that map to catalog columns: `impedance`, `driver_type`, `msrp`, `sensitivity_db_mw`, `sensitivity_db_v`. Other field names are allowed and are stored as extra specs.
+- Useful field names that map to catalog columns: `impedance` (unit Ω or ohm), `driver_type`, `msrp`, `sensitivity_db_mw` (unit dB/mW or dB SPL/mW), `sensitivity_db_v` (unit dB/V or dB/Vrms). A number with no unit, or a bare "dB", never fills a column. Never put a dB/V figure in `sensitivity_db_mw` or the reverse. Other field names are allowed and are stored as extra specs.
 - Do not add `manufacturer_url` as a spec; `identity_url` serves that purpose.
 - Booleans never verify; do not use them.
 - Strings (e.g. `driver_type`) must appear on the page as whole words.
