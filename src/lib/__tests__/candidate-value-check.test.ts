@@ -277,3 +277,22 @@ describe('modelAppearsOnPage: left boundary', () => {
     expect(modelAppearsOnPage('K7', 'fiio-k7 dac')).toBe(true)
   })
 })
+
+describe('valueAppearsOnPage: numeric strings follow the number path', () => {
+  const page = 'Impedance: 32Ω Sensitivity: 113dB/Vrms@1kHz Weight: 340g'
+  it.each([
+    ['impedance', '113', 'Ω'],
+    ['sensitivity_db_mw', '113', 'dB/mW'],
+    ['impedance', ' 113 ', 'Ω'],
+    ['msrp', '340', 'USD'],
+  ])('%s "%s" %s does not verify', (field, value, unit) => {
+    expect(valueAppearsOnPage(claim({ field, value, unit }), page)).toBe(false)
+  })
+  it('a supported numeric string verifies like the number', () => {
+    expect(valueAppearsOnPage(claim({ field: 'impedance', value: '32', unit: 'Ω' }), page)).toBe(true)
+  })
+  it('non-numeric strings keep the word path', () => {
+    expect(valueAppearsOnPage(claim({ field: 'weight', value: 'Imped' }), page)).toBe(false)
+    expect(valueAppearsOnPage(claim({ field: 'impedance', value: 'Impedance' }), page)).toBe(true)
+  })
+})

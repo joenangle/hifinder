@@ -94,7 +94,7 @@ describe('buildApprovalOverrides', () => {
     expect(o.impedance).toBe(300)
   })
 
-  it('accepts numeric strings for numeric columns', () => {
+  it('converts a verified numeric string for a numeric column (verification itself is value-check\'s job)', () => {
     const o = buildApprovalOverrides(candidate, ai, [spec('impedance', '300', true, 'Ω')], null)
     expect(o.impedance).toBe(300)
   })
@@ -311,5 +311,39 @@ describe('FiiO FT1 end to end (live page text)', () => {
     expect(out.specs[0].verified).toBe(true) // the menu names "FT1" on the sibling page
     expect(o.impedance).toBeNull()
     expect(o.technical_specs).toEqual({ impedance: { value: 64, unit: 'Ω', url: FT1_PRO_URL } })
+  })
+})
+
+describe('FiiO FT1: numeric strings need the same unit proof as numbers', () => {
+  const verdict: AiVerdict = { ...ai, brand: 'FiiO', model: 'FT1', identity_url: FT1_URL }
+  const run = (field: string, value: string, unit: string | null) => {
+    const v = { ...verdict, specs: [{ field, value, unit, url: FT1_URL }] }
+    const out = decideOutcome({
+      ai: v,
+      identityPage: { url: FT1_URL, ok: true, status: 200, text: FT1_TEXT },
+      specPages: { [FT1_URL]: { url: FT1_URL, ok: true, status: 200, text: FT1_TEXT } },
+      sameBrandCatalog: [],
+      manufacturerHosts: ['fiio.com'],
+      trustedBrandSlugs: ['fiio'],
+    })
+    return { out, o: buildApprovalOverrides(candidate, v, out.specs, 'manufacturer') }
+  }
+
+  it.each([
+    ['impedance', '113', 'Ω', 'impedance'],
+    ['sensitivity_db_mw', '113', 'dB/mW', 'sensitivity_db_mw'],
+    ['sensitivity_db_v', '32', 'dB/V', 'sensitivity_db_v'],
+    ['sensitivity_db_v', '98', 'dB/Vrms', 'sensitivity_db_v'],
+    ['msrp', '340', 'USD', 'price_new'],
+  ] as const)('%s "%s" %s is not verified and fills no column', (field, value, unit, column) => {
+    const { out, o } = run(field, value, unit)
+    expect(out.specs[0].verified).toBe(false)
+    expect((o as Record<string, unknown>)[column] ?? null).toBeNull()
+  })
+
+  it('a correct numeric string still verifies and fills the column', () => {
+    const { out, o } = run('impedance', '32', 'Ω')
+    expect(out.specs[0].verified).toBe(true)
+    expect(o.impedance).toBe(32)
   })
 })

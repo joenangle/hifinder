@@ -227,8 +227,12 @@ function stringAppears(value: string, text: string): boolean {
 
 /** Mechanically checks that a cited spec value really appears on the page text. */
 export function valueAppearsOnPage(claim: SpecClaim, text: string): boolean {
-  const { value } = claim
-  if (typeof value === 'boolean') return false
+  if (typeof claim.value === 'boolean') return false
+
+  // A purely numeric string is a number: it gets the same unit and price proof
+  // (approval.ts converts such strings to numbers when filling columns).
+  let value: string | number = claim.value
+  if (typeof value === 'string' && /^\d+(\.\d+)?$/.test(value.trim())) value = Number(value.trim())
 
   if (typeof value === 'string') return stringAppears(value, text)
   if (!Number.isFinite(value)) return false
