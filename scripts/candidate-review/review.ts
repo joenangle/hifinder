@@ -8,7 +8,7 @@
  *   invalidate
  *   digest  [--days 7] [--send]
  *
- * Exit codes: 0 ok, 1 error, 2 RACE (a candidate changed under us; stop the run).
+ * Exit codes: 0 ok, 1 error (including `locked`: a real rules/apply is already running), 2 RACE (a candidate changed under us; stop the run).
  * `apply` on unparseable AI output prints `invalid <id> <error>`, exits 0 and writes
  * nothing to the DB (only `<run-dir>/<id>.invalid.json`).
  */
@@ -36,6 +36,7 @@ import {
 } from '@/lib/candidate-review/insert-component'
 import { buildApprovalOverrides } from '@/lib/candidate-review/approval'
 import { buildDigest } from '@/lib/candidate-review/digest'
+import { withRunLock } from '@/lib/candidate-review/run-lock'
 import { Resend } from 'resend'
 import { getCandidate, getClient, listPending, loadCatalog, writeVerdict } from './db'
 
@@ -43,6 +44,7 @@ const BOT = 'candidate-review-bot'
 const VERSION = 'v1'
 const RUNS_DIR = join(__dirname, 'runs')
 const RULES_FILE = 'rules.json'
+const LOCK_FILE = join(RUNS_DIR, '.lock')
 
 /** Failure after a component was inserted: the next run's rules stage will merge the leftover candidate. */
 class OrphanError extends Error {
@@ -309,6 +311,7 @@ async function cmdApply(args: Args): Promise<void> {
     }
   }
 
+  const catalogBrands = brandRows.map((r) => r.brand)
   const hostKind = ai.identity_url
     ? isTrustedIdentityHost(ai.identity_url, ai.brand, manufacturerHosts, trustedBrandSlugs)
     : null
@@ -330,7 +333,7 @@ async function cmdApply(args: Args): Promise<void> {
 
   const wouldBeComponent =
     outcome.status === 'approved'
-      ? buildComponentInsert(candidate, buildApprovalOverrides(candidate, ai, outcome.specs, hostKind))
+      ? buildComponentInsert(candidate, buildApprovalOverrides(candidate, ai, outcome.specs, hostKind, catalogBrands))
       : null
 
   const failedText = outcome.failed.length ? ` ${outcome.failed.join(',')}` : ''
@@ -356,7 +359,7 @@ async function cmdApply(args: Args): Promise<void> {
     const row = await insertComponentFromCandidate(
       getClient(),
       candidate,
-      buildApprovalOverrides(candidate, ai, outcome.specs, hostKind),
+      buildApprovalOverrides(candidate, ai, outcome.specs, hostKind, catalogBrands),
     )
     insertedId = row.id
     detail = ` → component ${row.id}`
@@ -563,9 +566,10 @@ async function main(): Promise<void> {
   const [cmd, ...rest] = process.argv.slice(2)
   const args = parseArgs(rest)
   switch (cmd) {
-    case 'rules': return cmdRules(args)
+    // Real runs are exclusive: overlapping runs could double-insert.
+    case 'rules': return args.dryRun ? cmdRules(args) : withRunLock(LOCK_FILE, () => cmdRules(args))
     case 'next': return cmdNext(args)
-    case 'apply': return cmdApply(args)
+    case 'apply': return args.dryRun ? cmdApply(args) : withRunLock(LOCK_FILE, () => cmdApply(args))
     case 'report': return cmdReport(args)
     case 'invalidate': return cmdInvalidate()
     case 'digest': return cmdDigest(args)

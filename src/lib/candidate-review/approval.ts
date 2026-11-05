@@ -1,5 +1,6 @@
 import { normalizeCategory } from '../component-categories'
 import type { VerifiedSpec } from './gate'
+import { normalizeName } from './normalize'
 import {
   SPEC_COLUMN_MAP,
   seedUsedPriceRange,
@@ -50,6 +51,16 @@ function toFiniteNumber(value: string | number | boolean): number | null {
   return null
 }
 
+/** The catalog's commonest spelling of `brand`, or `brand` itself if the catalog has none. */
+function catalogSpelling(brand: string, catalogBrands: readonly string[]): string {
+  const key = normalizeName(brand)
+  const counts = new Map<string, number>()
+  for (const b of catalogBrands) {
+    if (normalizeName(b) === key) counts.set(b, (counts.get(b) ?? 0) + 1)
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? brand
+}
+
 /**
  * Overrides for `insertComponentFromCandidate` when the bot approves a candidate.
  *
@@ -62,12 +73,13 @@ export function buildApprovalOverrides(
   ai: AiVerdict,
   specs: VerifiedSpec[],
   identityHostKind: 'manufacturer' | 'reference' | null,
+  catalogBrands: readonly string[] = [],
 ): Partial<ComponentInsert> {
   const category = normalizeCategory(ai.category)
   if (!category) throw new Error(`cannot approve ${candidate.id}: category ${ai.category} is invalid`)
 
   const overrides: Partial<ComponentInsert> = {
-    brand: ai.brand,
+    brand: catalogSpelling(ai.brand, catalogBrands),
     name: ai.model,
     category,
     source: 'candidate_review_bot',

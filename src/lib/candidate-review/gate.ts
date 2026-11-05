@@ -193,7 +193,10 @@ export function decideOutcome(input: GateInput): GateOutcome {
   else if (!ai.category_clear) failed.push('category_unclear')
 
   if (ai.conflicts.length > 0) failed.push('conflicts')
-  if (findExactDuplicate(ai.brand, ai.model, sameBrandCatalog)) failed.push('duplicate')
+  const duplicate = findExactDuplicate(ai.brand, ai.model, sameBrandCatalog)
+  if (duplicate) failed.push('duplicate')
 
+  // Identity fully verified and already cataloged: the same product, so merge.
+  if (duplicate && failed.length === 1) return outcome('merged', failed, duplicate.id)
   return failed.length === 0 ? outcome('approved') : outcome('needs_research', failed)
 }

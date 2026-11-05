@@ -238,6 +238,18 @@ describe('buildApprovalOverrides', () => {
       expect(o.technical_specs).toHaveProperty('impedance')
     })
   })
+
+  describe('brand spelling', () => {
+    it('uses the catalog spelling when a catalog brand normalizes the same', () => {
+      const o = buildApprovalOverrides(candidate, { ...ai, brand: 'FIIO' }, [], null, ['Fiio', 'FiiO', 'Sennheiser', 'FiiO'])
+      expect(o.brand).toBe('FiiO') // the commonest spelling when the catalog itself varies
+    })
+
+    it('keeps the AI spelling for a brand the catalog does not have', () => {
+      const o = buildApprovalOverrides(candidate, { ...ai, brand: 'Newco Audio' }, [], null, ['FiiO'])
+      expect(o.brand).toBe('Newco Audio')
+    })
+  })
 })
 
 describe('FiiO FT1 end to end (live page text)', () => {

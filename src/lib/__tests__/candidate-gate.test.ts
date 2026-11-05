@@ -104,20 +104,31 @@ describe('decideOutcome: approve path', () => {
     ['category outside enum', { ai: baseAi({ category: 'speaker' }) }, 'category_invalid'],
     ['category unclear', { ai: baseAi({ category_clear: false }) }, 'category_unclear'],
     ['conflicts', { ai: baseAi({ conflicts: ['sources disagree on impedance'] }) }, 'conflicts'],
-    [
-      'duplicate',
-      {
-        sameBrandCatalog: [
-          { id: 'c-2', brand: 'sennheiser', name: 'HD490 PRO', category: CATEGORY.CANS, manufacturer_url: null },
-        ],
-      },
-      'duplicate',
-    ],
   ]
   it.each(flips)('single flip: %s', (_label, over, code) => {
     const out = decideOutcome(happy(over))
     expect(out.status).toBe('needs_research')
     expect(out.failed).toEqual([code])
+  })
+
+  describe('duplicate', () => {
+    const sameBrandCatalog = [
+      { id: 'c-2', brand: 'sennheiser', name: 'HD490 PRO', category: CATEGORY.CANS, manufacturer_url: null },
+    ]
+
+    it('merges into the duplicate when it is the only failure', () => {
+      const out = decideOutcome(happy({ sameBrandCatalog }))
+      expect(out.status).toBe('merged')
+      expect(out.failed).toEqual(['duplicate'])
+      expect(out.mergeComponentId).toBe('c-2')
+    })
+
+    it('stays needs_research when identity was not fully verified', () => {
+      const out = decideOutcome(happy({ sameBrandCatalog, identityPage: null }))
+      expect(out.status).toBe('needs_research')
+      expect(out.failed).toEqual(['identity_fetch_failed', 'duplicate'])
+      expect(out.mergeComponentId).toBeNull()
+    })
   })
 
   it('collects every failure, not just the first', () => {
