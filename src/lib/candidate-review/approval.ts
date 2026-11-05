@@ -8,7 +8,7 @@ import {
   type ComponentInsert,
 } from './insert-component'
 import type { AiVerdict } from './verdict'
-import { canonicalUnit } from './value-check'
+import { canonicalUnit, NUMERIC_STRING } from './value-check'
 
 // No Next.js imports here: the candidate-review CLI (tsx) imports this module.
 
@@ -46,8 +46,8 @@ function pageKey(url: string): string | null {
 }
 
 function toFiniteNumber(value: string | number | boolean): number | null {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : null
-  if (typeof value === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(value)) return Number(value)
+  if (typeof value === 'number') return Number.isFinite(value) && value >= 0 ? value : null
+  if (typeof value === 'string' && NUMERIC_STRING.test(value.trim())) return Number(value.trim())
   return null
 }
 

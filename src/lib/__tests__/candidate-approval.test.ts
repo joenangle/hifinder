@@ -341,9 +341,24 @@ describe('FiiO FT1: numeric strings need the same unit proof as numbers', () => 
     expect((o as Record<string, unknown>)[column] ?? null).toBeNull()
   })
 
+  it.each([
+    ['impedance', '-113', 'Ω'],
+    ['impedance', '-32', 'Ω'],
+    ['sensitivity_db_mw', '-113', 'dB/mW'],
+  ] as const)('negative %s "%s" fills no column (it may stay a technical spec)', (field, value, unit) => {
+    const { o } = run(field, value, unit)
+    expect((o as Record<string, unknown>)[field] ?? null).toBeNull()
+  })
+
   it('a correct numeric string still verifies and fills the column', () => {
     const { out, o } = run('impedance', '32', 'Ω')
     expect(out.specs[0].verified).toBe(true)
     expect(o.impedance).toBe(32)
+  })
+
+  it('a negative number value fills no column', () => {
+    const v = { ...verdict, specs: [] }
+    const o = buildApprovalOverrides(candidate, v, [spec('impedance', -113, true, 'Ω', FT1_URL)], 'manufacturer')
+    expect(o.impedance ?? null).toBeNull()
   })
 })
