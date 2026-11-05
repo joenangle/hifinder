@@ -1,3 +1,4 @@
+import type { Json } from '@/types/supabase'
 import '../eval/load-env' // MUST be first: loads .env.local before the client reads env
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from '@/types/supabase'
@@ -74,6 +75,21 @@ export async function writeVerdict(id: string, patch: CandidatePatch): Promise<b
   const { data, error } = await getClient()
     .from('new_component_candidates')
     .update(patch)
+    .eq('id', id)
+    .eq('status', 'pending')
+    .select('id')
+  if (error) throw error
+  return data.length > 0
+}
+
+/**
+ * Transient-failure retry: updates ONLY review_evidence, and only on a row still
+ * `pending`. Status, reviewed_at and reviewed_by stay untouched. False when no row matched.
+ */
+export async function writeRetry(id: string, evidence: Json): Promise<boolean> {
+  const { data, error } = await getClient()
+    .from('new_component_candidates')
+    .update({ review_evidence: evidence })
     .eq('id', id)
     .eq('status', 'pending')
     .select('id')

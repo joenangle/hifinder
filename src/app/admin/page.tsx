@@ -47,6 +47,7 @@ interface ScraperStats {
 // The two shapes the review pipeline writes into review_evidence
 type ReviewEvidence =
   | { pipeline_version: string; stage: 'rules'; reasons: string[] }
+  | { pipeline_version: string; stage: 'retry'; retry_count: number; last_retry_at: string; reason: string }
   | { pipeline_version: string; stage: 'ai'; gate: { status: string; failed: string[] }; [key: string]: unknown }
 
 interface ComponentCandidate {
@@ -947,6 +948,13 @@ export default function AdminPage() {
                             {candidate.review_evidence.gate.failed?.length > 0 && (
                               <span> (failed: {candidate.review_evidence.gate.failed.join(', ')})</span>
                             )}
+                          </>
+                        ) : candidate.review_evidence.stage === 'retry' ? (
+                          <>
+                            <span className="font-semibold text-primary">
+                              Retry {candidate.review_evidence.retry_count}:
+                            </span>{' '}
+                            {candidate.review_evidence.reason}
                           </>
                         ) : 'reasons' in candidate.review_evidence && Array.isArray(candidate.review_evidence.reasons) ? (
                           <>

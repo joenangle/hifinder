@@ -156,9 +156,15 @@ written in the catalog's spelling when the catalog has that brand.
 
 **Outcomes.** `rejected` is permanent, so rules are high-precision and "couldn't find it" is
 never a reject. `needs_research` is parked: nobody reviews it, it just isn't in the catalog.
-An unparseable verifier reply is not an outcome: `apply` writes nothing to the DB, keeps the
-raw reply in `<run-dir>/<id>.invalid.json`, prints `invalid <id> <error>` and exits 0, so the
-row stays pending and is retried. The nightly stops after 3 `invalid` lines in a row.
+Transient failures retry instead of parking (`retry.ts`: `MAX_RETRIES` 3, `RETRY_COOLDOWN_DAYS` 2).
+An unparseable verifier reply (`invalid <id> <error>`) or an approve whose trusted identity page
+failed with 429, 5xx or a timeout (`retry <id> <reason>`) leaves the row `pending` and updates only
+`review_evidence` (`stage: 'retry'`, `retry_count`, `last_retry_at`, `reason`); `next` skips it
+during the cooldown, and the third failure parks it as `needs_research` through the normal path
+(invalid output: `ai_output_invalid`; fetch: the gate's `identity_fetch_failed`). The raw invalid
+reply stays in `<run-dir>/<id>.invalid.json`. 403/404 are not transient. Spec-page fetch failures
+just leave that spec unverified. The nightly stops after 3 `invalid` lines in a row (`retry` lines
+don't count).
 Approval needs no price. `price_used_min/max` are seeded from observed prices only with
 >= 2 listings, both > 0, and max <= 2x min; otherwise null. The daily Reverb job
 (`scripts/reverb-priceguide-scraper.js`, now including `dac_amp`) fills prices for unpriced components.

@@ -9,8 +9,11 @@
  *   digest  [--days 7] [--send]
  *
  * Exit codes: 0 ok, 1 error (including `locked`: a real rules/apply is already running), 2 RACE (a candidate changed under us; stop the run).
- * `apply` on unparseable AI output prints `invalid <id> <error>`, exits 0 and writes
- * nothing to the DB (only `<run-dir>/<id>.invalid.json`).
+ * `apply` on unparseable AI output, or an approve whose trusted identity page failed
+ * transiently (429, 5xx, timeout), retries: it prints `invalid <id> <error>` or
+ * `retry <id> <reason>`, exits 0, and the row stays pending with only `review_evidence`
+ * updated (stage 'retry'; `next` skips it for RETRY_COOLDOWN_DAYS). After MAX_RETRIES
+ * the candidate parks as needs_research through the normal path.
  */
 import './db' // loads env first (db.ts imports ../eval/load-env before anything else)
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs'
@@ -36,9 +39,10 @@ import {
 } from '@/lib/candidate-review/insert-component'
 import { buildApprovalOverrides } from '@/lib/candidate-review/approval'
 import { buildDigest } from '@/lib/candidate-review/digest'
+import { isCoolingDown, isTransientFetchFailure, planRetry } from '@/lib/candidate-review/retry'
 import { withRunLock } from '@/lib/candidate-review/run-lock'
 import { Resend } from 'resend'
-import { getCandidate, getClient, listPending, loadCatalog, writeVerdict } from './db'
+import { getCandidate, getClient, listPending, loadCatalog, writeRetry, writeVerdict } from './db'
 
 const BOT = 'candidate-review-bot'
 const VERSION = 'v1'
@@ -193,9 +197,11 @@ async function cmdNext(args: Args): Promise<void> {
   if (!args.limit) throw new Error('next needs --limit N')
   // Rule-flagged rows never reach the AI (so a dry run, which writes nothing, stays clean).
   // Oldest first; fill up to --limit with survivors.
+  const now = new Date()
   const [catalog, allPending] = await Promise.all([loadCatalog(), listPending()])
   const pending = allPending
     .filter((c) => checkCandidateRules(c, catalog).reasons.length === 0)
+    .filter((c) => !isCoolingDown(c.review_evidence, now))
     .slice(0, args.limit)
   const categories = Object.values(CATEGORY)
   const batch = pending.map((candidate) => ({
@@ -258,17 +264,47 @@ async function cmdApply(args: Args): Promise<void> {
   const runDir = args.dryRun ? resolveRunDir(args) : null
   const runId = args.runDir ? basename(args.runDir) : STAMP
 
+  const now = new Date()
   const parsed = parseAiVerdict(raw)
   if (!parsed.ok) {
-    // A garbled reply is usually transient: nothing reaches the DB, so the row stays
-    // pending and is retried next run. The runbook stops after 3 of these in a row.
     const dir = resolveRunDir(args)
     writeFileSync(
       join(dir, `${candidate_id}.invalid.json`),
       JSON.stringify({ candidate_id, raw, error: parsed.error }, null, 2),
     )
-    if (runDir) writeInvalidEvidence(runDir, candidate, raw, parsed.error, runId)
-    console.log(invalidVerdictLine(candidate_id, parsed.error))
+    const plan = planRetry(candidate.review_evidence, `ai_output_invalid: ${parsed.error}`, now)
+    if (plan.action === 'retry') {
+      // Usually transient: the row stays pending (only review_evidence changes) and is retried later.
+      if (runDir) console.log(`${invalidVerdictLine(candidate_id, parsed.error)}  [dry run]`)
+      else if (!(await writeRetry(candidate_id, plan.evidence as unknown as Json))) {
+        console.log(`skip ${candidate_id} not pending`)
+      } else console.log(invalidVerdictLine(candidate_id, parsed.error))
+      return
+    }
+    // Out of retries: park through the normal needs_research path.
+    const outcome = outcomeForInvalidAi()
+    if (runDir) {
+      writeInvalidEvidence(runDir, candidate, raw, parsed.error, runId)
+      console.log(`${outcome.status} ${candidate.brand} ${candidate.model} ${outcome.failed.join(',')}  [dry run]`)
+      return
+    }
+    const ok = await writeVerdict(candidate_id, {
+      status: outcome.status,
+      merged_with_component_id: null,
+      review_evidence: {
+        pipeline_version: VERSION,
+        stage: 'ai',
+        run_id: runId,
+        ai: { raw, error: parsed.error },
+        identity: { url: null, ok: null, status: null, model_found: false },
+        specs: [],
+        gate: { status: outcome.status, failed: outcome.failed },
+      } as unknown as Json,
+      review_notes: noteLine(outcome.status, ` (${outcome.failed.join(', ')})`),
+      reviewed_at: now.toISOString(),
+      reviewed_by: BOT,
+    })
+    console.log(ok ? `${outcome.status} ${candidate.brand} ${candidate.model} ${outcome.failed.join(',')}` : `skip ${candidate_id} not pending`)
     return
   }
   const ai = parsed.verdict
@@ -292,6 +328,25 @@ async function cmdApply(args: Args): Promise<void> {
     for (const url of new Set(ai.specs.map((s) => s.url))) {
       if (trusted(url)) specPages[url] = await fetchTrusted(url)
     }
+  }
+  // A trusted identity page that failed transiently is not evidence about the product:
+  // retry later instead of parking a real product (the gate is skipped).
+  if (ai.verdict === 'approve' && isTransientFetchFailure(identityPage)) {
+    const why = `identity_fetch: ${identityPage!.status ?? identityPage!.error ?? 'no response'}`
+    const plan = planRetry(candidate.review_evidence, why, now)
+    if (plan.action === 'retry') {
+      const retryLine = `retry ${candidate_id} ${why}`
+      if (runDir) {
+        writeFileSync(
+          join(runDir, `${candidate_id}.retry.json`),
+          JSON.stringify({ candidate_id, brand: candidate.brand, model: candidate.model, evidence: plan.evidence }, null, 2),
+        )
+        console.log(`${retryLine}  [dry run -> ${join(runDir, `${candidate_id}.retry.json`)}]`)
+      } else if (await writeRetry(candidate_id, plan.evidence as unknown as Json)) console.log(retryLine)
+      else console.log(`skip ${candidate_id} not pending`)
+      return
+    }
+    // park: fall through, the gate records identity_fetch_failed.
   }
   let outcome = decideOutcome({
     ai,
@@ -409,7 +464,7 @@ type RunFile = {
 
 /** Run dirs also hold the batch and each candidate's input, verdict and invalid files. */
 const isEvidenceFile = (f: string) =>
-  f.endsWith('.json') && f !== RULES_FILE && f !== 'batch.json' && !/\.(input|verdict|invalid)\.json$/.test(f)
+  f.endsWith('.json') && f !== RULES_FILE && f !== 'batch.json' && !/\.(input|verdict|invalid|retry)\.json$/.test(f)
 
 const cell = (s: unknown) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')
 

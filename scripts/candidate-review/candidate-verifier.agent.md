@@ -28,6 +28,7 @@ At most 3 WebSearch and 2 WebFetch calls in total, one at a time, never in paral
 
 1. The product's official page on the manufacturer's own site (the brand's own domain, e.g. fiio.com, sennheiser-hearing.com). This is your `identity_url`. Its host should be recognizably the brand's own domain (e.g. fiio.com for FiiO) or a reference host; otherwise expect `needs_research`. If none exists, a page from crinacle.com, audiosciencereview.com, rtings.com, squig.link, headphones.com, or soundstagenetwork.com is acceptable.
 2. The page must name the exact model AND the brand in its text. A JS-only or bot-wall page does not count; try the other trusted source.
+3. If search results make the official page URL clear (right host, right product) but WebFetch of it fails (429, timeout, block), still give that URL as `identity_url` and use `approve` when nothing else is in doubt: the code fetches the page itself and checks the model and brand. Do not cite specs you did not see on a page you fetched.
 
 ## Verdicts
 
