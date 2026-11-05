@@ -106,8 +106,8 @@ endpoint that writes or sends email.
 
 **Source of truth:** `src/lib/candidate-review/` (`normalize`, `rules`, `fetch-page`,
 `value-check`, `verdict`, `gate`, `approval`, `insert-component`, `digest`, `run-lock`) and
-`scripts/candidate-review/` (`review.ts`, `db.ts`, `verifier-prompt.md`, `NIGHTLY.md`,
-`candidate-verifier.agent.md`).
+`scripts/candidate-review/` (`review.ts`, `db.ts`, `NIGHTLY.md`,
+`candidate-verifier.agent.md`, which holds the whole verifier prompt).
 Design: `docs/superpowers/specs/2026-11-03-candidate-review-pipeline-design.md`.
 
 **AI proposes, code decides.** `new_component_candidates.status = 'pending'` means "no
@@ -116,9 +116,11 @@ verdict yet"; every write is conditional on `.eq('status', 'pending')`. Evidence
 Stages: deterministic rules, then a Sonnet verifier (one candidate at a time, max 3 searches
 and 2 fetches), then a mechanical re-fetch of every cited page, then `decideOutcome`
 (`gate.ts`), which alone approves. The verifier reads untrusted web pages, so it runs as the
-`candidate-verifier` agent (Read, WebSearch, WebFetch only). `.claude/` is gitignored: the
+`candidate-verifier` agent (WebSearch and WebFetch only, no file access; the candidate JSON is
+passed in the spawn prompt as data). `.claude/` is gitignored: the
 tracked copy is `scripts/candidate-review/candidate-verifier.agent.md`, installed to
-`/Users/joe/hifinder/.claude/agents/candidate-verifier.md`; the nightly stops if it is missing.
+`/Users/joe/hifinder/.claude/agents/candidate-verifier.md`; the nightly `cmp`s the two and stops if
+they differ or the install is missing.
 
 ```bash
 npm run --silent review:candidates -- rules [--dry-run] [--limit N] [--run-dir DIR]
