@@ -21,7 +21,9 @@ import { createPageFetcher, type PageResult } from '@/lib/candidate-review/fetch
 import { modelAppearsOnPage } from '@/lib/candidate-review/value-check'
 import { parseAiVerdict, type AiVerdict } from '@/lib/candidate-review/verdict'
 import {
+  buildTrustedBrandSlugs,
   decideOutcome,
+  guardRedirect,
   isTrustedIdentityHost,
   outcomeForInvalidAi,
   type GateOutcome,
@@ -239,6 +241,7 @@ async function cmdApply(args: Args): Promise<void> {
   const catalog = await loadCatalog()
   const brandRows = sameBrand(catalog, candidate.brand, ...(ai ? [ai.brand] : []))
   const manufacturerHosts = manufacturerHostsOf(brandRows)
+  const trustedBrandSlugs = buildTrustedBrandSlugs(candidate.brand, catalog)
 
   let outcome: GateOutcome
   let identityPage: PageResult | null = null
@@ -250,10 +253,13 @@ async function cmdApply(args: Args): Promise<void> {
     const specPages: Record<string, PageResult> = {}
     if (ai.verdict === 'approve') {
       // Only trusted hosts are fetched; the gate fails untrusted URLs without a page.
-      const trusted = (url: string) => isTrustedIdentityHost(url, ai.brand, manufacturerHosts) !== null
-      if (ai.identity_url && trusted(ai.identity_url)) identityPage = await fetchPage(ai.identity_url)
+      const trusted = (url: string) =>
+        isTrustedIdentityHost(url, ai.brand, manufacturerHosts, trustedBrandSlugs) !== null
+      // A redirect to an untrusted host is a failed fetch.
+      const fetchTrusted = async (url: string) => guardRedirect(await fetchPage(url), trusted)
+      if (ai.identity_url && trusted(ai.identity_url)) identityPage = await fetchTrusted(ai.identity_url)
       for (const url of new Set(ai.specs.map((s) => s.url))) {
-        if (trusted(url)) specPages[url] = await fetchPage(url)
+        if (trusted(url)) specPages[url] = await fetchTrusted(url)
       }
     }
     outcome = decideOutcome({
@@ -262,6 +268,7 @@ async function cmdApply(args: Args): Promise<void> {
       specPages,
       sameBrandCatalog: brandRows,
       manufacturerHosts,
+      trustedBrandSlugs,
     })
   }
 
@@ -276,7 +283,7 @@ async function cmdApply(args: Args): Promise<void> {
   }
 
   const hostKind = ai?.identity_url
-    ? isTrustedIdentityHost(ai.identity_url, ai.brand, manufacturerHosts)
+    ? isTrustedIdentityHost(ai.identity_url, ai.brand, manufacturerHosts, trustedBrandSlugs)
     : null
 
   const evidence = {

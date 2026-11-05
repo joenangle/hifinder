@@ -18,6 +18,20 @@ describe('createPageFetcher', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(2)
   })
 
+  it('records the final url after redirects', async () => {
+    const res = resp(200, 'x')
+    Object.defineProperty(res, 'url', { value: 'https://b.test/moved' })
+    const fetchImpl = vi.fn().mockResolvedValue(res)
+    const result = await createPageFetcher({ fetchImpl: fetchImpl as unknown as typeof fetch })('https://a.test/x')
+    expect(result).toMatchObject({ url: 'https://a.test/x', finalUrl: 'https://b.test/moved' })
+  })
+
+  it('falls back to the requested url when the response has none', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(resp(200, 'x'))
+    const result = await createPageFetcher({ fetchImpl: fetchImpl as unknown as typeof fetch })('https://a.test/x')
+    expect(result.finalUrl).toBe('https://a.test/x')
+  })
+
   it('sends the bot User-Agent', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(resp(200, 'x'))
     await createPageFetcher({ fetchImpl: fetchImpl as unknown as typeof fetch })('https://a.test/x')

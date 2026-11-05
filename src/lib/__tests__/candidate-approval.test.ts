@@ -259,6 +259,7 @@ describe('FiiO FT1 end to end (live page text)', () => {
       },
       sameBrandCatalog: [],
       manufacturerHosts: ['fiio.com'],
+      trustedBrandSlugs: ['fiio'],
     })
     return { out, o: buildApprovalOverrides(candidate, verdict, out.specs, 'manufacturer') }
   }

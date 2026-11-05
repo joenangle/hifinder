@@ -2,6 +2,8 @@ import { htmlToText } from './value-check'
 
 export type PageResult = {
   url: string
+  /** Where redirects ended up. Absent when no response arrived. */
+  finalUrl?: string
   ok: boolean
   status: number | null
   text: string
@@ -59,12 +61,13 @@ export function createPageFetcher(
         signal: controller.signal,
       })
       const retryAfter = res.headers.get('retry-after')
+      const finalUrl = res.url || url
       if (!res.ok) {
-        return { result: { url, ok: false, status: res.status, text: '' }, retryAfter }
+        return { result: { url, finalUrl, ok: false, status: res.status, text: '' }, retryAfter }
       }
       const body = await res.text()
       return {
-        result: { url, ok: true, status: res.status, text: htmlToText(body) },
+        result: { url, finalUrl, ok: true, status: res.status, text: htmlToText(body) },
         retryAfter,
       }
     } catch (err) {

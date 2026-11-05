@@ -1,13 +1,16 @@
 import { describe, it, expect } from 'vitest'
 import { parseAiVerdict, type AiVerdict } from '../candidate-review/verdict'
 import {
+  buildTrustedBrandSlugs,
   decideOutcome,
+  guardRedirect,
   isTrustedIdentityHost,
   outcomeForInvalidAi,
   type GateInput,
 } from '../candidate-review/gate'
 import type { PageResult } from '../candidate-review/fetch-page'
 import type { CatalogEntry } from '../candidate-review/rules'
+import { normalizeName } from '../candidate-review/normalize'
 import { CATEGORY } from '../component-categories'
 
 const IDENTITY_URL = 'https://www.sennheiser-hearing.com/en-US/p/hd-490-pro/'
@@ -51,6 +54,7 @@ const happy = (over: Partial<GateInput> = {}): GateInput => ({
   specPages: {},
   sameBrandCatalog: catalog,
   manufacturerHosts: ['sennheiser-hearing.com'],
+  trustedBrandSlugs: ['sennheiser'],
   ...over,
 })
 
@@ -379,32 +383,36 @@ describe('parseAiVerdict', () => {
   })
 })
 
+/** Trust check with the brand already on the allowlist. */
+const trust = (url: string, brand: string, hosts: string[] = []) =>
+  isTrustedIdentityHost(url, brand, hosts, [normalizeName(brand)])
+
 describe('isTrustedIdentityHost', () => {
   it('matches the brand slug in the host', () => {
-    expect(isTrustedIdentityHost('https://www.fiio.com/k7', 'Fiio', [])).toBe('manufacturer')
+    expect(trust('https://www.fiio.com/k7', 'Fiio', [])).toBe('manufacturer')
   })
   it('rejects a retailer', () => {
-    expect(isTrustedIdentityHost('https://www.amazon.com/dp/1', 'Fiio', [])).toBeNull()
+    expect(trust('https://www.amazon.com/dp/1', 'Fiio', [])).toBeNull()
   })
   it('recognizes reference hosts and their subdomains', () => {
-    expect(isTrustedIdentityHost('https://crinacle.com/x', 'Moondrop', [])).toBe('reference')
-    expect(isTrustedIdentityHost('https://www.rtings.com/headphones/x', 'Moondrop', [])).toBe('reference')
-    expect(isTrustedIdentityHost('https://graphtool.squig.link/', 'Moondrop', [])).toBe('reference')
+    expect(trust('https://crinacle.com/x', 'Moondrop', [])).toBe('reference')
+    expect(trust('https://www.rtings.com/headphones/x', 'Moondrop', [])).toBe('reference')
+    expect(trust('https://graphtool.squig.link/', 'Moondrop', [])).toBe('reference')
   })
   it('does not treat lookalike hosts as reference', () => {
-    expect(isTrustedIdentityHost('https://notcrinacle.com/x', 'Moondrop', [])).toBeNull()
+    expect(trust('https://notcrinacle.com/x', 'Moondrop', [])).toBeNull()
   })
   it('matches brand spelling variants', () => {
-    expect(isTrustedIdentityHost('https://www.audio-technica.com/x', 'Audio-technica', [])).toBe('manufacturer')
-    expect(isTrustedIdentityHost('https://www.audio-technica.com/x', 'Audio-Technica', [])).toBe('manufacturer')
-    expect(isTrustedIdentityHost('https://www.fiio.com/x', 'FIIO', [])).toBe('manufacturer')
+    expect(trust('https://www.audio-technica.com/x', 'Audio-technica', [])).toBe('manufacturer')
+    expect(trust('https://www.audio-technica.com/x', 'Audio-Technica', [])).toBe('manufacturer')
+    expect(trust('https://www.fiio.com/x', 'FIIO', [])).toBe('manufacturer')
   })
   it.each([
     ['https://www.sennheiser-hearing.com/x', 'Sennheiser'],
     ['https://shop.fiio.com/x', 'FIIO'],
     ['https://www.fiio.co.uk/x', 'Fiio'],
   ])('trusts brand site %s', (url, brand) => {
-    expect(isTrustedIdentityHost(url, brand, [])).toBe('manufacturer')
+    expect(trust(url, brand, [])).toBe('manufacturer')
   })
   it.each([
     ['https://sonyrumors.com/x', 'Sony'],
@@ -413,23 +421,129 @@ describe('isTrustedIdentityHost', () => {
     ['https://sennheiser.fakeshop.io/x', 'Sennheiser'],
     ['https://akgfans.com/x', 'AKG'],
   ])('does not trust lookalike %s', (url, brand) => {
-    expect(isTrustedIdentityHost(url, brand, [])).toBeNull()
+    expect(trust(url, brand, [])).toBeNull()
   })
   it('does not slug-match a 2-letter brand', () => {
-    expect(isTrustedIdentityHost('https://www.lg.com/x', 'LG', [])).toBeNull()
-    expect(isTrustedIdentityHost('https://www.lg.com/x', 'LG', ['lg.com'])).toBe('manufacturer')
+    expect(trust('https://www.lg.com/x', 'LG', [])).toBeNull()
+    expect(trust('https://www.lg.com/x', 'LG', ['lg.com'])).toBe('manufacturer')
   })
   it('matches an explicit manufacturer host, www-insensitive', () => {
-    expect(isTrustedIdentityHost('https://WWW.Sennheiser-Hearing.com/x', 'Sennheiser', ['sennheiser-hearing.com'])).toBe(
+    expect(trust('https://WWW.Sennheiser-Hearing.com/x', 'Sennheiser', ['sennheiser-hearing.com'])).toBe(
       'manufacturer',
     )
   })
   it('manufacturer wins over reference', () => {
-    expect(isTrustedIdentityHost('https://www.headphones.com/x', 'Headphones', [])).toBe('manufacturer')
+    expect(trust('https://www.headphones.com/x', 'Headphones', [])).toBe('manufacturer')
   })
   it('returns null for unparseable or non-http urls', () => {
-    expect(isTrustedIdentityHost('not a url', 'Fiio', [])).toBeNull()
-    expect(isTrustedIdentityHost('ftp://fiio.com/x', 'Fiio', [])).toBeNull()
-    expect(isTrustedIdentityHost('javascript:alert(1)', 'Fiio', [])).toBeNull()
+    expect(trust('not a url', 'Fiio', [])).toBeNull()
+    expect(trust('ftp://fiio.com/x', 'Fiio', [])).toBeNull()
+    expect(trust('javascript:alert(1)', 'Fiio', [])).toBeNull()
+  })
+
+  it('does not slug-trust a brand outside the allowlist', () => {
+    // The AI named the brand "Amazon"; nothing ties that to the candidate or catalog.
+    expect(isTrustedIdentityHost('https://www.amazon.com/dp/1', 'Amazon', [], ['fiio', 'sony'])).toBeNull()
+    expect(isTrustedIdentityHost('https://www.fiio.com/x', 'Fiio', [], [])).toBeNull()
+  })
+  it('still honors exact hosts and reference hosts for an unlisted brand', () => {
+    expect(isTrustedIdentityHost('https://www.fiio.com/x', 'Fiio', ['fiio.com'], [])).toBe('manufacturer')
+    expect(isTrustedIdentityHost('https://crinacle.com/x', 'Newco', [], [])).toBe('reference')
+  })
+  it.each([
+    ['http://169.254.169.254/latest/meta-data', '169'],
+    ['http://2852039166/latest/meta-data', '169'], // the URL parser folds this to 169.254.169.254
+    ['http://10.0.0.1/x', '10'],
+    ['http://[::1]/x', 'Fiio'],
+    ['http://[fd00::1]/x', 'Fiio'],
+    ['https://fiio.local/x', 'Fiio'],
+    ['https://fiio.local./x', 'Fiio'],
+    ['https://fiio.internal/x', 'Fiio'],
+    ['https://fiio.lan/x', 'Fiio'],
+    ['https://fiio.localhost/x', 'Fiio'],
+    ['http://fiio/x', 'Fiio'],
+    ['http://localhost/x', 'localhost'],
+  ])('never trusts non-public host %s', (url, brand) => {
+    expect(trust(url, brand)).toBeNull()
+    // An explicit host list cannot bring one back.
+    expect(isTrustedIdentityHost(url, brand, [new URL(url).hostname], [normalizeName(brand)])).toBeNull()
+  })
+})
+
+describe('buildTrustedBrandSlugs', () => {
+  it('holds the candidate brand and every catalog brand, normalized', () => {
+    const slugs = buildTrustedBrandSlugs('Audio-technica', [
+      { brand: 'FiiO' },
+      { brand: 'Fiio' },
+      { brand: 'Sennheiser' },
+    ])
+    expect([...slugs].sort()).toEqual(['audiotechnica', 'fiio', 'sennheiser'])
+  })
+  it('drops a brand that normalizes to nothing', () => {
+    expect(buildTrustedBrandSlugs('索尼', [])).toEqual([])
+  })
+})
+
+describe('guardRedirect', () => {
+  const ok = page('https://www.fiio.com/ft1', 'FiiO FT1')
+  const onlyFiio = (url: string) => url.includes('fiio.com')
+
+  it('passes a page with no recorded redirect or a trusted target', () => {
+    expect(guardRedirect(ok, onlyFiio)).toBe(ok)
+    const moved = { ...ok, finalUrl: 'https://fiio.com/products/ft1' }
+    expect(guardRedirect(moved, onlyFiio)).toBe(moved)
+  })
+  it('turns an untrusted redirect target into a failed fetch', () => {
+    const out = guardRedirect({ ...ok, finalUrl: 'https://evil.example/ft1' }, onlyFiio)
+    expect(out).toMatchObject({ ok: false, text: '', error: 'redirect_untrusted: https://evil.example/ft1' })
+  })
+  it('leaves a failed page alone', () => {
+    const failed = { ...ok, ok: false, finalUrl: 'https://evil.example/ft1' }
+    expect(guardRedirect(failed, onlyFiio)).toBe(failed)
+  })
+})
+
+describe('decideOutcome: host trust', () => {
+  it('does not trust a host derived from an unconnected AI brand', () => {
+    const url = 'https://www.amazon.com/dp/B0'
+    const out = decideOutcome(
+      happy({
+        ai: baseAi({ brand: 'Amazon', identity_url: url }),
+        identityPage: page(url, 'Amazon HD 490 Pro'),
+        manufacturerHosts: [],
+      }),
+    )
+    expect(out.failed).toEqual(['identity_host_untrusted'])
+  })
+
+  it('fails the fetch when the identity page redirected to an untrusted host', () => {
+    const out = decideOutcome(
+      happy({ identityPage: page(IDENTITY_URL, 'Sennheiser HD 490 Pro', { finalUrl: 'https://evil.example/x' }) }),
+    )
+    expect(out.status).toBe('needs_research')
+    expect(out.failed).toEqual(['identity_fetch_failed'])
+  })
+
+  it('does not verify a spec whose page redirected to an untrusted host', () => {
+    const out = decideOutcome(
+      happy({
+        ai: baseAi({ specs: [{ field: 'impedance', value: 120, unit: 'ohm', url: SPEC_URL }] }),
+        specPages: {
+          [SPEC_URL]: page(SPEC_URL, 'Sennheiser HD 490 Pro 120 ohm', { finalUrl: 'https://evil.example/x' }),
+        },
+      }),
+    )
+    expect(out.specs[0].verified).toBe(false)
+  })
+
+  it('accepts a redirect within trusted hosts', () => {
+    const out = decideOutcome(
+      happy({
+        identityPage: page(IDENTITY_URL, 'Sennheiser HD 490 Pro', {
+          finalUrl: 'https://www.sennheiser-hearing.com/en-GB/p/hd-490-pro/',
+        }),
+      }),
+    )
+    expect(out.status).toBe('approved')
   })
 })

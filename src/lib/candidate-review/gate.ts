@@ -48,38 +48,66 @@ function registrableLabel(host: string): string {
   return labels.at(idx) ?? ''
 }
 
+const PRIVATE_HOST_SUFFIXES = ['.local', '.internal', '.lan', '.localhost']
+
 function hostOf(url: string): string | null {
   try {
     const u = new URL(url)
     if (u.protocol !== 'http:' && u.protocol !== 'https:') return null
-    return u.hostname.toLowerCase().replace(/^www\./, '')
+    return u.hostname.toLowerCase().replace(/\.+$/, '').replace(/^www\./, '')
   } catch {
     return null
   }
 }
 
 /**
+ * IP literals (the URL parser has already folded decimal and hex forms to dotted
+ * quads), single-label names and private suffixes are never public sites.
+ */
+function isPublicHost(host: string): boolean {
+  if (host.startsWith('[') || /^\d+(\.\d+){3}$/.test(host)) return false
+  if (!host.includes('.')) return false
+  return !PRIVATE_HOST_SUFFIXES.some((suffix) => host.endsWith(suffix))
+}
+
+/**
  * Who published the identity page. 'manufacturer' wins over 'reference'.
  * `manufacturerHosts` are hosts of existing manufacturer_url values for the brand.
+ * `trustedBrandSlugs` (see `buildTrustedBrandSlugs`) limits which brands may be
+ * trusted from the host name alone: the AI picks `brand`, so without this list
+ * brand "Amazon" would make amazon.com a manufacturer.
  */
 export function isTrustedIdentityHost(
   url: string,
   brand: string,
   manufacturerHosts: string[],
+  trustedBrandSlugs: readonly string[],
 ): 'manufacturer' | 'reference' | null {
   const host = hostOf(url)
-  if (!host) return null
+  if (!host || !isPublicHost(host)) return null
 
   if (manufacturerHosts.some((h) => h.toLowerCase().replace(/^www\./, '') === host)) {
     return 'manufacturer'
   }
   const slug = normalizeName(brand)
-  if (slug.length >= MIN_BRAND_SLUG) {
+  if (slug.length >= MIN_BRAND_SLUG && trustedBrandSlugs.includes(slug)) {
     const label = normalizeName(registrableLabel(host))
     if (label === slug || BRAND_SITE_SUFFIXES.some((x) => label === slug + x)) return 'manufacturer'
   }
   if (REFERENCE_HOSTS.some((r) => host === r || host.endsWith(`.${r}`))) return 'reference'
   return null
+}
+
+/** Brands that may earn host-name trust: the candidate's own, and every catalog brand. */
+export function buildTrustedBrandSlugs(candidateBrand: string, catalog: { brand: string }[]): string[] {
+  const slugs = [candidateBrand, ...catalog.map((c) => c.brand)].map(normalizeName).filter(Boolean)
+  return [...new Set(slugs)]
+}
+
+/** A page that landed on an untrusted host after redirects counts as a failed fetch. */
+export function guardRedirect(page: PageResult, isTrusted: (url: string) => boolean): PageResult {
+  if (!page.ok || !page.finalUrl || isTrusted(page.finalUrl)) return page
+  return { ...page, ok: false, text: '', error: `redirect_untrusted: ${page.finalUrl}` }
 }
 
 export type GateInput = {
@@ -89,6 +117,7 @@ export type GateInput = {
   /** The caller must pass only the candidate's own brand's components. */
   sameBrandCatalog: CatalogEntry[]
   manufacturerHosts: string[]
+  trustedBrandSlugs: readonly string[]
 }
 
 export type VerifiedSpec = SpecClaim & { verified: boolean }
@@ -112,14 +141,18 @@ const KNOWN_CATEGORIES: readonly string[] = Object.values(CATEGORY)
  * and every failing condition is reported.
  */
 export function decideOutcome(input: GateInput): GateOutcome {
-  const { ai, identityPage, specPages, sameBrandCatalog, manufacturerHosts } = input
+  const { ai, specPages, sameBrandCatalog, manufacturerHosts, trustedBrandSlugs } = input
+  const isTrusted = (url: string) =>
+    isTrustedIdentityHost(url, ai.brand, manufacturerHosts, trustedBrandSlugs) !== null
+  const identityPage = input.identityPage && guardRedirect(input.identityPage, isTrusted)
 
   const specs: VerifiedSpec[] = ai.specs.map((spec) => {
-    const page = specPages[spec.url]
+    const raw = specPages[spec.url]
+    const page = raw && guardRedirect(raw, isTrusted)
     // Evidence counts only from a trusted host whose page names the model.
     const verified =
       !!page?.ok &&
-      isTrustedIdentityHost(spec.url, ai.brand, manufacturerHosts) !== null &&
+      isTrusted(spec.url) &&
       modelAppearsOnPage(ai.model, page.text) &&
       valueAppearsOnPage(spec, page.text)
     return { ...spec, verified }
@@ -153,9 +186,7 @@ export function decideOutcome(input: GateInput): GateOutcome {
         failed.push('brand_not_on_page')
       }
     }
-    if (isTrustedIdentityHost(ai.identity_url, ai.brand, manufacturerHosts) === null) {
-      failed.push('identity_host_untrusted')
-    }
+    if (!isTrusted(ai.identity_url)) failed.push('identity_host_untrusted')
   }
 
   if (ai.category === null || !KNOWN_CATEGORIES.includes(ai.category)) failed.push('category_invalid')
