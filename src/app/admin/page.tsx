@@ -9,6 +9,12 @@ import FlaggedListingsTab from '@/components/admin/FlaggedListingsTab'
 
 type Tab = 'scraper-stats' | 'candidates' | 'components-database' | 'add-component' | 'flagged-listings' | 'users'
 
+const CANDIDATE_STATUSES = ['pending', 'approved', 'merged', 'rejected', 'needs_research', 'all'] as const
+type CandidateStatus = (typeof CANDIDATE_STATUSES)[number]
+
+const candidatesUrl = (status: CandidateStatus) =>
+  `/api/admin/component-candidates?status=${status}&sortBy=listing_count&sortOrder=desc`
+
 interface RegistryUser {
   id: string
   email: string | null
@@ -137,6 +143,7 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<Tab>('components-database')
   const [scraperStats, setScraperStats] = useState<ScraperStats | null>(null)
   const [candidates, setCandidates] = useState<CandidatesResponse | null>(null)
+  const [candidateStatus, setCandidateStatus] = useState<CandidateStatus>('pending')
   const [users, setUsers] = useState<UsersResponse | null>(null)
   const [flaggedListingsCount, setFlaggedListingsCount] = useState<number>(0)
   const [loading, setLoading] = useState(true)
@@ -193,7 +200,7 @@ export default function AdminPage() {
           const data = await res.json()
           setScraperStats(data)
         } else if (activeTab === 'candidates') {
-          const res = await fetch('/api/admin/component-candidates?status=pending&sortBy=listing_count&sortOrder=desc')
+          const res = await fetch(candidatesUrl(candidateStatus))
           const data = await res.json()
           setCandidates(data)
         } else if (activeTab === 'users') {
@@ -209,7 +216,7 @@ export default function AdminPage() {
     }
 
     fetchData()
-  }, [activeTab, status])
+  }, [activeTab, status, candidateStatus])
 
   // Fetch candidate details when selected
   useEffect(() => {
@@ -335,7 +342,7 @@ export default function AdminPage() {
         alert(`✅ ${data.message}`)
         // Refresh candidates list
         setSelectedCandidate(null)
-        const refreshRes = await fetch('/api/admin/component-candidates?status=pending&sortBy=listing_count&sortOrder=desc')
+        const refreshRes = await fetch(candidatesUrl(candidateStatus))
         const refreshData = await refreshRes.json()
         setCandidates(refreshData)
       } else {
@@ -360,7 +367,7 @@ export default function AdminPage() {
       if (res.ok) {
         alert('✅ Candidate rejected')
         setSelectedCandidate(null)
-        const refreshRes = await fetch('/api/admin/component-candidates?status=pending&sortBy=listing_count&sortOrder=desc')
+        const refreshRes = await fetch(candidatesUrl(candidateStatus))
         const refreshData = await refreshRes.json()
         setCandidates(refreshData)
       } else {
@@ -736,6 +743,25 @@ export default function AdminPage() {
             {/* Candidates List */}
             <div className="lg:col-span-2 space-y-4">
               <div className="card p-6 mb-4">
+                <div className="mb-4 flex items-center gap-3 text-sm">
+                  <label htmlFor="candidate-status" className="text-tertiary">Status</label>
+                  <select
+                    id="candidate-status"
+                    value={candidateStatus}
+                    onChange={(e) => {
+                      if (isEditing && !confirm('You have unsaved changes. Are you sure you want to switch lists?')) return
+                      setIsEditing(false)
+                      setEditedCandidate(null)
+                      setSelectedCandidate(null)
+                      setCandidateStatus(e.target.value as CandidateStatus)
+                    }}
+                    className="px-3 py-2 bg-surface-hover border rounded text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+                  >
+                    {CANDIDATE_STATUSES.map((s) => (
+                      <option key={s} value={s}>{s.replace('_', ' ')}</option>
+                    ))}
+                  </select>
+                </div>
                 <div className="grid grid-cols-3 gap-4 text-sm">
                   <div>
                     <span className="text-tertiary">Total Pending:</span>
@@ -754,8 +780,12 @@ export default function AdminPage() {
 
               {candidates.candidates.length === 0 ? (
                 <div className="card p-12 text-center">
-                  <p className="text-tertiary text-lg">No pending candidates</p>
-                  <p className="text-tertiary text-sm mt-2">Check back after the next scraper run</p>
+                  <p className="text-tertiary text-lg">
+                    No {candidateStatus === 'all' ? '' : `${candidateStatus.replace('_', ' ')} `}candidates
+                  </p>
+                  {candidateStatus === 'pending' && (
+                    <p className="text-tertiary text-sm mt-2">Check back after the next scraper run</p>
+                  )}
                 </div>
               ) : (
                 candidates.candidates.map((candidate) => (
@@ -1299,6 +1329,8 @@ export default function AdminPage() {
                     </div>
                   </div>
 
+                  {/* Approved and merged rows already have a component. */}
+                  {candidateDetails.candidate.status !== 'approved' && candidateDetails.candidate.status !== 'merged' && (
                   <div className="flex gap-3">
                     <button
                       onClick={() => handleApproveCandidate(selectedCandidate)}
@@ -1315,6 +1347,7 @@ export default function AdminPage() {
                       ✗ Reject
                     </button>
                   </div>
+                  )}
                 </div>
               ) : (
                 <div className="card p-12 text-center sticky top-20">
