@@ -105,8 +105,9 @@ endpoint that writes or sends email.
 ## Candidate Review Pipeline
 
 **Source of truth:** `src/lib/candidate-review/` (`normalize`, `rules`, `fetch-page`,
-`value-check`, `verdict`, `gate`, `approval`, `insert-component`, `digest`) and
-`scripts/candidate-review/` (`review.ts`, `db.ts`, `verifier-prompt.md`, `NIGHTLY.md`).
+`value-check`, `verdict`, `gate`, `approval`, `insert-component`, `digest`, `run-lock`) and
+`scripts/candidate-review/` (`review.ts`, `db.ts`, `verifier-prompt.md`, `NIGHTLY.md`,
+`candidate-verifier.agent.md`).
 Design: `docs/superpowers/specs/2026-11-03-candidate-review-pipeline-design.md`.
 
 **AI proposes, code decides.** `new_component_candidates.status = 'pending'` means "no
@@ -114,7 +115,10 @@ verdict yet"; every write is conditional on `.eq('status', 'pending')`. Evidence
 `review_evidence` jsonb (`pipeline_version: 'v1'`) with `reviewed_by = 'candidate-review-bot'`.
 Stages: deterministic rules, then a Sonnet verifier (one candidate at a time, max 3 searches
 and 2 fetches), then a mechanical re-fetch of every cited page, then `decideOutcome`
-(`gate.ts`), which alone approves.
+(`gate.ts`), which alone approves. The verifier reads untrusted web pages, so it runs as the
+`candidate-verifier` agent (Read, WebSearch, WebFetch only). `.claude/` is gitignored: the
+tracked copy is `scripts/candidate-review/candidate-verifier.agent.md`, installed to
+`/Users/joe/hifinder/.claude/agents/candidate-verifier.md`; the nightly stops if it is missing.
 
 ```bash
 npm run --silent review:candidates -- rules [--dry-run] [--limit N] [--run-dir DIR]
@@ -127,15 +131,32 @@ npm run --silent review:candidates -- invalidate                  # after approv
 `--silent` matters whenever output is piped: npm's banner goes to stdout and breaks JSON.
 
 **Approval gate** (all must hold, every failure is recorded): identity URL fetched OK; model
-appears on the page; brand appears on the page; host is trusted (brand's registrable domain,
-incl. `audio`/`hifi`-style suffixes and `co.uk`-type suffixes, or a reference site such as
-crinacle/ASR/rtings); category in the enum and clear; no conflicts; no exact duplicate.
-Specs count only if the value appears as a standalone token (not inside a larger number or SKU) on a trusted page naming the model; unverified specs are
-dropped and never block approval. Only a USD `msrp` goes to `price_new`; `manufacturer_url`
-comes only from a manufacturer identity URL.
+appears on the page; brand appears on the page; host is trusted; category in the enum and
+clear; no conflicts; no exact duplicate. If `duplicate` is the only failure the candidate
+merges into that component.
+
+**Host trust** (`isTrustedIdentityHost`): an exact existing `manufacturer_url` host for the
+brand, a reference site (crinacle/ASR/rtings...), or the brand's registrable domain (incl.
+`audio`/`hifi`-style and `co.uk`-type suffixes). That last one needs the brand on
+`trustedBrandSlugs` (the candidate's brand or a catalog brand), because the AI picks the brand.
+IP literals, single-label hosts and `.local/.internal/.lan/.localhost` are never trusted, and
+a page that redirected to an untrusted host (`finalUrl`) is a failed fetch.
+
+**Specs.** A spec is verified if the value appears as a standalone token (not inside a larger
+number or SKU) on a trusted page naming the model; unverified specs are dropped and never
+block approval. A verified spec fills a column only when cited from the identity page itself
+(site menus name sibling models on every page) and when its unit fits (`COLUMN_UNITS` in
+`approval.ts`): `impedance` needs ohms, `sensitivity_db_mw` needs dB/mW or dB SPL/mW,
+`sensitivity_db_v` needs dB/V or dB/Vrms. A number with no unit, or a bare dB, never fills a
+column. Only a USD `msrp` goes to `price_new`; `manufacturer_url` comes only from a
+manufacturer identity URL. Every other verified spec goes to `technical_specs`. The brand is
+written in the catalog's spelling when the catalog has that brand.
 
 **Outcomes.** `rejected` is permanent, so rules are high-precision and "couldn't find it" is
 never a reject. `needs_research` is parked: nobody reviews it, it just isn't in the catalog.
+An unparseable verifier reply is not an outcome: `apply` writes nothing to the DB, keeps the
+raw reply in `<run-dir>/<id>.invalid.json`, prints `invalid <id> <error>` and exits 0, so the
+row stays pending and is retried. The nightly stops after 3 `invalid` lines in a row.
 Approval needs no price. `price_used_min/max` are seeded from observed prices only with
 >= 2 listings, both > 0, and max <= 2x min; otherwise null. The daily Reverb job
 (`scripts/reverb-priceguide-scraper.js`, now including `dac_amp`) fills prices for unpriced components.
@@ -144,7 +165,11 @@ Approval needs no price. `price_used_min/max` are seeded from observed prices on
 `13 9 * * 1` to `REVIEW_DIGEST_TO`. Scheduled tasks run only while the desktop app is open
 and run from `/Users/joe/hifinder`, so code must be merged there. Exit code 2 (`ORPHAN` or
 `RACE`) stops the nightly run: a component may exist without its candidate updated, so a
-human must look.
+human must look. Real `rules` and `apply` hold `scripts/candidate-review/runs/.lock`; if it is
+held they print `locked` and exit 1 (a lock over 2 hours old is taken over with a warning).
+
+**Admin.** The candidates tab has a status selector (pending by default), which is how to see
+bot-reviewed rows and their evidence. Approve and Reject are hidden on approved and merged rows.
 
 **Known gaps:** digital audio players aren't a catalog category (they park in `needs_research`);
 a candidate "X" can match an "X Pro" page lexically (the verifier is told to copy the page's full model name).
