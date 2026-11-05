@@ -78,16 +78,38 @@ const CURRENCY_ALIASES: Record<string, string[]> = {
   AUD: ['a$', 'aud'],
 }
 
+// Keyed by canonical unit. Compound sensitivity units are their own units: a bare
+// "db" claim never stands in for either of them (see approval.ts COLUMN_UNITS).
 const UNIT_ALIASES: Record<string, string[]> = {
   ohm: ['ω', 'ohm', 'ohms'],
   db: ['db'],
+  'db/mw': ['db/mw', 'db spl/mw'],
+  'db/v': ['db/v', 'db/vrms'],
   mw: ['mw'],
   hz: ['hz'],
   khz: ['khz'],
   v: ['v', 'volt', 'volts'],
 }
 
-const UNIT_SYNONYMS: Record<string, string> = { ω: 'ohm', ohms: 'ohm', volt: 'v', volts: 'v' }
+const UNIT_SYNONYMS: Record<string, string> = {
+  ω: 'ohm',
+  ohms: 'ohm',
+  volt: 'v',
+  volts: 'v',
+  'db spl/mw': 'db/mw',
+  'db/vrms': 'db/v',
+}
+
+/**
+ * Canonical key for a claimed unit: trimmed, lowercased ("Ω" and the ohm sign
+ * both lowercase to "ω"), inner whitespace collapsed, synonyms folded
+ * ("dB SPL/mW" -> "db/mw", "dB/Vrms" -> "db/v"). Null for a missing or blank unit.
+ */
+export function canonicalUnit(unit: string | null | undefined): string | null {
+  const key = (unit ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
+  if (!key) return null
+  return UNIT_SYNONYMS[key] ?? key
+}
 
 const MAX_GAP = 3
 
@@ -187,9 +209,9 @@ function currencyNear(lower: string, token: NumberToken, alias: string): boolean
 const isPriceField = (field: string) => field === 'msrp' || field === 'price' || field.endsWith('_price')
 
 function unitAliases(unit: string): string[] {
-  const key = unit.trim().toLowerCase()
-  const canonical = UNIT_SYNONYMS[key] ?? key
-  return UNIT_ALIASES[canonical] ?? [key]
+  const canonical = canonicalUnit(unit)
+  if (!canonical) return []
+  return UNIT_ALIASES[canonical] ?? [canonical]
 }
 
 /** Word-boundary match on spaced text; purely numeric strings get digit boundaries. */

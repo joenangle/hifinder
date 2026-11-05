@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest'
 import { buildApprovalOverrides } from '../candidate-review/approval'
 import { buildComponentInsert, type CandidateRow } from '../candidate-review/insert-component'
 import type { AiVerdict } from '../candidate-review/verdict'
-import type { VerifiedSpec } from '../candidate-review/gate'
+import { decideOutcome, type VerifiedSpec } from '../candidate-review/gate'
+import type { SpecClaim } from '../candidate-review/value-check'
+import { FT1_PRO_TEXT, FT1_PRO_URL, FT1_TEXT, FT1_URL } from './fixtures/fiio-ft1'
 
 const candidate: CandidateRow = {
   id: 'cand-1',
@@ -55,13 +57,13 @@ const ai: AiVerdict = {
   reason: 'ok',
 }
 
-const spec = (field: string, value: string | number | boolean, verified: boolean, unit: string | null = null): VerifiedSpec => ({
-  field,
-  value,
-  unit,
-  url: `https://www.sennheiser.com/${field}`,
-  verified,
-})
+const spec = (
+  field: string,
+  value: string | number | boolean,
+  verified: boolean,
+  unit: string | null = null,
+  url: string = ai.identity_url!,
+): VerifiedSpec => ({ field, value, unit, url, verified })
 
 describe('buildApprovalOverrides', () => {
   it('sets identity, source and the used-price seed', () => {
@@ -93,7 +95,7 @@ describe('buildApprovalOverrides', () => {
   })
 
   it('accepts numeric strings for numeric columns', () => {
-    const o = buildApprovalOverrides(candidate, ai, [spec('impedance', '300', true)], null)
+    const o = buildApprovalOverrides(candidate, ai, [spec('impedance', '300', true, 'Ω')], null)
     expect(o.impedance).toBe(300)
   })
 
@@ -101,7 +103,7 @@ describe('buildApprovalOverrides', () => {
     const o = buildApprovalOverrides(candidate, ai, [spec('impedance', 'high', true)], null)
     expect(o.impedance).toBeNull()
     expect(o.technical_specs).toEqual({
-      impedance: { value: 'high', unit: null, url: 'https://www.sennheiser.com/impedance' },
+      impedance: { value: 'high', unit: null, url: ai.identity_url },
     })
   })
 
@@ -114,7 +116,7 @@ describe('buildApprovalOverrides', () => {
   it('puts verified unknown fields into technical_specs', () => {
     const o = buildApprovalOverrides(candidate, ai, [spec('weight_g', 260, true, 'g')], null)
     expect(o.technical_specs).toEqual({
-      weight_g: { value: 260, unit: 'g', url: 'https://www.sennheiser.com/weight_g' },
+      weight_g: { value: 260, unit: 'g', url: ai.identity_url },
     })
   })
 
@@ -166,5 +168,135 @@ describe('buildApprovalOverrides', () => {
     expect(o.category).toBe('iems')
     expect(o.price_used_min).toBeNull()
     expect(o.price_used_max).toBeNull()
+  })
+
+  describe('numeric columns need a unit that fits the column', () => {
+    const tech = (o: ReturnType<typeof buildApprovalOverrides>) => o.technical_specs as Record<string, unknown> | undefined
+
+    it.each(['ohm', 'ohms', 'OHM', 'Ω', '\u2126', 'ω'])('impedance with unit %s fills the column', (unit) => {
+      expect(buildApprovalOverrides(candidate, ai, [spec('impedance', 32, true, unit)], null).impedance).toBe(32)
+    })
+
+    it.each([null, 'dB', 'kΩ', 'mW'])('impedance with unit %s goes to technical_specs', (unit) => {
+      const o = buildApprovalOverrides(candidate, ai, [spec('impedance', 113, true, unit)], null)
+      expect(o.impedance).toBeNull()
+      expect(tech(o)).toHaveProperty('impedance')
+    })
+
+    it.each(['dB/mW', 'db/mw', 'dB SPL/mW', 'dB  spl/mW'])('sensitivity_db_mw with unit %s fills the column', (unit) => {
+      expect(buildApprovalOverrides(candidate, ai, [spec('sensitivity_db_mw', 98, true, unit)], null).sensitivity_db_mw).toBe(98)
+    })
+
+    it.each(['dB/V', 'dB/Vrms', 'DB/VRMS'])('sensitivity_db_v with unit %s fills the column', (unit) => {
+      expect(buildApprovalOverrides(candidate, ai, [spec('sensitivity_db_v', 113, true, unit)], null).sensitivity_db_v).toBe(113)
+    })
+
+    it.each([
+      ['sensitivity_db_mw', 'dB'],
+      ['sensitivity_db_mw', null],
+      ['sensitivity_db_mw', 'dB/V'],
+      ['sensitivity_db_v', 'dB'],
+      ['sensitivity_db_v', null],
+      ['sensitivity_db_v', 'dB/mW'],
+    ] as const)('%s with unit %s never fills the column', (field, unit) => {
+      const o = buildApprovalOverrides(candidate, ai, [spec(field, 113, true, unit)], null)
+      expect(o[field] ?? null).toBeNull()
+      expect(tech(o)).toHaveProperty(field)
+    })
+  })
+
+  describe('columns come only from the identity page', () => {
+    it('sends a verified spec from another page to technical_specs', () => {
+      const other = 'https://www.sennheiser.com/hd-660-s2-pro'
+      const o = buildApprovalOverrides(
+        candidate,
+        ai,
+        [spec('impedance', 300, true, 'ohm', other), spec('driver_type', 'dynamic', true, null, other)],
+        null,
+      )
+      expect(o.impedance).toBeNull()
+      expect(o.driver_type).toBeNull()
+      expect(o.technical_specs).toEqual({
+        impedance: { value: 300, unit: 'ohm', url: other },
+        driver_type: { value: 'dynamic', unit: null, url: other },
+      })
+    })
+
+    it('ignores a trailing slash or hash when comparing with the identity url', () => {
+      const specs = [
+        spec('impedance', 300, true, 'ohm', `${ai.identity_url}/`),
+        spec('driver_type', 'dynamic', true, null, `${ai.identity_url}#specs`),
+      ]
+      const o = buildApprovalOverrides(candidate, ai, specs, null)
+      expect(o.impedance).toBe(300)
+      expect(o.driver_type).toBe('dynamic')
+    })
+
+    it('fills no column when there is no identity url', () => {
+      const o = buildApprovalOverrides(candidate, { ...ai, identity_url: null }, [spec('impedance', 300, true, 'ohm')], null)
+      expect(o.impedance).toBeNull()
+      expect(o.technical_specs).toHaveProperty('impedance')
+    })
+  })
+})
+
+describe('FiiO FT1 end to end (live page text)', () => {
+  const ft1Ai = (specs: SpecClaim[]): AiVerdict => ({
+    ...ai,
+    brand: 'FiiO',
+    model: 'FT1',
+    identity_url: FT1_URL,
+    specs,
+  })
+  const run = (specs: SpecClaim[]) => {
+    const verdict = ft1Ai(specs)
+    const out = decideOutcome({
+      ai: verdict,
+      identityPage: { url: FT1_URL, ok: true, status: 200, text: FT1_TEXT },
+      specPages: {
+        [FT1_URL]: { url: FT1_URL, ok: true, status: 200, text: FT1_TEXT },
+        [FT1_PRO_URL]: { url: FT1_PRO_URL, ok: true, status: 200, text: FT1_PRO_TEXT },
+      },
+      sameBrandCatalog: [],
+      manufacturerHosts: ['fiio.com'],
+    })
+    return { out, o: buildApprovalOverrides(candidate, verdict, out.specs, 'manufacturer') }
+  }
+
+  it('a correct verdict is approved and fills every column', () => {
+    const { out, o } = run([
+      { field: 'impedance', value: 32, unit: 'Ω', url: FT1_URL },
+      { field: 'sensitivity_db_mw', value: 98, unit: 'dB/mW', url: FT1_URL },
+      { field: 'sensitivity_db_v', value: 113, unit: 'dB/Vrms', url: FT1_URL },
+      { field: 'driver_type', value: 'dynamic', unit: null, url: FT1_URL },
+    ])
+    expect(out.status).toBe('approved')
+    expect(out.specs.every((s) => s.verified)).toBe(true)
+    expect(o).toMatchObject({ impedance: 32, sensitivity_db_mw: 98, sensitivity_db_v: 113, driver_type: 'dynamic' })
+    expect(o.technical_specs).toBeUndefined()
+  })
+
+  it.each([
+    ['impedance', 113, null],
+    ['sensitivity_db_mw', 113, 'dB'],
+    ['sensitivity_db_v', 32, null],
+  ] as const)('live probe %s=%s unit %s fills no column', (field, value, unit) => {
+    const { out, o } = run([{ field, value, unit, url: FT1_URL }])
+    expect(out.status).toBe('approved')
+    expect(o[field] ?? null).toBeNull()
+  })
+
+  it('a dB/V figure claimed as dB/mW does not verify', () => {
+    const { out, o } = run([{ field: 'sensitivity_db_mw', value: 113, unit: 'dB/mW', url: FT1_URL }])
+    expect(out.specs[0].verified).toBe(false)
+    expect(o.sensitivity_db_mw ?? null).toBeNull()
+    expect(o.technical_specs).toBeUndefined()
+  })
+
+  it('a spec verified on the FT1 PRO sibling page fills no column', () => {
+    const { out, o } = run([{ field: 'impedance', value: 64, unit: 'Ω', url: FT1_PRO_URL }])
+    expect(out.specs[0].verified).toBe(true) // the menu names "FT1" on the sibling page
+    expect(o.impedance).toBeNull()
+    expect(o.technical_specs).toEqual({ impedance: { value: 64, unit: 'Ω', url: FT1_PRO_URL } })
   })
 })

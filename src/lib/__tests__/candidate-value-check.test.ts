@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  canonicalUnit,
   htmlToText,
   modelAppearsOnPage,
   valueAppearsOnPage,
@@ -111,6 +112,47 @@ describe('valueAppearsOnPage: unit values', () => {
 
   it('accepts decimals', () => {
     expect(valueAppearsOnPage(claim({ field: 'output', value: 2.5, unit: 'V' }), 'Output 2.5 V')).toBe(true)
+  })
+})
+
+describe('valueAppearsOnPage: compound sensitivity units', () => {
+  const ft1 = 'Impedance: 32Ω Sensitivity: 98dB/mW@1kHz 113dB/Vrms@1kHz'
+  const s = (value: number, unit: string) => valueAppearsOnPage(claim({ field: 'sensitivity', value, unit }), ft1)
+
+  it('verifies dB/mW and its dB SPL/mW synonym only on the dB/mW figure', () => {
+    expect(s(98, 'dB/mW')).toBe(true)
+    expect(s(98, 'dB SPL/mW')).toBe(true)
+    expect(s(113, 'dB/mW')).toBe(false)
+    expect(valueAppearsOnPage(claim({ field: 'sensitivity', value: 105, unit: 'dB/mW' }), '105 dB SPL/mW')).toBe(true)
+  })
+
+  it('verifies dB/V and dB/Vrms only on the dB/V figure', () => {
+    expect(s(113, 'dB/V')).toBe(true)
+    expect(s(113, 'dB/Vrms')).toBe(true)
+    expect(s(98, 'dB/V')).toBe(false)
+    expect(valueAppearsOnPage(claim({ field: 'sensitivity', value: 102, unit: 'dB/V' }), '102 dB/V at 1 kHz')).toBe(true)
+  })
+})
+
+describe('canonicalUnit', () => {
+  it.each([
+    ['Ω', 'ohm'],
+    ['\u2126', 'ohm'],
+    ['Ohms', 'ohm'],
+    [' dB SPL/mW ', 'db/mw'],
+    ['dB  SPL/mW', 'db/mw'],
+    ['dB/mW', 'db/mw'],
+    ['dB/Vrms', 'db/v'],
+    ['dB/V', 'db/v'],
+    ['dB', 'db'],
+  ])('%s -> %s', (unit, expected) => {
+    expect(canonicalUnit(unit)).toBe(expected)
+  })
+
+  it('is null for a missing or blank unit', () => {
+    expect(canonicalUnit(null)).toBeNull()
+    expect(canonicalUnit(undefined)).toBeNull()
+    expect(canonicalUnit('  ')).toBeNull()
   })
 })
 
