@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-04-fr-tone-blend-design.md` §8. **Depends on** Tasks 1–2 of `2026-12-04-measured-tuning-score.md` (table + import). Tasks 3+ there are not needed to start.
 
-## ⚠ Change from spec §8 (needs Joe's OK before Task B1)
+## Change from spec §8 (approved by Joe 2026-12-06)
 
 The spec's agent searched the web for measurement pages ("fr-finder"). Recon on 2026-12-04 found a cheaper first job. `data/crinacle-match-report.json` (scraped 2026-03-06) shows the approved source lists **452 IEMs and 292 headphones**, but only **118 + 134** matched the catalog, all by *exact* name. 332 IEM and 157 headphone entries went unmatched, while 257 of our IEMs and 33 of our cans have no curve. Most of the gap is **name matching**, not finding pages. So:
 

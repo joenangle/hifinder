@@ -9,7 +9,7 @@ Written 2026-12-04 at the end of the design session. Branch: **`claude/fr-tone-b
    - Spec: `docs/superpowers/specs/2026-12-04-fr-tone-blend-design.md`
    - Plan A, scoring: `docs/superpowers/plans/2026-12-04-measured-tuning-score.md`
    - Plan B, agent ladder: `docs/superpowers/plans/2026-12-04-fr-finder-agent-ladder.md`
-3. **First, get Joe's OK on Plan B's "Change from spec §8"** (fr-matcher instead of a web-searching fr-finder). It's at the top of Plan B.
+3. ~~Get Joe's OK on Plan B's change~~ — approved 2026-12-06 (fr-matcher).
 4. Execute **natively** (superpowers:executing-plans), not subagent-driven: several steps stop for Joe (below), and subagents can't talk to Joe.
 5. Recommended order: Plan A Tasks 1–2 → Plan B B1 (catalog counts tell us whether the source still grows) → Plan A Tasks 3–5 → Plan B B2–B4 → Plan A Tasks 6–8 → Plan B B5–B6.
 

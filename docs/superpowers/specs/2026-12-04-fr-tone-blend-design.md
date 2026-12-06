@@ -120,9 +120,10 @@ unmatched or `db_id`-less files are listed for hand matching and not guessed.
 2. Error vs. a **reference curve**, computed per **source** from that source's
    own population (rig-independent, as in the archived script). *(Builder check,
    Claude's call)* A **source = one measurement database on one rig**, not a
-   site. Crinacle's tool holds two (`graph.hangout.audio/iem/5128/`, 292 phones,
-   and `graph.hangout.audio/headphones/`, 452 phones, per the archived
-   `crinacle-squig-scraper.js`), so they're two sources, named e.g.
+   site. Crinacle's tool holds two (`graph.hangout.audio/iem/5128/`, 452 phones,
+   2 channels L/R, and `graph.hangout.audio/headphones/`, 292 phones, 6 channels
+   L1–L3/R1–R3; counts corrected 2026-12-06 from the files' `allPhonesCount`),
+   so they're two sources, named e.g.
    `hangout-iem-5128` and `hangout-cans`. That database's tool URL is the
    import's `source_url`.
 3. Features, following the structure of Harman's in-ear model (size, standard
