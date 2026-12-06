@@ -31,6 +31,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_token?: string | null
           created_at?: string | null
@@ -80,6 +81,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           clicked_at?: string | null
           component_id?: string | null
@@ -143,6 +145,7 @@ export type Database = {
           transaction_date: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           click_id?: string | null
           commission_amount: number
@@ -211,6 +214,7 @@ export type Database = {
           id: string
           resolved: boolean | null
         }
+        ComputedFields: never
         Insert: {
           context?: Json | null
           created_at?: string | null
@@ -246,6 +250,7 @@ export type Database = {
           reddit_total: number | null
           run_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           duplicates_removed?: number | null
@@ -293,6 +298,7 @@ export type Database = {
           user_viewed: boolean | null
           user_viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           alert_id?: string | null
           id?: string
@@ -345,6 +351,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           component_id: string
           created_at?: string | null
@@ -375,6 +382,7 @@ export type Database = {
           sensitivity_vrms: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           component_id: string
           created_at?: string | null
@@ -432,6 +440,8 @@ export type Database = {
           expert_grade_numeric: number | null
           fit: string | null
           fr_data: Json | null
+          fr_score_meta: Json | null
+          fr_tone_score: number | null
           id: string
           image_url: string | null
           impedance: number | null
@@ -456,6 +466,7 @@ export type Database = {
           voltage_required_v: number | null
           why_recommended: string | null
         }
+        ComputedFields: never
         Insert: {
           amazon_url?: string | null
           amplification_difficulty?: string | null
@@ -477,6 +488,8 @@ export type Database = {
           expert_grade_numeric?: number | null
           fit?: string | null
           fr_data?: Json | null
+          fr_score_meta?: Json | null
+          fr_tone_score?: number | null
           id?: string
           image_url?: string | null
           impedance?: number | null
@@ -522,6 +535,8 @@ export type Database = {
           expert_grade_numeric?: number | null
           fit?: string | null
           fr_data?: Json | null
+          fr_score_meta?: Json | null
+          fr_tone_score?: number | null
           id?: string
           image_url?: string | null
           impedance?: number | null
@@ -557,6 +572,7 @@ export type Database = {
           recommended_items: Json | null
           user_email: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           created_at?: string | null
@@ -589,6 +605,7 @@ export type Database = {
           rationale: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           budget_tier: number
           category: string
@@ -628,6 +645,7 @@ export type Database = {
           source: string
           unsubscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           confirmation_token?: string | null
           confirmed?: boolean | null
@@ -650,20 +668,60 @@ export type Database = {
         }
         Relationships: []
       }
-      kv_store_a5bfa774: {
+      fr_measurements: {
         Row: {
-          key: string
-          value: Json
+          component_id: string
+          created_at: string
+          curve: NonNullable<Json>
+          fetched_at: string | null
+          id: string
+          point_count: number
+          rig: string | null
+          source: string
+          source_url: string
+          trust: string
         }
+        ComputedFields: never
         Insert: {
-          key: string
-          value: Json
+          component_id: string
+          created_at?: string
+          curve: NonNullable<Json>
+          fetched_at?: string | null
+          id?: string
+          point_count: number
+          rig?: string | null
+          source: string
+          source_url: string
+          trust: string
         }
         Update: {
-          key?: string
-          value?: Json
+          component_id?: string
+          created_at?: string
+          curve?: NonNullable<Json>
+          fetched_at?: string | null
+          id?: string
+          point_count?: number
+          rig?: string | null
+          source?: string
+          source_url?: string
+          trust?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "fr_measurements_component_id_fkey"
+            columns: ["component_id"]
+            isOneToOne: false
+            referencedRelation: "components"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fr_measurements_component_id_fkey"
+            columns: ["component_id"]
+            isOneToOne: false
+            referencedRelation: "top_affiliate_components"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       listing_moderation: {
         Row: {
@@ -676,6 +734,7 @@ export type Database = {
           moderator_notes: string | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           automated?: boolean | null
@@ -744,6 +803,7 @@ export type Database = {
           trigger_listing_ids: string[] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           asr_review_url?: string | null
           asr_sinad?: number | null
@@ -842,6 +902,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alert_type?: string | null
           component_id?: string | null
@@ -921,6 +982,7 @@ export type Database = {
           trend_percentage: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active_count?: number | null
           avg_asking_price?: number | null
@@ -982,6 +1044,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           key: string
@@ -1017,6 +1080,7 @@ export type Database = {
           sentiment_score: number | null
           subreddit: string
         }
+        ComputedFields: never
         Insert: {
           analyzed_at?: string | null
           author?: string | null
@@ -1091,6 +1155,7 @@ export type Database = {
           subreddit: string
           title_scanned: boolean | null
         }
+        ComputedFields: never
         Insert: {
           comment_count?: number | null
           comments_scanned?: boolean | null
@@ -1130,6 +1195,7 @@ export type Database = {
           reverb_title: string | null
           transaction_count: number | null
         }
+        ComputedFields: never
         Insert: {
           component_id: string
           created_at?: string | null
@@ -1179,6 +1245,7 @@ export type Database = {
           query_string: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1204,6 +1271,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           expires: string
@@ -1236,6 +1304,7 @@ export type Database = {
           stack_id: string
           user_gear_id: string | null
         }
+        ComputedFields: never
         Insert: {
           component_id?: string | null
           created_at?: string | null
@@ -1346,6 +1415,7 @@ export type Database = {
           url: string
           validation_warnings: Json | null
         }
+        ComputedFields: never
         Insert: {
           accepts_offers?: boolean | null
           avexchange_bot_comment_id?: string | null
@@ -1500,6 +1570,7 @@ export type Database = {
           url: string
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           accepts_offers?: boolean | null
           archived_at?: string
@@ -1603,6 +1674,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           component_id?: string | null
           condition?: string | null
@@ -1669,6 +1741,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_alerts_enabled?: boolean
@@ -1695,6 +1768,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -1730,6 +1804,7 @@ export type Database = {
           provider: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email?: string | null
@@ -1759,6 +1834,7 @@ export type Database = {
           identifier: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           expires: string
@@ -1780,6 +1856,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           component_id: string
           created_at?: string | null
@@ -1821,6 +1898,7 @@ export type Database = {
           total_sales: number | null
           transaction_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       affiliate_stats_daily: {
@@ -1832,6 +1910,7 @@ export type Database = {
           unique_components: number | null
           unique_sessions: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       top_affiliate_components: {
@@ -1845,6 +1924,7 @@ export type Database = {
           total_commission: number | null
           total_conversions: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -1867,7 +1947,7 @@ export type Database = {
         }[]
       }
       get_unique_brands: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           brand: string
         }[]
