@@ -1,0 +1,4705 @@
+{
+  "scraped_at": "2026-12-06T18:11:35.879Z",
+  "sources": {
+    "hangout-iem-5128": {
+      "url": "https://graph.hangout.audio/iem/5128/",
+      "count": 489,
+      "brands": 138,
+      "entries": [
+        {
+          "source": "hangout-iem-5128",
+          "full": "634ears Loak2 TS Closed",
+          "brand": "634ears",
+          "model": "Loak2 TS Closed"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "64 Audio Nio",
+          "brand": "64 Audio",
+          "model": "Nio"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "64 Audio U4s",
+          "brand": "64 Audio",
+          "model": "U4s"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "64 Audio Volur",
+          "brand": "64 Audio",
+          "model": "Volur"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Aero",
+          "brand": "7Hz",
+          "model": "Aero"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Aurora",
+          "brand": "7Hz",
+          "model": "Aurora"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Elua",
+          "brand": "7Hz",
+          "model": "Elua"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Elua Ultra",
+          "brand": "7Hz",
+          "model": "Elua Ultra"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Eternal",
+          "brand": "7Hz",
+          "model": "Eternal"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Five",
+          "brand": "7Hz",
+          "model": "Five"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz G1",
+          "brand": "7Hz",
+          "model": "G1"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Salnotes Zero",
+          "brand": "7Hz",
+          "model": "Salnotes Zero"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Sonus",
+          "brand": "7Hz",
+          "model": "Sonus"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Timeless",
+          "brand": "7Hz",
+          "model": "Timeless"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Timeless 2",
+          "brand": "7Hz",
+          "model": "Timeless 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz Timeless AE",
+          "brand": "7Hz",
+          "model": "Timeless AE"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz x Crinacle Diablo",
+          "brand": "7Hz",
+          "model": "x Crinacle Diablo"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz x Crinacle Divine",
+          "brand": "7Hz",
+          "model": "x Crinacle Divine"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz x Crinacle Salnotes Dioko",
+          "brand": "7Hz",
+          "model": "x Crinacle Salnotes Dioko"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz x Crinacle Zero:2",
+          "brand": "7Hz",
+          "model": "x Crinacle Zero:2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7Hz x Crinacle Zero:3",
+          "brand": "7Hz",
+          "model": "x Crinacle Zero:3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7th Acoustics Asteria",
+          "brand": "7th Acoustics",
+          "model": "Asteria"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "7th Acoustics Supernova",
+          "brand": "7th Acoustics",
+          "model": "Supernova"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "A&D KS3",
+          "brand": "A&D",
+          "model": "KS3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "AFUL DAWN-X",
+          "brand": "AFUL",
+          "model": "DAWN-X"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "AFUL Explorer",
+          "brand": "AFUL",
+          "model": "Explorer"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "AFUL Performer 5",
+          "brand": "AFUL",
+          "model": "Performer 5"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "AFUL Performer 5+2",
+          "brand": "AFUL",
+          "model": "Performer 5+2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "AFUL Performer 8",
+          "brand": "AFUL",
+          "model": "Performer 8"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "AFUL Performer 8S",
+          "brand": "AFUL",
+          "model": "Performer 8S"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "AKG K3003",
+          "brand": "AKG",
+          "model": "K3003"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Acoustune HS2000",
+          "brand": "Acoustune",
+          "model": "HS2000"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Advanced (ADV.) Sleeper",
+          "brand": "Advanced (ADV.)",
+          "model": "Sleeper"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Amane Sankai (Prototype)",
+          "brand": "Amane",
+          "model": "Sankai (Prototype)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Ambient Dynamics AD-006 \"Lyndale\"",
+          "brand": "Ambient Dynamics",
+          "model": "AD-006 \"Lyndale\""
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Apple AirPods Pro 2 (ANC)",
+          "brand": "Apple",
+          "model": "AirPods Pro 2 (ANC)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Apple AirPods Pro 3 (ANC)",
+          "brand": "Apple",
+          "model": "AirPods Pro 3 (ANC)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Arpegear Hane",
+          "brand": "Arpegear",
+          "model": "Hane"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Audeze iSINE 10",
+          "brand": "Audeze",
+          "model": "iSINE 10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Audiosense AQ3",
+          "brand": "Audiosense",
+          "model": "AQ3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Audiosense AQ4",
+          "brand": "Audiosense",
+          "model": "AQ4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Audiosense AQ7",
+          "brand": "Audiosense",
+          "model": "AQ7"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Audiosense DT100",
+          "brand": "Audiosense",
+          "model": "DT100"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Aune Jasper",
+          "brand": "Aune",
+          "model": "Jasper"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Azla Trinity",
+          "brand": "Azla",
+          "model": "Trinity"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BGVP DN3",
+          "brand": "BGVP",
+          "model": "DN3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BGVP DS1 Pro",
+          "brand": "BGVP",
+          "model": "DS1 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BLON Annotation",
+          "brand": "BLON",
+          "model": "Annotation"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BLON BL-03",
+          "brand": "BLON",
+          "model": "BL-03"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BLON BL-03 2",
+          "brand": "BLON",
+          "model": "BL-03 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BLON BL-05",
+          "brand": "BLON",
+          "model": "BL-05"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BLON BL-Max",
+          "brand": "BLON",
+          "model": "BL-Max"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BLON x HBB Z300",
+          "brand": "BLON",
+          "model": "x HBB Z300"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BQEYZ Autumn",
+          "brand": "BQEYZ",
+          "model": "Autumn"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BQEYZ Summer",
+          "brand": "BQEYZ",
+          "model": "Summer"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "BQEYZ Winter",
+          "brand": "BQEYZ",
+          "model": "Winter"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Binary x Gizaudio Chopin",
+          "brand": "Binary",
+          "model": "x Gizaudio Chopin"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "CVJ Aria",
+          "brand": "CVJ",
+          "model": "Aria"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "CatEar Mia",
+          "brand": "CatEar",
+          "model": "Mia"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Cozoy D1",
+          "brand": "Cozoy",
+          "model": "D1"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Cozoy D2",
+          "brand": "Cozoy",
+          "model": "D2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "CraftEars The One",
+          "brand": "CraftEars",
+          "model": "The One"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Creative Aurvana Ace 3",
+          "brand": "Creative",
+          "model": "Aurvana Ace 3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "CrinEar Daybreak",
+          "brand": "CrinEar",
+          "model": "Daybreak"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "CrinEar Nightfall",
+          "brand": "CrinEar",
+          "model": "Nightfall"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "CrinEar Project Meta",
+          "brand": "CrinEar",
+          "model": "Project Meta"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "CrinEar Project Monolith",
+          "brand": "CrinEar",
+          "model": "Project Monolith"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "CrinEar Reference",
+          "brand": "CrinEar",
+          "model": "Reference"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU DK 3001 BD",
+          "brand": "DUNU",
+          "model": "DK 3001 BD"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU DK-3001 Pro",
+          "brand": "DUNU",
+          "model": "DK-3001 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU DK-4001",
+          "brand": "DUNU",
+          "model": "DK-4001"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU EST 112",
+          "brand": "DUNU",
+          "model": "EST 112"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU Kima",
+          "brand": "DUNU",
+          "model": "Kima"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU SA6 (Mk1)",
+          "brand": "DUNU",
+          "model": "SA6 (Mk1)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU SA6 Mk2",
+          "brand": "DUNU",
+          "model": "SA6 Mk2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU Titan S",
+          "brand": "DUNU",
+          "model": "Titan S"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU Zen",
+          "brand": "DUNU",
+          "model": "Zen"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU x Gizaudio DaVinci",
+          "brand": "DUNU",
+          "model": "x Gizaudio DaVinci"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "DUNU x KOTO Ito",
+          "brand": "DUNU",
+          "model": "x KOTO Ito"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Dethonray Tender I",
+          "brand": "Dethonray",
+          "model": "Tender I"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Dita Dita x Activo Q1",
+          "brand": "Dita",
+          "model": "Dita x Activo Q1"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Dita Prelude",
+          "brand": "Dita",
+          "model": "Prelude"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Dita Project M",
+          "brand": "Dita",
+          "model": "Project M"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Dita Project M2",
+          "brand": "Dita",
+          "model": "Project M2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Drop Plus",
+          "brand": "Drop",
+          "model": "Plus"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Drop x MEE Planamic",
+          "brand": "Drop",
+          "model": "x MEE Planamic"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "E Audio x Evangelion EVA001",
+          "brand": "E Audio",
+          "model": "x Evangelion EVA001"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ 530",
+          "brand": "EPZ",
+          "model": "530"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ 550",
+          "brand": "EPZ",
+          "model": "550"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ G10",
+          "brand": "EPZ",
+          "model": "G10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ G20 Pro",
+          "brand": "EPZ",
+          "model": "G20 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ G30",
+          "brand": "EPZ",
+          "model": "G30"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ K9",
+          "brand": "EPZ",
+          "model": "K9"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ P40",
+          "brand": "EPZ",
+          "model": "P40"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ P50",
+          "brand": "EPZ",
+          "model": "P50"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EPZ Q1 Pro",
+          "brand": "EPZ",
+          "model": "Q1 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EarAcoustic audio SPA Golden Snake",
+          "brand": "EarAcoustic audio",
+          "model": "SPA Golden Snake"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EarAcoustic audio Silver Angel Hi-End Max",
+          "brand": "EarAcoustic audio",
+          "model": "Silver Angel Hi-End Max"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EarAcoustic audio Silver Angel Limited Edition",
+          "brand": "EarAcoustic audio",
+          "model": "Silver Angel Limited Edition"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "EarAcoustic audio Silver Angel Pro Max",
+          "brand": "EarAcoustic audio",
+          "model": "Silver Angel Pro Max"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Elysian Annihilator (2021)",
+          "brand": "Elysian",
+          "model": "Annihilator (2021)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Elysian Annihilator (2023)",
+          "brand": "Elysian",
+          "model": "Annihilator (2023)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Elysian Apostle",
+          "brand": "Elysian",
+          "model": "Apostle"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Elysian Diva",
+          "brand": "Elysian",
+          "model": "Diva"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Elysian Pilgrim",
+          "brand": "Elysian",
+          "model": "Pilgrim"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Elysian X",
+          "brand": "Elysian",
+          "model": "X"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Eminent Ears Ruby",
+          "brand": "Eminent Ears",
+          "model": "Ruby"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Empire Ears Triton",
+          "brand": "Empire Ears",
+          "model": "Triton"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Empire Ears Zeus-XIV",
+          "brand": "Empire Ears",
+          "model": "Zeus-XIV"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Empire Ears x Drop Zeus",
+          "brand": "Empire Ears",
+          "model": "x Drop Zeus"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Etymotic x Drop ERX",
+          "brand": "Etymotic",
+          "model": "x Drop ERX"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "FAAEAL Hibiscus",
+          "brand": "FAAEAL",
+          "model": "Hibiscus"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "FATfreq Maestro Mini",
+          "brand": "FATfreq",
+          "model": "Maestro Mini"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "FATfreq Reference Pro SE",
+          "brand": "FATfreq",
+          "model": "Reference Pro SE"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "FATfreq Scarlet Mini",
+          "brand": "FATfreq",
+          "model": "Scarlet Mini"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "FATfreq x HBB Deuce",
+          "brand": "FATfreq",
+          "model": "x HBB Deuce"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Fearless Barcelona",
+          "brand": "Fearless",
+          "model": "Barcelona"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Fearless Provence",
+          "brand": "Fearless",
+          "model": "Provence"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Fearless Shangri-la",
+          "brand": "Fearless",
+          "model": "Shangri-la"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Fearless Tequila",
+          "brand": "Fearless",
+          "model": "Tequila"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Fearless x Crinacle Dawn",
+          "brand": "Fearless",
+          "model": "x Crinacle Dawn"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "FiiO FH3",
+          "brand": "FiiO",
+          "model": "FH3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "FiiO FH9",
+          "brand": "FiiO",
+          "model": "FH9"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "FiiO x Crinacle FHE:Eclipse",
+          "brand": "FiiO",
+          "model": "x Crinacle FHE:Eclipse"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Final Audio E1000C",
+          "brand": "Final",
+          "model": "Audio E1000C"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Final Audio E500",
+          "brand": "Final",
+          "model": "Audio E500"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Flipears Aegis",
+          "brand": "Flipears",
+          "model": "Aegis"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Flo Lily",
+          "brand": "Flo",
+          "model": "Lily"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "GK Kunten",
+          "brand": "GK",
+          "model": "Kunten"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Geek Wold GK10",
+          "brand": "Geek Wold",
+          "model": "GK10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Guide Ray GR-I",
+          "brand": "Guide Ray",
+          "model": "GR-I"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "HarmonicDyne PD1",
+          "brand": "HarmonicDyne",
+          "model": "PD1"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hidition T1 Gaming",
+          "brand": "Hidition",
+          "model": "T1 Gaming"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hidizs MK12",
+          "brand": "Hidizs",
+          "model": "MK12"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hidizs MP145",
+          "brand": "Hidizs",
+          "model": "MP145"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hidizs MP145 Pro",
+          "brand": "Hidizs",
+          "model": "MP145 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hidizs MS3",
+          "brand": "Hidizs",
+          "model": "MS3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hisenior Cano Cristales",
+          "brand": "Hisenior",
+          "model": "Cano Cristales"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hisenior Mega5-EST",
+          "brand": "Hisenior",
+          "model": "Mega5-EST"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hisenior Mega5EST Bass+",
+          "brand": "Hisenior",
+          "model": "Mega5EST Bass+"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Hisenior Mega7",
+          "brand": "Hisenior",
+          "model": "Mega7"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "I\\O Cielo",
+          "brand": "I\\O",
+          "model": "Cielo"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "I\\O Sogno",
+          "brand": "I\\O",
+          "model": "Sogno"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "I\\O Volare",
+          "brand": "I\\O",
+          "model": "Volare"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Ice Lab Prismatica",
+          "brand": "Ice Lab",
+          "model": "Prismatica"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Ikko OH1S",
+          "brand": "Ikko",
+          "model": "OH1S"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Inawaken Dawn Ms",
+          "brand": "Inawaken",
+          "model": "Dawn Ms"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Inawaken Twilight-DS",
+          "brand": "Inawaken",
+          "model": "Twilight-DS"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Intuaura Plume",
+          "brand": "Intuaura",
+          "model": "Plume"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Intuaura Reference 2019",
+          "brand": "Intuaura",
+          "model": "Reference 2019"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Itsfit Fusion",
+          "brand": "Itsfit",
+          "model": "Fusion"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Itsfit R3",
+          "brand": "Itsfit",
+          "model": "R3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "JQ 4U Pro",
+          "brand": "JQ",
+          "model": "4U Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "JVC x Drop HA-FDX1",
+          "brand": "JVC",
+          "model": "x Drop HA-FDX1"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Jomo Nautilus",
+          "brand": "Jomo",
+          "model": "Nautilus"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Jomo x Pantheon Percussion P3",
+          "brand": "Jomo",
+          "model": "x Pantheon Percussion P3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Juzear Butterfly",
+          "brand": "Juzear",
+          "model": "Butterfly"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Juzear Defiant",
+          "brand": "Juzear",
+          "model": "Defiant"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KBear Aurora",
+          "brand": "KBear",
+          "model": "Aurora"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KBear F1",
+          "brand": "KBear",
+          "model": "F1"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KBear Neon",
+          "brand": "KBear",
+          "model": "Neon"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KBear Qinglong",
+          "brand": "KBear",
+          "model": "Qinglong"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ AS10",
+          "brand": "KZ",
+          "model": "AS10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ASF",
+          "brand": "KZ",
+          "model": "ASF"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ASX",
+          "brand": "KZ",
+          "model": "ASX"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ EDX Pro",
+          "brand": "KZ",
+          "model": "EDX Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ZAR",
+          "brand": "KZ",
+          "model": "ZAR"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ZAS",
+          "brand": "KZ",
+          "model": "ZAS"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ZAX",
+          "brand": "KZ",
+          "model": "ZAX"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ZEX",
+          "brand": "KZ",
+          "model": "ZEX"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ZS10 Pro",
+          "brand": "KZ",
+          "model": "ZS10 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ZSN Pro X",
+          "brand": "KZ",
+          "model": "ZSN Pro X"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "KZ ZSX",
+          "brand": "KZ",
+          "model": "ZSX"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kefine Delci",
+          "brand": "Kefine",
+          "model": "Delci"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kefine Klean",
+          "brand": "Kefine",
+          "model": "Klean"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kinera H3",
+          "brand": "Kinera",
+          "model": "H3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Aether",
+          "brand": "Kiwi Ears",
+          "model": "Aether"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Astral",
+          "brand": "Kiwi Ears",
+          "model": "Astral"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Belle",
+          "brand": "Kiwi Ears",
+          "model": "Belle"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Cadenza 2",
+          "brand": "Kiwi Ears",
+          "model": "Cadenza 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Canta",
+          "brand": "Kiwi Ears",
+          "model": "Canta"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Dolce",
+          "brand": "Kiwi Ears",
+          "model": "Dolce"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Etude",
+          "brand": "Kiwi Ears",
+          "model": "Etude"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears KE4",
+          "brand": "Kiwi Ears",
+          "model": "KE4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Orchestra",
+          "brand": "Kiwi Ears",
+          "model": "Orchestra"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Orchestra 2",
+          "brand": "Kiwi Ears",
+          "model": "Orchestra 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Orchestra Lite",
+          "brand": "Kiwi Ears",
+          "model": "Orchestra Lite"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Quartet",
+          "brand": "Kiwi Ears",
+          "model": "Quartet"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears Quintet",
+          "brand": "Kiwi Ears",
+          "model": "Quintet"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears x Crinacle Singolo",
+          "brand": "Kiwi Ears",
+          "model": "x Crinacle Singolo"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kiwi Ears x HBB Punch",
+          "brand": "Kiwi Ears",
+          "model": "x HBB Punch"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Kotori Audio Zephyr",
+          "brand": "Kotori Audio",
+          "model": "Zephyr"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "LZ A2 Pro",
+          "brand": "LZ",
+          "model": "A2 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer Cadenza 12",
+          "brand": "Letshuoer",
+          "model": "Cadenza 12"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer Cadenza 4",
+          "brand": "Letshuoer",
+          "model": "Cadenza 4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer EJ09",
+          "brand": "Letshuoer",
+          "model": "EJ09"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer Ember",
+          "brand": "Letshuoer",
+          "model": "Ember"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer Mystic 8",
+          "brand": "Letshuoer",
+          "model": "Mystic 8"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer S12",
+          "brand": "Letshuoer",
+          "model": "S12"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer S12 Anniversary",
+          "brand": "Letshuoer",
+          "model": "S12 Anniversary"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer S12 Pro",
+          "brand": "Letshuoer",
+          "model": "S12 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer x Aoshida E20",
+          "brand": "Letshuoer",
+          "model": "x Aoshida E20"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer x GizAudio Galileo",
+          "brand": "Letshuoer",
+          "model": "x GizAudio Galileo"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Letshuoer x Z Review Z12",
+          "brand": "Letshuoer",
+          "model": "x Z Review Z12"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Magaosi K5",
+          "brand": "Magaosi",
+          "model": "K5"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Aria",
+          "brand": "Moondrop",
+          "model": "Aria"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Aria 2",
+          "brand": "Moondrop",
+          "model": "Aria 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Aria Snow Edition",
+          "brand": "Moondrop",
+          "model": "Aria Snow Edition"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Armature Art 12",
+          "brand": "Moondrop",
+          "model": "Armature Art 12"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Armature Art 24",
+          "brand": "Moondrop",
+          "model": "Armature Art 24"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Blessing (Original)",
+          "brand": "Moondrop",
+          "model": "Blessing (Original)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Blessing 2",
+          "brand": "Moondrop",
+          "model": "Blessing 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Blessing 3",
+          "brand": "Moondrop",
+          "model": "Blessing 3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Blessing 3 Aqua",
+          "brand": "Moondrop",
+          "model": "Blessing 3 Aqua"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Chu",
+          "brand": "Moondrop",
+          "model": "Chu"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Chu 2",
+          "brand": "Moondrop",
+          "model": "Chu 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Chu 2 DSP",
+          "brand": "Moondrop",
+          "model": "Chu 2 DSP"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Chu 3",
+          "brand": "Moondrop",
+          "model": "Chu 3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Dark Saber",
+          "brand": "Moondrop",
+          "model": "Dark Saber"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Golden Age 2",
+          "brand": "Moondrop",
+          "model": "Golden Age 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Harmon",
+          "brand": "Moondrop",
+          "model": "Harmon"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Illumination",
+          "brand": "Moondrop",
+          "model": "Illumination"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Illustrious",
+          "brand": "Moondrop",
+          "model": "Illustrious"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Jiu",
+          "brand": "Moondrop",
+          "model": "Jiu"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop KXXS",
+          "brand": "Moondrop",
+          "model": "KXXS"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Kadenz",
+          "brand": "Moondrop",
+          "model": "Kadenz"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Kanas Pro",
+          "brand": "Moondrop",
+          "model": "Kanas Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Kato",
+          "brand": "Moondrop",
+          "model": "Kato"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Lan",
+          "brand": "Moondrop",
+          "model": "Lan"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop May",
+          "brand": "Moondrop",
+          "model": "May"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Meteor",
+          "brand": "Moondrop",
+          "model": "Meteor"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Position",
+          "brand": "Moondrop",
+          "model": "Position"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Quarks",
+          "brand": "Moondrop",
+          "model": "Quarks"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Quarks DSP",
+          "brand": "Moondrop",
+          "model": "Quarks DSP"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Ray",
+          "brand": "Moondrop",
+          "model": "Ray"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Robin",
+          "brand": "Moondrop",
+          "model": "Robin"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop S8",
+          "brand": "Moondrop",
+          "model": "S8"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop SSP",
+          "brand": "Moondrop",
+          "model": "SSP"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop SSR",
+          "brand": "Moondrop",
+          "model": "SSR"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Solis 2",
+          "brand": "Moondrop",
+          "model": "Solis 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Space Travel",
+          "brand": "Moondrop",
+          "model": "Space Travel"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Space Travel 2",
+          "brand": "Moondrop",
+          "model": "Space Travel 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Space Travel 2 Ultra",
+          "brand": "Moondrop",
+          "model": "Space Travel 2 Ultra"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Starfield 3",
+          "brand": "Moondrop",
+          "model": "Starfield 3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Stellaris",
+          "brand": "Moondrop",
+          "model": "Stellaris"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Ultrasonic",
+          "brand": "Moondrop",
+          "model": "Ultrasonic"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop Variations",
+          "brand": "Moondrop",
+          "model": "Variations"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop x Crinacle Blessing2:Dusk",
+          "brand": "Moondrop",
+          "model": "x Crinacle Blessing2:Dusk"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop x Crinacle DUSK",
+          "brand": "Moondrop",
+          "model": "x Crinacle DUSK"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Moondrop x Crinacle Silicon",
+          "brand": "Moondrop",
+          "model": "x Crinacle Silicon"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Myer Audio CKLVX CK2V",
+          "brand": "Myer Audio",
+          "model": "CKLVX CK2V"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Myer Audio CKLVX Lava",
+          "brand": "Myer Audio",
+          "model": "CKLVX Lava"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Myer Audio SLIIVO SL224",
+          "brand": "Myer Audio",
+          "model": "SLIIVO SL224"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Myer Audio SLIIVO SL41 Mk2",
+          "brand": "Myer Audio",
+          "model": "SLIIVO SL41 Mk2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Myer Audio SLIIVO SL41 Pro",
+          "brand": "Myer Audio",
+          "model": "SLIIVO SL41 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Myer Audio SLIIVO SLA3",
+          "brand": "Myer Audio",
+          "model": "SLIIVO SLA3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Mysticraft Myth",
+          "brand": "Mysticraft",
+          "model": "Myth"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ND DD3",
+          "brand": "ND",
+          "model": "DD3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ND ND-001",
+          "brand": "ND",
+          "model": "ND-001"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ND NICE",
+          "brand": "ND",
+          "model": "NICE"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ND X12",
+          "brand": "ND",
+          "model": "X12"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ND ZR",
+          "brand": "ND",
+          "model": "ZR"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NF Audio NF2u",
+          "brand": "NF Audio",
+          "model": "NF2u"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NF Audio NM2+",
+          "brand": "NF Audio",
+          "model": "NM2+"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Neusonik Direm E3",
+          "brand": "Neusonik",
+          "model": "Direm E3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Neusonik Direm PRO",
+          "brand": "Neusonik",
+          "model": "Direm PRO"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NiceHCK EBX25Ti",
+          "brand": "NiceHCK",
+          "model": "EBX25Ti"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NiceHCK F1 Pro",
+          "brand": "NiceHCK",
+          "model": "F1 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NiceHCK Himalaya",
+          "brand": "NiceHCK",
+          "model": "Himalaya"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NiceHCK NX8",
+          "brand": "NiceHCK",
+          "model": "NX8"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NiceHCK NX8 Ti",
+          "brand": "NiceHCK",
+          "model": "NX8 Ti"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NiceHCK Rockies",
+          "brand": "NiceHCK",
+          "model": "Rockies"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NiceHCK String Snow",
+          "brand": "NiceHCK",
+          "model": "String Snow"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NiceHCK Tears",
+          "brand": "NiceHCK",
+          "model": "Tears"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Nightjar Duality",
+          "brand": "Nightjar",
+          "model": "Duality"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Nightjar Singularity",
+          "brand": "Nightjar",
+          "model": "Singularity"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Noble Audio Onyx",
+          "brand": "Noble Audio",
+          "model": "Onyx"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Nothing Ear (1)",
+          "brand": "Nothing",
+          "model": "Ear (1)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Nothing Ear (2)",
+          "brand": "Nothing",
+          "model": "Ear (2)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "NuForce x Drop EDC3",
+          "brand": "NuForce",
+          "model": "x Drop EDC3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Ocharaku Donguri Kaede",
+          "brand": "Ocharaku",
+          "model": "Donguri Kaede"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Open Audio Mercury",
+          "brand": "Open Audio",
+          "model": "Mercury"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Open Audio Witch Pro",
+          "brand": "Open Audio",
+          "model": "Witch Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Ovidius RX100 Qin Armour",
+          "brand": "Ovidius",
+          "model": "RX100 Qin Armour"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Periodic Be",
+          "brand": "Periodic",
+          "model": "Be"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Periodic Mg",
+          "brand": "Periodic",
+          "model": "Mg"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Periodic Ti",
+          "brand": "Periodic",
+          "model": "Ti"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Pioneer SE-CX9",
+          "brand": "Pioneer",
+          "model": "SE-CX9"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Prisma Azul",
+          "brand": "Prisma",
+          "model": "Azul"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Project Bean",
+          "brand": "Project",
+          "model": "Bean"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Project Comet (V2.1)",
+          "brand": "Project",
+          "model": "Comet (V2.1)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Project Lion",
+          "brand": "Project",
+          "model": "Lion"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Pula CE-5",
+          "brand": "Pula",
+          "model": "CE-5"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Punch Audio Portazo",
+          "brand": "Punch Audio",
+          "model": "Portazo"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "QDC x Fitear Superior EX",
+          "brand": "QDC",
+          "model": "x Fitear Superior EX"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "QKZ VK4 (Revised)",
+          "brand": "QKZ",
+          "model": "VK4 (Revised)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "QKZ ZXD",
+          "brand": "QKZ",
+          "model": "ZXD"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "QKZ ZXN",
+          "brand": "QKZ",
+          "model": "ZXN"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "QKZ x HBB Khan",
+          "brand": "QKZ",
+          "model": "x HBB Khan"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "QoA Mojito",
+          "brand": "QoA",
+          "model": "Mojito"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "QoA Ryusei",
+          "brand": "QoA",
+          "model": "Ryusei"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Raptgo Bridge",
+          "brand": "Raptgo",
+          "model": "Bridge"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Raptgo Hook-X",
+          "brand": "Raptgo",
+          "model": "Hook-X"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Razer Moray",
+          "brand": "Razer",
+          "model": "Moray"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Samsung Galaxy Buds2 Pro",
+          "brand": "Samsung",
+          "model": "Galaxy Buds2 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Samsung Galaxy Buds3 Pro",
+          "brand": "Samsung",
+          "model": "Galaxy Buds3 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Samsung Galaxy Buds4 Pro",
+          "brand": "Samsung",
+          "model": "Galaxy Buds4 Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Samsung x AKG EO-IG955",
+          "brand": "Samsung",
+          "model": "x AKG EO-IG955"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "See Audio Bravery",
+          "brand": "See Audio",
+          "model": "Bravery"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "See Audio x Crinacle Yume:Midnight",
+          "brand": "See Audio",
+          "model": "x Crinacle Yume:Midnight"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Seek Real Airship",
+          "brand": "Seek",
+          "model": "Real Airship"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Senfer DT6",
+          "brand": "Senfer",
+          "model": "DT6"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Sennheiser IE200",
+          "brand": "Sennheiser",
+          "model": "IE200"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Sennheiser IE300",
+          "brand": "Sennheiser",
+          "model": "IE300"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Sennheiser IE600",
+          "brand": "Sennheiser",
+          "model": "IE600"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Sennheiser Momentum 4",
+          "brand": "Sennheiser",
+          "model": "Momentum 4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shanling ME100",
+          "brand": "Shanling",
+          "model": "ME100"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shanling ME700 Lite",
+          "brand": "Shanling",
+          "model": "ME700 Lite"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shanling ME800",
+          "brand": "Shanling",
+          "model": "ME800"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shanling MG600",
+          "brand": "Shanling",
+          "model": "MG600"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shanling Sono",
+          "brand": "Shanling",
+          "model": "Sono"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shozy Black Hole Mini",
+          "brand": "Shozy",
+          "model": "Black Hole Mini"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shozy Ceres",
+          "brand": "Shozy",
+          "model": "Ceres"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shozy Form 1.1",
+          "brand": "Shozy",
+          "model": "Form 1.1"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shozy Form 1.4",
+          "brand": "Shozy",
+          "model": "Form 1.4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shozy Neo BG",
+          "brand": "Shozy",
+          "model": "Neo BG"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shozy V33",
+          "brand": "Shozy",
+          "model": "V33"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shuoer EJ07M",
+          "brand": "Shuoer",
+          "model": "EJ07M"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shuoer H27",
+          "brand": "Shuoer",
+          "model": "H27"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shuoer Singer",
+          "brand": "Shuoer",
+          "model": "Singer"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Shuoer Tape Pro",
+          "brand": "Shuoer",
+          "model": "Tape Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EA1000",
+          "brand": "Simgot",
+          "model": "EA1000"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EA500",
+          "brand": "Simgot",
+          "model": "EA500"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EA500LM",
+          "brand": "Simgot",
+          "model": "EA500LM"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EM10",
+          "brand": "Simgot",
+          "model": "EM10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EM6L",
+          "brand": "Simgot",
+          "model": "EM6L"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot ET142",
+          "brand": "Simgot",
+          "model": "ET142"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EW100",
+          "brand": "Simgot",
+          "model": "EW100"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EW100 DSP",
+          "brand": "Simgot",
+          "model": "EW100 DSP"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EW100P",
+          "brand": "Simgot",
+          "model": "EW100P"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EW200",
+          "brand": "Simgot",
+          "model": "EW200"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EW300",
+          "brand": "Simgot",
+          "model": "EW300"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot EW300 DSP",
+          "brand": "Simgot",
+          "model": "EW300 DSP"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot SuperMix 4",
+          "brand": "Simgot",
+          "model": "SuperMix 4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simgot SuperMix 5",
+          "brand": "Simgot",
+          "model": "SuperMix 5"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Simphonio RX10",
+          "brand": "Simphonio",
+          "model": "RX10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Softears RS10",
+          "brand": "Softears",
+          "model": "RS10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Softears RSV",
+          "brand": "Softears",
+          "model": "RSV"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Softears RSV MK2",
+          "brand": "Softears",
+          "model": "RSV MK2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Softears Studio 4",
+          "brand": "Softears",
+          "model": "Studio 4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Softears Turii",
+          "brand": "Softears",
+          "model": "Turii"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Softears Twilight",
+          "brand": "Softears",
+          "model": "Twilight"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Softears Volume",
+          "brand": "Softears",
+          "model": "Volume"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Softears Volume S",
+          "brand": "Softears",
+          "model": "Volume S"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Sony AS800",
+          "brand": "Sony",
+          "model": "AS800"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Sony IER-M9",
+          "brand": "Sony",
+          "model": "IER-M9"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Sony IER-Z1R",
+          "brand": "Sony",
+          "model": "IER-Z1R"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Sony MH755",
+          "brand": "Sony",
+          "model": "MH755"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Subtonic Storm",
+          "brand": "Subtonic",
+          "model": "Storm"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Subtonic Storm Relaunch Edition",
+          "brand": "Subtonic",
+          "model": "Storm Relaunch Edition"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Symphonium Audio Europa",
+          "brand": "Symphonium Audio",
+          "model": "Europa"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Symphonium Audio Titan",
+          "brand": "Symphonium Audio",
+          "model": "Titan"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Symphonium Audio x Elise Helios SE",
+          "brand": "Symphonium Audio",
+          "model": "x Elise Helios SE"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TFZ No.3",
+          "brand": "TFZ",
+          "model": "No.3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TFZ Warrior",
+          "brand": "TFZ",
+          "model": "Warrior"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRI Starlight",
+          "brand": "TRI",
+          "model": "Starlight"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRI Starshine",
+          "brand": "TRI",
+          "model": "Starshine"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRI i4",
+          "brand": "TRI",
+          "model": "i4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRN BAX",
+          "brand": "TRN",
+          "model": "BAX"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRN Starfish",
+          "brand": "TRN",
+          "model": "Starfish"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRN TA2",
+          "brand": "TRN",
+          "model": "TA2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRN V90",
+          "brand": "TRN",
+          "model": "V90"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRN Whale Shark",
+          "brand": "TRN",
+          "model": "Whale Shark"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "TRN X7",
+          "brand": "TRN",
+          "model": "X7"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Bunny DSP",
+          "brand": "Tanchjim",
+          "model": "Bunny DSP"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Force",
+          "brand": "Tanchjim",
+          "model": "Force"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Kara",
+          "brand": "Tanchjim",
+          "model": "Kara"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Kasier",
+          "brand": "Tanchjim",
+          "model": "Kasier"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim New HANA (2021)",
+          "brand": "Tanchjim",
+          "model": "New HANA (2021)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim ONE",
+          "brand": "Tanchjim",
+          "model": "ONE"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Ola",
+          "brand": "Tanchjim",
+          "model": "Ola"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Origin",
+          "brand": "Tanchjim",
+          "model": "Origin"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Oxygen",
+          "brand": "Tanchjim",
+          "model": "Oxygen"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Prism",
+          "brand": "Tanchjim",
+          "model": "Prism"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Tanya",
+          "brand": "Tanchjim",
+          "model": "Tanya"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim Zero",
+          "brand": "Tanchjim",
+          "model": "Zero"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tanchjim x Hangout.Audio Tonic",
+          "brand": "Tanchjim",
+          "model": "x Hangout.Audio Tonic"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu Amethyst Dragon",
+          "brand": "Tangzu",
+          "model": "Amethyst Dragon"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu HE XiaoQiao",
+          "brand": "Tangzu",
+          "model": "HE XiaoQiao"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu Wan'er",
+          "brand": "Tangzu",
+          "model": "Wan'er"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu Wan'er 2",
+          "brand": "Tangzu",
+          "model": "Wan'er 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu Wan'er 2 Lion Edition",
+          "brand": "Tangzu",
+          "model": "Wan'er 2 Lion Edition"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu Wan'er Studio Edition",
+          "brand": "Tangzu",
+          "model": "Wan'er Studio Edition"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu Wukong",
+          "brand": "Tangzu",
+          "model": "Wukong"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu XuanWu Gate",
+          "brand": "Tangzu",
+          "model": "XuanWu Gate"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu Zetian Wu",
+          "brand": "Tangzu",
+          "model": "Zetian Wu"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu Zetian Wu Heyday",
+          "brand": "Tangzu",
+          "model": "Zetian Wu Heyday"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tangzu x HBB Xuan Nv",
+          "brand": "Tangzu",
+          "model": "x HBB Xuan Nv"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tansio Mirai TSMR-12 \"Zodiac\"",
+          "brand": "Tansio",
+          "model": "Mirai TSMR-12 \"Zodiac\""
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Elixir",
+          "brand": "Thieaudio",
+          "model": "Elixir"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Hype 10",
+          "brand": "Thieaudio",
+          "model": "Hype 10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Hype 2",
+          "brand": "Thieaudio",
+          "model": "Hype 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Hype 4",
+          "brand": "Thieaudio",
+          "model": "Hype 4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Hype 4 MK2",
+          "brand": "Thieaudio",
+          "model": "Hype 4 MK2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Legacy 2 (L2)",
+          "brand": "Thieaudio",
+          "model": "Legacy 2 (L2)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Legacy 3 (L3)",
+          "brand": "Thieaudio",
+          "model": "Legacy 3 (L3)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Legacy 5 (L5)",
+          "brand": "Thieaudio",
+          "model": "Legacy 5 (L5)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Monarch Mk2",
+          "brand": "Thieaudio",
+          "model": "Monarch Mk2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Monarch Mk3",
+          "brand": "Thieaudio",
+          "model": "Monarch Mk3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Monarch Mk4",
+          "brand": "Thieaudio",
+          "model": "Monarch Mk4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Oracle (Mk1)",
+          "brand": "Thieaudio",
+          "model": "Oracle (Mk1)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Oracle (Mk2)",
+          "brand": "Thieaudio",
+          "model": "Oracle (Mk2)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Origin",
+          "brand": "Thieaudio",
+          "model": "Origin"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Prestige",
+          "brand": "Thieaudio",
+          "model": "Prestige"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Prestige LTD",
+          "brand": "Thieaudio",
+          "model": "Prestige LTD"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio V16 Divinity",
+          "brand": "Thieaudio",
+          "model": "V16 Divinity"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Valhalla",
+          "brand": "Thieaudio",
+          "model": "Valhalla"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Thieaudio Voyager 3 (V3)",
+          "brand": "Thieaudio",
+          "model": "Voyager 3 (V3)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin P1 Max",
+          "brand": "Tin",
+          "model": "P1 Max"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin P1 Max 2",
+          "brand": "Tin",
+          "model": "P1 Max 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin P2",
+          "brand": "Tin",
+          "model": "P2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin T1",
+          "brand": "Tin",
+          "model": "T1"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin T2",
+          "brand": "Tin",
+          "model": "T2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin T2 DLC",
+          "brand": "Tin",
+          "model": "T2 DLC"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin T2 Plus",
+          "brand": "Tin",
+          "model": "T2 Plus"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin T3",
+          "brand": "Tin",
+          "model": "T3"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin T4",
+          "brand": "Tin",
+          "model": "T4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tin T5",
+          "brand": "Tin",
+          "model": "T5"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tipsy Dunmer",
+          "brand": "Tipsy",
+          "model": "Dunmer"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tipsy Dunmer Pro",
+          "brand": "Tipsy",
+          "model": "Dunmer Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tipsy TTROMSO",
+          "brand": "Tipsy",
+          "model": "TTROMSO"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tripowin Piccolo",
+          "brand": "Tripowin",
+          "model": "Piccolo"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tripowin Rhombus",
+          "brand": "Tripowin",
+          "model": "Rhombus"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tripowin TC-01",
+          "brand": "Tripowin",
+          "model": "TC-01"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tripowin TP10",
+          "brand": "Tripowin",
+          "model": "TP10"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tripowin Vivace",
+          "brand": "Tripowin",
+          "model": "Vivace"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Tripowin x HBB Mele",
+          "brand": "Tripowin",
+          "model": "x HBB Mele"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Truthear Gate",
+          "brand": "Truthear",
+          "model": "Gate"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Truthear Hexa",
+          "brand": "Truthear",
+          "model": "Hexa"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Truthear Hola",
+          "brand": "Truthear",
+          "model": "Hola"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Truthear Nova",
+          "brand": "Truthear",
+          "model": "Nova"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Truthear Pure",
+          "brand": "Truthear",
+          "model": "Pure"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Truthear x Crinacle Zero",
+          "brand": "Truthear",
+          "model": "x Crinacle Zero"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Truthear x Crinacle Zero:BLUE2",
+          "brand": "Truthear",
+          "model": "x Crinacle Zero:BLUE2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Truthear x Crinacle Zero:RED",
+          "brand": "Truthear",
+          "model": "x Crinacle Zero:RED"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "UFOEar UFO-111",
+          "brand": "UFOEar",
+          "model": "UFO-111"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "UFOEar UFO-112",
+          "brand": "UFOEar",
+          "model": "UFO-112"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Ucotech RE-2",
+          "brand": "Ucotech",
+          "model": "RE-2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Ultimate Ears Super.fi 5 Extra Bass (SF5EB)",
+          "brand": "Ultimate Ears",
+          "model": "Super.fi 5 Extra Bass (SF5EB)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Ultimate Ears Triple.fi 10 (TF10)",
+          "brand": "Ultimate Ears",
+          "model": "Triple.fi 10 (TF10)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Unique Melody Mini MEST",
+          "brand": "Unique Melody",
+          "model": "Mini MEST"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Urbanfun YBF-ISS014",
+          "brand": "Urbanfun",
+          "model": "YBF-ISS014"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Veedix Diamond String",
+          "brand": "Veedix",
+          "model": "Diamond String"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Vsonic VS7",
+          "brand": "Vsonic",
+          "model": "VS7"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "W+G T2",
+          "brand": "W+G",
+          "model": "T2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Whizzer HE01",
+          "brand": "Whizzer",
+          "model": "HE01"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Whizzer Kylin",
+          "brand": "Whizzer",
+          "model": "Kylin"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "XENNS Mangird MT4",
+          "brand": "XENNS",
+          "model": "Mangird MT4"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "XENNS Mangird Tea (1)",
+          "brand": "XENNS",
+          "model": "Mangird Tea (1)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "XENNS Mangird Tea 2",
+          "brand": "XENNS",
+          "model": "Mangird Tea 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "XENNS Tea Pro",
+          "brand": "XENNS",
+          "model": "Tea Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "XENNS Tea Pro SE",
+          "brand": "XENNS",
+          "model": "Tea Pro SE"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "XENNS Top",
+          "brand": "XENNS",
+          "model": "Top"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "XENNS Top Pro",
+          "brand": "XENNS",
+          "model": "Top Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "XENNS UP",
+          "brand": "XENNS",
+          "model": "UP"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Xiaomi HiFi Hybrid (Mi Quad)",
+          "brand": "Xiaomi",
+          "model": "HiFi Hybrid (Mi Quad)"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "YU9 Merqury",
+          "brand": "YU9",
+          "model": "Merqury"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "YU9 Que",
+          "brand": "YU9",
+          "model": "Que"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Yanyin Aladdin",
+          "brand": "Yanyin",
+          "model": "Aladdin"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Yanyin Baker",
+          "brand": "Yanyin",
+          "model": "Baker"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Yanyin Canon 2",
+          "brand": "Yanyin",
+          "model": "Canon 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "Yanyin Canon Pro",
+          "brand": "Yanyin",
+          "model": "Canon Pro"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Arcanis",
+          "brand": "ZiiGaat",
+          "model": "Arcanis"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Cincotres",
+          "brand": "ZiiGaat",
+          "model": "Cincotres"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Cinno",
+          "brand": "ZiiGaat",
+          "model": "Cinno"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Crescent",
+          "brand": "ZiiGaat",
+          "model": "Crescent"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Doscinco",
+          "brand": "ZiiGaat",
+          "model": "Doscinco"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Horizon",
+          "brand": "ZiiGaat",
+          "model": "Horizon"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Luna",
+          "brand": "ZiiGaat",
+          "model": "Luna"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Lush",
+          "brand": "ZiiGaat",
+          "model": "Lush"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Nuo",
+          "brand": "ZiiGaat",
+          "model": "Nuo"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat Odyssey",
+          "brand": "ZiiGaat",
+          "model": "Odyssey"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat x Fresh Reviews Arete 2",
+          "brand": "ZiiGaat",
+          "model": "x Fresh Reviews Arete 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat x Hangout.Audio Odyssey 2",
+          "brand": "ZiiGaat",
+          "model": "x Hangout.Audio Odyssey 2"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat x Jay Estrella",
+          "brand": "ZiiGaat",
+          "model": "x Jay Estrella"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ZiiGaat x Jay Seraphim",
+          "brand": "ZiiGaat",
+          "model": "x Jay Seraphim"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "oBravo Cupid",
+          "brand": "oBravo",
+          "model": "Cupid"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ooopusX op.22",
+          "brand": "ooopusX",
+          "model": "op.22"
+        },
+        {
+          "source": "hangout-iem-5128",
+          "full": "ooopusX op.24",
+          "brand": "ooopusX",
+          "model": "op.24"
+        }
+      ]
+    },
+    "hangout-cans": {
+      "url": "https://graph.hangout.audio/headphones/",
+      "count": 292,
+      "brands": 75,
+      "entries": [
+        {
+          "source": "hangout-cans",
+          "full": "1MORE MK801",
+          "brand": "1MORE",
+          "model": "MK801"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K240 Studio",
+          "brand": "AKG",
+          "model": "K240 Studio"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K371",
+          "brand": "AKG",
+          "model": "K371"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K52",
+          "brand": "AKG",
+          "model": "K52"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K612 Pro",
+          "brand": "AKG",
+          "model": "K612 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K701",
+          "brand": "AKG",
+          "model": "K701"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K702",
+          "brand": "AKG",
+          "model": "K702"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K712 Pro",
+          "brand": "AKG",
+          "model": "K712 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K72",
+          "brand": "AKG",
+          "model": "K72"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K812",
+          "brand": "AKG",
+          "model": "K812"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K872 Pro",
+          "brand": "AKG",
+          "model": "K872 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG K92",
+          "brand": "AKG",
+          "model": "K92"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG N700NC M2",
+          "brand": "AKG",
+          "model": "N700NC M2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AKG x Drop K7XX",
+          "brand": "AKG",
+          "model": "x Drop K7XX"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ASTRO A40 TR",
+          "brand": "ASTRO",
+          "model": "A40 TR"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Abyss AB-1266 Phi CC",
+          "brand": "Abyss",
+          "model": "AB-1266 Phi CC"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Abyss AmB-1266 Phi",
+          "brand": "Abyss",
+          "model": "AmB-1266 Phi"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Abyss Diana Phi",
+          "brand": "Abyss",
+          "model": "Diana Phi"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Abyss Diana V2",
+          "brand": "Abyss",
+          "model": "Diana V2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Acoustic Research AR-H1",
+          "brand": "Acoustic Research",
+          "model": "AR-H1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Altiat Cal.1H",
+          "brand": "Altiat",
+          "model": "Cal.1H"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Apple AirPods Max",
+          "brand": "Apple",
+          "model": "AirPods Max"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze CRBN",
+          "brand": "Audeze",
+          "model": "CRBN"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-1",
+          "brand": "Audeze",
+          "model": "LCD-1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-2 (Rosewood)",
+          "brand": "Audeze",
+          "model": "LCD-2 (Rosewood)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-2 Classic",
+          "brand": "Audeze",
+          "model": "LCD-2 Classic"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-2 Closed Back",
+          "brand": "Audeze",
+          "model": "LCD-2 Closed Back"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-2.2 (Pre-Fazor)",
+          "brand": "Audeze",
+          "model": "LCD-2.2 (Pre-Fazor)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-24",
+          "brand": "Audeze",
+          "model": "LCD-24"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-3",
+          "brand": "Audeze",
+          "model": "LCD-3"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-4",
+          "brand": "Audeze",
+          "model": "LCD-4"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-5",
+          "brand": "Audeze",
+          "model": "LCD-5"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-GX",
+          "brand": "Audeze",
+          "model": "LCD-GX"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-MX4",
+          "brand": "Audeze",
+          "model": "LCD-MX4"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-R",
+          "brand": "Audeze",
+          "model": "LCD-R"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-X",
+          "brand": "Audeze",
+          "model": "LCD-X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze LCD-XC",
+          "brand": "Audeze",
+          "model": "LCD-XC"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze MM-500",
+          "brand": "Audeze",
+          "model": "MM-500"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze Mobius",
+          "brand": "Audeze",
+          "model": "Mobius"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audeze Sine DX",
+          "brand": "Audeze",
+          "model": "Sine DX"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-A1000Z",
+          "brand": "Audio Technica",
+          "model": "ATH-A1000Z"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-A2000X",
+          "brand": "Audio Technica",
+          "model": "ATH-A2000X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-A2000Z",
+          "brand": "Audio Technica",
+          "model": "ATH-A2000Z"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-A900X",
+          "brand": "Audio Technica",
+          "model": "ATH-A900X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-A990Z",
+          "brand": "Audio Technica",
+          "model": "ATH-A990Z"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-AD1000X",
+          "brand": "Audio Technica",
+          "model": "ATH-AD1000X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-AD2000",
+          "brand": "Audio Technica",
+          "model": "ATH-AD2000"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-AD500X",
+          "brand": "Audio Technica",
+          "model": "ATH-AD500X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-AD700X",
+          "brand": "Audio Technica",
+          "model": "ATH-AD700X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-AD900X",
+          "brand": "Audio Technica",
+          "model": "ATH-AD900X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-ADX5000",
+          "brand": "Audio Technica",
+          "model": "ATH-ADX5000"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-AWAS",
+          "brand": "Audio Technica",
+          "model": "ATH-AWAS"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-AWKT",
+          "brand": "Audio Technica",
+          "model": "ATH-AWKT"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-EW9",
+          "brand": "Audio Technica",
+          "model": "ATH-EW9"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-G1",
+          "brand": "Audio Technica",
+          "model": "ATH-G1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-L5000",
+          "brand": "Audio Technica",
+          "model": "ATH-L5000"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-M40x",
+          "brand": "Audio Technica",
+          "model": "ATH-M40x"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-M50x",
+          "brand": "Audio Technica",
+          "model": "ATH-M50x"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-M50xBT",
+          "brand": "Audio Technica",
+          "model": "ATH-M50xBT"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-M70x",
+          "brand": "Audio Technica",
+          "model": "ATH-M70x"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-MSR7b",
+          "brand": "Audio Technica",
+          "model": "ATH-MSR7b"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Audio Technica ATH-R70x",
+          "brand": "Audio Technica",
+          "model": "ATH-R70x"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AudioQuest NightHawk",
+          "brand": "AudioQuest",
+          "model": "NightHawk"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "AudioQuest NightOwl",
+          "brand": "AudioQuest",
+          "model": "NightOwl"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Aurorus Australis",
+          "brand": "Aurorus",
+          "model": "Australis"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Aurorus Borealis",
+          "brand": "Aurorus",
+          "model": "Borealis"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "B&O BeoPlay H7",
+          "brand": "B&O",
+          "model": "BeoPlay H7"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "B&W PX",
+          "brand": "B&W",
+          "model": "PX"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "BLON B20",
+          "brand": "BLON",
+          "model": "B20"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "BLON B60",
+          "brand": "BLON",
+          "model": "B60"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic Amiron Home",
+          "brand": "Beyerdynamic",
+          "model": "Amiron Home"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic Aventho Wireless",
+          "brand": "Beyerdynamic",
+          "model": "Aventho Wireless"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic DT1350",
+          "brand": "Beyerdynamic",
+          "model": "DT1350"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic DT1770 Pro (Velour pads)",
+          "brand": "Beyerdynamic",
+          "model": "DT1770 Pro (Velour pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic DT1990 Pro",
+          "brand": "Beyerdynamic",
+          "model": "DT1990 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic DT250 (80Ω)",
+          "brand": "Beyerdynamic",
+          "model": "DT250 (80Ω)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic DT770 Pro",
+          "brand": "Beyerdynamic",
+          "model": "DT770 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic DT860",
+          "brand": "Beyerdynamic",
+          "model": "DT860"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic DT880 Pro (32Ω)",
+          "brand": "Beyerdynamic",
+          "model": "DT880 Pro (32Ω)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic DT990 Pro (250Ω)",
+          "brand": "Beyerdynamic",
+          "model": "DT990 Pro (250Ω)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic T1 (3rd Gen)",
+          "brand": "Beyerdynamic",
+          "model": "T1 (3rd Gen)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic T5 (3rd Gen)",
+          "brand": "Beyerdynamic",
+          "model": "T5 (3rd Gen)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic T5p (1st Gen)",
+          "brand": "Beyerdynamic",
+          "model": "T5p (1st Gen)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic T70",
+          "brand": "Beyerdynamic",
+          "model": "T70"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Beyerdynamic TYGR 300 R",
+          "brand": "Beyerdynamic",
+          "model": "TYGR 300 R"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Bose Noise Cancelling Headphones 700",
+          "brand": "Bose",
+          "model": "Noise Cancelling Headphones 700"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Bose QuietComfort 35 II (QC35)",
+          "brand": "Bose",
+          "model": "QuietComfort 35 II (QC35)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Campfire Cascade",
+          "brand": "Campfire",
+          "model": "Cascade"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "DCA Aeon 2 Closed",
+          "brand": "DCA",
+          "model": "Aeon 2 Closed"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "DCA Aeon 2 Noire",
+          "brand": "DCA",
+          "model": "Aeon 2 Noire"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "DCA Aeon 2 Open",
+          "brand": "DCA",
+          "model": "Aeon 2 Open"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "DCA Ether 2",
+          "brand": "DCA",
+          "model": "Ether 2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "DCA Ether C Flow 1.1",
+          "brand": "DCA",
+          "model": "Ether C Flow 1.1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "DCA Ether Flow 1.1",
+          "brand": "DCA",
+          "model": "Ether Flow 1.1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "DCA Stealth",
+          "brand": "DCA",
+          "model": "Stealth"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "DCA Voce",
+          "brand": "DCA",
+          "model": "Voce"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Denon AH-D5000",
+          "brand": "Denon",
+          "model": "AH-D5000"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Denon AH-D5200",
+          "brand": "Denon",
+          "model": "AH-D5200"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Denon AH-D7200",
+          "brand": "Denon",
+          "model": "AH-D7200"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Denon AH-D9200",
+          "brand": "Denon",
+          "model": "AH-D9200"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Drop x THX Panda",
+          "brand": "Drop",
+          "model": "x THX Panda"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Dyson Zone",
+          "brand": "Dyson",
+          "model": "Zone"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "E-MU Teak",
+          "brand": "E-MU",
+          "model": "Teak"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "E-MU Walnut",
+          "brand": "E-MU",
+          "model": "Walnut"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "EKSA E900 Pro",
+          "brand": "EKSA",
+          "model": "E900 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ES Lab ES-1a",
+          "brand": "ES Lab",
+          "model": "ES-1a"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "FiiO EH3",
+          "brand": "FiiO",
+          "model": "EH3"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Final Audio D8000",
+          "brand": "Final",
+          "model": "Audio D8000"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Final Audio D8000 Pro",
+          "brand": "Final",
+          "model": "Audio D8000 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Final Audio Sonorous VIII",
+          "brand": "Final",
+          "model": "Audio Sonorous VIII"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Final Audio Sonorous X",
+          "brand": "Final",
+          "model": "Audio Sonorous X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Fischer Oldskool RPM 33 1/3 (ZnC Limited Edition)",
+          "brand": "Fischer",
+          "model": "Oldskool RPM 33 1/3 (ZnC Limited Edition)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Focal Celestee",
+          "brand": "Focal",
+          "model": "Celestee"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Focal Clear",
+          "brand": "Focal",
+          "model": "Clear"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Focal Clear Mg",
+          "brand": "Focal",
+          "model": "Clear Mg"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Focal Elear",
+          "brand": "Focal",
+          "model": "Elear"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Focal Listen Professional",
+          "brand": "Focal",
+          "model": "Listen Professional"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Focal Radiance",
+          "brand": "Focal",
+          "model": "Radiance"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Focal Stellia",
+          "brand": "Focal",
+          "model": "Stellia"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Focal Utopia",
+          "brand": "Focal",
+          "model": "Utopia"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Fostex T50RP Mk3",
+          "brand": "Fostex",
+          "model": "T50RP Mk3"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Fostex TH500 (Worn pads)",
+          "brand": "Fostex",
+          "model": "TH500 (Worn pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Fostex TH610",
+          "brand": "Fostex",
+          "model": "TH610"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Fostex TH7",
+          "brand": "Fostex",
+          "model": "TH7"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Fostex TH900",
+          "brand": "Fostex",
+          "model": "TH900"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Fostex TH909",
+          "brand": "Fostex",
+          "model": "TH909"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Fostex TR80",
+          "brand": "Fostex",
+          "model": "TR80"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Gold Planar GL2000 (double-sided)",
+          "brand": "Gold Planar",
+          "model": "GL2000 (double-sided)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Gold Planar GL2000 (single-sided)",
+          "brand": "Gold Planar",
+          "model": "GL2000 (single-sided)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Gold Planar GL850",
+          "brand": "Gold Planar",
+          "model": "GL850"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Grado GW100",
+          "brand": "Grado",
+          "model": "GW100"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Grado PS500e",
+          "brand": "Grado",
+          "model": "PS500e"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Grado SR125e",
+          "brand": "Grado",
+          "model": "SR125e"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Grado SR325e",
+          "brand": "Grado",
+          "model": "SR325e"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Grado SR60e",
+          "brand": "Grado",
+          "model": "SR60e"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Grado SR80e",
+          "brand": "Grado",
+          "model": "SR80e"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Grado The Hemp Headphone",
+          "brand": "Grado",
+          "model": "The Hemp Headphone"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "HEDD HEDDphone",
+          "brand": "HEDD",
+          "model": "HEDDphone"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Harman Kardon FLY ANC",
+          "brand": "Harman Kardon",
+          "model": "FLY ANC"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "HarmonicDyne G200",
+          "brand": "HarmonicDyne",
+          "model": "G200"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "HarmonicDyne Helios",
+          "brand": "HarmonicDyne",
+          "model": "Helios"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "HarmonicDyne Poseidon",
+          "brand": "HarmonicDyne",
+          "model": "Poseidon"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "HarmonicDyne Zeus",
+          "brand": "HarmonicDyne",
+          "model": "Zeus"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Ananda",
+          "brand": "Hifiman",
+          "model": "Ananda"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Arya",
+          "brand": "Hifiman",
+          "model": "Arya"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Arya Stealth",
+          "brand": "Hifiman",
+          "model": "Arya Stealth"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Deva",
+          "brand": "Hifiman",
+          "model": "Deva"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Deva Pro",
+          "brand": "Hifiman",
+          "model": "Deva Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Edition X V2",
+          "brand": "Hifiman",
+          "model": "Edition X V2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE1000 V2",
+          "brand": "Hifiman",
+          "model": "HE1000 V2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE1000se",
+          "brand": "Hifiman",
+          "model": "HE1000se"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE400i",
+          "brand": "Hifiman",
+          "model": "HE400i"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE400se",
+          "brand": "Hifiman",
+          "model": "HE400se"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE5 (re-issue)",
+          "brand": "Hifiman",
+          "model": "HE5 (re-issue)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE500 (FocusPad-A)",
+          "brand": "Hifiman",
+          "model": "HE500 (FocusPad-A)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE560 (V1)",
+          "brand": "Hifiman",
+          "model": "HE560 (V1)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE5se",
+          "brand": "Hifiman",
+          "model": "HE5se"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE6 (6-screw) (Velour pads)",
+          "brand": "Hifiman",
+          "model": "HE6 (6-screw) (Velour pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE6se",
+          "brand": "Hifiman",
+          "model": "HE6se"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman HE6se V2",
+          "brand": "Hifiman",
+          "model": "HE6se V2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Jade II",
+          "brand": "Hifiman",
+          "model": "Jade II"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Shangri-La Jr",
+          "brand": "Hifiman",
+          "model": "Shangri-La Jr"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Sundara",
+          "brand": "Hifiman",
+          "model": "Sundara"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman Susvara",
+          "brand": "Hifiman",
+          "model": "Susvara"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Hifiman x Drop HE-X4",
+          "brand": "Hifiman",
+          "model": "x Drop HE-X4"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Kennerton Odin (Bog Oak)",
+          "brand": "Kennerton",
+          "model": "Odin (Bog Oak)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Kennerton Thror (Bog Oak)",
+          "brand": "Kennerton",
+          "model": "Thror (Bog Oak)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Klipsch Heritage HP-3",
+          "brand": "Klipsch",
+          "model": "Heritage HP-3"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Koss KPH30i",
+          "brand": "Koss",
+          "model": "KPH30i"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Koss KPH40",
+          "brand": "Koss",
+          "model": "KPH40"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Koss KSC75",
+          "brand": "Koss",
+          "model": "KSC75"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Koss PRO DJ100",
+          "brand": "Koss",
+          "model": "PRO DJ100"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Koss Portapro",
+          "brand": "Koss",
+          "model": "Portapro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Koss SP540",
+          "brand": "Koss",
+          "model": "SP540"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Koss x Drop ESP/95X",
+          "brand": "Koss",
+          "model": "x Drop ESP/95X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "LB-acoustics MYSPHERE 3.2",
+          "brand": "LB-acoustics",
+          "model": "MYSPHERE 3.2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Little Dot GYFU",
+          "brand": "Little Dot",
+          "model": "GYFU"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Logitech G PRO X",
+          "brand": "Logitech",
+          "model": "G PRO X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Logitech G431",
+          "brand": "Logitech",
+          "model": "G431"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Logitech G933s",
+          "brand": "Logitech",
+          "model": "G933s"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "M&D MH40",
+          "brand": "M&D",
+          "model": "MH40"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Meze 99 Classic",
+          "brand": "Meze",
+          "model": "99 Classic"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Meze 99 Neo",
+          "brand": "Meze",
+          "model": "99 Neo"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Meze Elite",
+          "brand": "Meze",
+          "model": "Elite"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Meze Empyrean",
+          "brand": "Meze",
+          "model": "Empyrean"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Meze Liric",
+          "brand": "Meze",
+          "model": "Liric"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Montblanc MB 01",
+          "brand": "Montblanc",
+          "model": "MB 01"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Moondrop Para",
+          "brand": "Moondrop",
+          "model": "Para"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Moondrop Venus",
+          "brand": "Moondrop",
+          "model": "Venus"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Moondrop Void",
+          "brand": "Moondrop",
+          "model": "Void"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "MrSpeakers Aeon Flow Closed",
+          "brand": "MrSpeakers",
+          "model": "Aeon Flow Closed"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "MrSpeakers Aeon Flow Open",
+          "brand": "MrSpeakers",
+          "model": "Aeon Flow Open"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "MrSpeakers Ether C",
+          "brand": "MrSpeakers",
+          "model": "Ether C"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Nan-6 Nan-6",
+          "brand": "Nan-6",
+          "model": "Nan-6"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Nectar Hive",
+          "brand": "Nectar",
+          "model": "Hive"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Neumann NDH 20",
+          "brand": "Neumann",
+          "model": "NDH 20"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Oppo PM-3",
+          "brand": "Oppo",
+          "model": "PM-3"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Ovidius TX-901 \"Combat Armour\"",
+          "brand": "Ovidius",
+          "model": "TX-901 \"Combat Armour\""
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Philips SHP9500",
+          "brand": "Philips",
+          "model": "SHP9500"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Pioneer Monitor 10",
+          "brand": "Pioneer",
+          "model": "Monitor 10"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Pioneer SE-2P",
+          "brand": "Pioneer",
+          "model": "SE-2P"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Pioneer SE-Master1",
+          "brand": "Pioneer",
+          "model": "SE-Master1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Precide ERGO 2",
+          "brand": "Precide",
+          "model": "ERGO 2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Quad ERA-1",
+          "brand": "Quad",
+          "model": "ERA-1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "RAAL-requisite SR1a",
+          "brand": "RAAL-requisite",
+          "model": "SR1a"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Razer Barracuda X",
+          "brand": "Razer",
+          "model": "Barracuda X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Razer Blackshark V2 Pro",
+          "brand": "Razer",
+          "model": "Blackshark V2 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Razer Blackshark V2 X",
+          "brand": "Razer",
+          "model": "Blackshark V2 X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Razer Kraken V3 Pro",
+          "brand": "Razer",
+          "model": "Kraken V3 Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Rosson RAD-0",
+          "brand": "Rosson",
+          "model": "RAD-0"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sansui SS-10",
+          "brand": "Sansui",
+          "model": "SS-10"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sendy Aiva",
+          "brand": "Sendy",
+          "model": "Aiva"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sendy Peacock",
+          "brand": "Sendy",
+          "model": "Peacock"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser Amperior",
+          "brand": "Sennheiser",
+          "model": "Amperior"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD25 Aluminium",
+          "brand": "Sennheiser",
+          "model": "HD25 Aluminium"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD25 Plus",
+          "brand": "Sennheiser",
+          "model": "HD25 Plus"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD250 BT",
+          "brand": "Sennheiser",
+          "model": "HD250 BT"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD400S",
+          "brand": "Sennheiser",
+          "model": "HD400S"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD505",
+          "brand": "Sennheiser",
+          "model": "HD505"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD559",
+          "brand": "Sennheiser",
+          "model": "HD559"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD560S",
+          "brand": "Sennheiser",
+          "model": "HD560S"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD579",
+          "brand": "Sennheiser",
+          "model": "HD579"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD580",
+          "brand": "Sennheiser",
+          "model": "HD580"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD599",
+          "brand": "Sennheiser",
+          "model": "HD599"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD600",
+          "brand": "Sennheiser",
+          "model": "HD600"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD620S",
+          "brand": "Sennheiser",
+          "model": "HD620S"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD650/HD6XX",
+          "brand": "Sennheiser",
+          "model": "HD650/HD6XX"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD660S",
+          "brand": "Sennheiser",
+          "model": "HD660S"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD800",
+          "brand": "Sennheiser",
+          "model": "HD800"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD800S",
+          "brand": "Sennheiser",
+          "model": "HD800S"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HD820",
+          "brand": "Sennheiser",
+          "model": "HD820"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser HE-1",
+          "brand": "Sennheiser",
+          "model": "HE-1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser Momentum 2.0 Wireless",
+          "brand": "Sennheiser",
+          "model": "Momentum 2.0 Wireless"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser Momentum 3 Wireless",
+          "brand": "Sennheiser",
+          "model": "Momentum 3 Wireless"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser Momentum 4 Wireless",
+          "brand": "Sennheiser",
+          "model": "Momentum 4 Wireless"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser x Drop HD58X Jubilee",
+          "brand": "Sennheiser",
+          "model": "x Drop HD58X Jubilee"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser x Drop HD8XX",
+          "brand": "Sennheiser",
+          "model": "x Drop HD8XX"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sennheiser x Drop PC38X",
+          "brand": "Sennheiser",
+          "model": "x Drop PC38X"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Shure Aonic 50",
+          "brand": "Shure",
+          "model": "Aonic 50"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Shure SRH1540",
+          "brand": "Shure",
+          "model": "SRH1540"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Shure SRH240A",
+          "brand": "Shure",
+          "model": "SRH240A"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Shure SRH440",
+          "brand": "Shure",
+          "model": "SRH440"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Shure SRH840",
+          "brand": "Shure",
+          "model": "SRH840"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sivga Phoenix",
+          "brand": "Sivga",
+          "model": "Phoenix"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sivga SV021",
+          "brand": "Sivga",
+          "model": "SV021"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-1AM2",
+          "brand": "Sony",
+          "model": "MDR-1AM2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-7510",
+          "brand": "Sony",
+          "model": "MDR-7510"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-CD380",
+          "brand": "Sony",
+          "model": "MDR-CD380"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-CD900ST",
+          "brand": "Sony",
+          "model": "MDR-CD900ST"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-M1ST",
+          "brand": "Sony",
+          "model": "MDR-M1ST"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-MA900",
+          "brand": "Sony",
+          "model": "MDR-MA900"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-SA5000 (AliExpress replacement pads)",
+          "brand": "Sony",
+          "model": "MDR-SA5000 (AliExpress replacement pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-V6",
+          "brand": "Sony",
+          "model": "MDR-V6"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-Z1R",
+          "brand": "Sony",
+          "model": "MDR-Z1R"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony MDR-Z7M2",
+          "brand": "Sony",
+          "model": "MDR-Z7M2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony WH-1000XM4",
+          "brand": "Sony",
+          "model": "WH-1000XM4"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony WH-1000XM5 (ANC)",
+          "brand": "Sony",
+          "model": "WH-1000XM5 (ANC)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Sony WH-1000XM6",
+          "brand": "Sony",
+          "model": "WH-1000XM6"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Spirit Torino Radiante",
+          "brand": "Spirit Torino",
+          "model": "Radiante"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-007 Mk2.5",
+          "brand": "Stax",
+          "model": "SR-007 Mk2.5"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-009",
+          "brand": "Stax",
+          "model": "SR-009"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-009S",
+          "brand": "Stax",
+          "model": "SR-009S"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-3",
+          "brand": "Stax",
+          "model": "SR-3"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-40",
+          "brand": "Stax",
+          "model": "SR-40"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-404",
+          "brand": "Stax",
+          "model": "SR-404"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-404 Limited",
+          "brand": "Stax",
+          "model": "SR-404 Limited"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-4070",
+          "brand": "Stax",
+          "model": "SR-4070"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-507",
+          "brand": "Stax",
+          "model": "SR-507"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-84",
+          "brand": "Stax",
+          "model": "SR-84"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-L300",
+          "brand": "Stax",
+          "model": "SR-L300"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-L300 Limited",
+          "brand": "Stax",
+          "model": "SR-L300 Limited"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-L500",
+          "brand": "Stax",
+          "model": "SR-L500"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-L700",
+          "brand": "Stax",
+          "model": "SR-L700"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-Lambda Pro",
+          "brand": "Stax",
+          "model": "SR-Lambda Pro"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Stax SR-X Mk2",
+          "brand": "Stax",
+          "model": "SR-X Mk2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ThieAudio Wraith",
+          "brand": "ThieAudio",
+          "model": "Wraith"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Timsok TS-1024",
+          "brand": "Timsok",
+          "model": "TS-1024"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Tripowin H1",
+          "brand": "Tripowin",
+          "model": "H1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "V-MODA Crossfade 2 Wireless",
+          "brand": "V-MODA",
+          "model": "Crossfade 2 Wireless"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "V-MODA Crossfade LP2",
+          "brand": "V-MODA",
+          "model": "Crossfade LP2"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Warwick Acoustics Sonoma Model One (M1)",
+          "brand": "Warwick Acoustics",
+          "model": "Sonoma Model One (M1)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Yamaha HP-300",
+          "brand": "Yamaha",
+          "model": "HP-300"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "Yamaha HP-50S",
+          "brand": "Yamaha",
+          "model": "HP-50S"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ZMF Aeolus (Perforated suede Universe pads)",
+          "brand": "ZMF",
+          "model": "Aeolus (Perforated suede Universe pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ZMF Atrium (Perforated lambskin BE2 pads)",
+          "brand": "ZMF",
+          "model": "Atrium (Perforated lambskin BE2 pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ZMF Atticus (Suede Eikon pads)",
+          "brand": "ZMF",
+          "model": "Atticus (Suede Eikon pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ZMF Auteur (Perforated lambskin Auteur pads)",
+          "brand": "ZMF",
+          "model": "Auteur (Perforated lambskin Auteur pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ZMF Eikon (Lambskin Eikon pads)",
+          "brand": "ZMF",
+          "model": "Eikon (Lambskin Eikon pads)"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ZMF Verite",
+          "brand": "ZMF",
+          "model": "Verite"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "ZMF Verite Closed",
+          "brand": "ZMF",
+          "model": "Verite Closed"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "iBasso SR1",
+          "brand": "iBasso",
+          "model": "SR1"
+        },
+        {
+          "source": "hangout-cans",
+          "full": "iBasso SR2",
+          "brand": "iBasso",
+          "model": "SR2"
+        }
+      ]
+    }
+  }
+}
