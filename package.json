@@ -47,7 +47,8 @@
     "// Database scripts": "",
     "db": "node scripts/run-sql.js",
     "db:types": "supabase gen types --project-id dqvuvieggqltkznluvol --lang=typescript > src/types/supabase.ts",
-    "prepare": "husky"
+    "prepare": "husky",
+    "import:fr": "tsx scripts/import-fr-measurements.ts"
   },
   "dependencies": {
     "@next/third-parties": "^16.0.7",

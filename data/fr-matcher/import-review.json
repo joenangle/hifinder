@@ -1,0 +1,392 @@
+[
+  {
+    "file": "7Hz_Timeless_2.json",
+    "name": "Timeless 2 Gold Flower",
+    "component": "7Hz Timeless",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "7Hz_Timeless_AE.json",
+    "name": "Timeless AE",
+    "component": "7Hz Timeless",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "7Hz_x_Crinacle_Zero_2.json",
+    "name": "Zero2 S1",
+    "component": "7Hz Salnotes Zero",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Apple_AirPods_Pro_2__ANC_.json",
+    "name": "APP2 W80",
+    "component": "Apple AirPods Pro 2",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Apple_AirPods_Pro_3__ANC_.json",
+    "name": "APP3 W80 Avg",
+    "component": "Apple AirPods Pro",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Audeze_LCD_2__Rosewood_.json",
+    "name": "LCD-2 (Rosewood)",
+    "component": "Audeze LCD-2 Closed-back",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Audio_Technica_ATH_M50xBT.json",
+    "name": "M50xBT",
+    "component": "Audio-Technica ATH-M50xBT2",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Beyerdynamic_DT880_Pro__32__.json",
+    "name": "DT880 Pro (32Ω)",
+    "component": "Beyerdynamic DT880 Pro",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Beyerdynamic_DT990_Pro__250__.json",
+    "name": "DT990 Pro (250Ω)",
+    "component": "Beyerdynamic DT990 Pro",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Beyerdynamic_T5__3rd_Gen_.json",
+    "name": "T5 (3rd Gen)",
+    "component": "Beyerdynamic T5p (1st Gen)",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "CrinEar_Project_Meta.json",
+    "name": "Project Meta (Silicone) S1",
+    "component": "CrinEar Meta",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "DUNU_SA6__Mk1_.json",
+    "name": "SA6 (Off)",
+    "component": "DUNU SA6",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "DUNU_SA6_Mk2.json",
+    "name": "SA6 Mk2 (Off)",
+    "component": "DUNU SA6",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "DUNU_Zen.json",
+    "name": "Zen",
+    "component": "DUNU Zen Pro",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "FATfreq_Reference_Pro_SE.json",
+    "name": "Reference Pro SE",
+    "component": "Fatfreq Reference Pro",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Hifiman_HE1000_V2.json",
+    "name": "HE1000 V2",
+    "component": "Hifiman HE1000",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Hifiman_HE500__FocusPad_A_.json",
+    "name": "HE-500 (FocusPad-A)",
+    "component": "Hifiman HE500",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Hifiman_HE560__V1_.json",
+    "name": "HE560 V1 S2",
+    "component": "Hifiman HE560",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Hifiman_HE6__6_screw___Velour_pads_.json",
+    "name": "HE6 (6-screw) (Velour)",
+    "component": "Hifiman HE6",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Hifiman_HE6se_V2.json",
+    "name": "HE6se V2",
+    "component": "Hifiman HE6",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "JVC_x_Drop_HA_FDX1.json",
+    "name": "FDX1 (Stock)",
+    "component": "Drop x JVC HA-FDX1",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Kennerton_Thror__Bog_Oak_.json",
+    "name": "Thror Bog Oak",
+    "component": "Kennerton Thror",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Kiwi_Ears_Orchestra_2.json",
+    "name": "Orchestra 2",
+    "component": "Kiwi Ears Orchestra",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Kiwi_Ears_Orchestra_Lite.json",
+    "name": "Orchestra Lite",
+    "component": "Kiwi Ears Orchestra",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Kiwi_Ears_x_HBB_Punch.json",
+    "name": "Punch",
+    "component": "Kiwi Ears HBB PUNCH",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Letshuoer_S12.json",
+    "name": "S12",
+    "component": "Letshuoer S12 Pro",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Meze_99_Classic.json",
+    "name": "99 Classic",
+    "component": "Meze 99 Classics",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Moondrop_Aria_2.json",
+    "name": "Aria 2",
+    "component": "Moondrop Aria",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Moondrop_Aria_Snow_Edition.json",
+    "name": "Aria SE",
+    "component": "Moondrop Aria",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Moondrop_Blessing__Original_.json",
+    "name": "Blessing",
+    "component": "Moondrop Blessing 2",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Moondrop_Solis_2.json",
+    "name": "Solis 2",
+    "component": "Moondrop Solis",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Nothing_Ear__1_.json",
+    "name": "Ear (1)",
+    "component": "Nothing Ear (2)",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Samsung_Galaxy_Buds3_Pro.json",
+    "name": "Galaxy Buds3 Pro (ANC on)",
+    "component": "Samsung Galaxy Buds",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "See_Audio_x_Crinacle_Yume_Midnight.json",
+    "name": "Midnight",
+    "component": "See Audio Yume",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Shuoer_EJ07M.json",
+    "name": "EJ07M",
+    "component": "LETSHUOER EJ07",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Simgot_EA1000.json",
+    "name": "EA1000 Red",
+    "component": "Simgot EA1000 Fermat",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Simgot_EA500.json",
+    "name": "EA500 Red",
+    "component": "Simgot EA500LM",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Simgot_EM6L.json",
+    "name": "EM6L",
+    "component": "Simgot EM6L Phoenix",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Simgot_EW300_DSP.json",
+    "name": "EW300 DSP Pink",
+    "component": "SIMGOT EW300",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Softears_RSV_MK2.json",
+    "name": "RSV MK2",
+    "component": "Softears RSV",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Softears_Volume_S.json",
+    "name": "Volume S Low S1",
+    "component": "Softears Volume",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Sony_AS800.json",
+    "name": "AS800",
+    "component": "Sony MDR-AS800AP",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Sony_MDR_SA5000__AliExpress_replacement_pads_.json",
+    "name": "SA5000 (AliEx pads)",
+    "component": "Sony MDR-SA5000",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Sony_MDR_V6.json",
+    "name": "MDR-V6",
+    "component": "Sony MDR-SA5000",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Stax_SR_007_Mk2_5.json",
+    "name": "SR-007 Mk2.5",
+    "component": "Stax SR-007 Mk2",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Stax_SR_40.json",
+    "name": "SR-40",
+    "component": "Stax SR-404",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Stax_SR_404_Limited.json",
+    "name": "SR-404 Limited",
+    "component": "Stax SR-404",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Stax_SR_L500.json",
+    "name": "SR-L500 S2",
+    "component": "Stax SR-L500 Mk2",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Stax_SR_X_Mk2.json",
+    "name": "SR-X Mk2",
+    "component": "Stax SR-X9000",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Subtonic_Storm.json",
+    "name": "Storm",
+    "component": "Subtonic SUBTONIC STORM",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Symphonium_Audio_x_Elise_Helios_SE.json",
+    "name": "Helios SE",
+    "component": "Symphonium Helios",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Tangzu_Zetian_Wu_Heyday.json",
+    "name": "Zetian Wu Heyday",
+    "component": "Tangzu Zetian Wu",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Thieaudio_Hype_4_MK2.json",
+    "name": "Hype 4 MK2",
+    "component": "Thieaudio HYPE 4",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Thieaudio_Legacy_5__L5_.json",
+    "name": "Legacy 5",
+    "component": "Thieaudio ThieAudio Legacy 5 (L5)",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Thieaudio_Monarch_Mk2.json",
+    "name": "Monarch Mk2",
+    "component": "Thieaudio ThieAudio Monarch Mk2",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Thieaudio_Prestige.json",
+    "name": "Prestige",
+    "component": "Thieaudio Prestige LTD",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Tin_T3.json",
+    "name": "T3",
+    "component": "Tin HiFi T3 Plus",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Tin_T4.json",
+    "name": "T4",
+    "component": "Tin HiFi T4",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Unique_Melody_Mini_MEST.json",
+    "name": "Mini MEST",
+    "component": "Unique Melody MEST",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "XENNS_Mangird_Tea__1_.json",
+    "name": "Tea",
+    "component": "XENNS Mangird Tea 2",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "XENNS_Tea_Pro_SE.json",
+    "name": "Tea Pro SE",
+    "component": "XENNS Tea Pro",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "ZiiGaat_x_Hangout_Audio_Odyssey_2.json",
+    "name": "Odyssey 2",
+    "component": "ZIIGAAT Odyssey",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "ZMF_Aeolus__Perforated_suede_Universe_pads_.json",
+    "name": "Aeolus (perf Universe suede)",
+    "component": "ZMF Aeolus",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "ZMF_Auteur__Perforated_lambskin_Auteur_pads_.json",
+    "name": "Auteur (perflamb)",
+    "component": "ZMF Auteur",
+    "reason": "name is not an exact match"
+  },
+  {
+    "file": "Moondrop_Chu_2_DSP.json",
+    "name": "Chu 2 DSP",
+    "component": "Moondrop Chu",
+    "reason": "name is not an exact match (via match-report fallback)"
+  }
+]
