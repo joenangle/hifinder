@@ -1,6 +1,6 @@
 {
   "version": "fr-1",
-  "fittedAt": "2026-12-07T15:27:18.048Z",
+  "fittedAt": "2026-12-07T15:52:24.472Z",
   "categories": {
     "cans": {
       "references": {
@@ -210,20 +210,20 @@
         -3.601544
       ],
       "coefficients": [
-        8.721631,
-        -0.216532,
-        0.107298,
-        -0.658641
+        9.202362,
+        -1.022536,
+        0.136337,
+        -0.023401
       ],
-      "blendWeight": 0.25,
+      "blendWeight": 0.5,
       "substituteRank": false,
       "gate": {
         "n": 91,
-        "medianRho": 0.48833,
-        "p5": 0.288887,
-        "p95": 0.614992,
-        "mae": 1.126268,
-        "medianRhoRank": 0.454103,
+        "medianRho": 0.534338,
+        "p5": 0.390295,
+        "p95": 0.642616,
+        "mae": 1.037238,
+        "medianRhoRank": 0.429189,
         "offsetUsed": true
       }
     },
@@ -435,20 +435,20 @@
         1.345631
       ],
       "coefficients": [
-        9.093254,
-        -1.183498,
-        0.039594,
-        0.353837
+        8.969235,
+        -1.451856,
+        0.116762,
+        0.832444
       ],
       "blendWeight": 0.25,
       "substituteRank": false,
       "gate": {
         "n": 49,
-        "medianRho": 0.36194,
-        "p5": 0.015584,
-        "p95": 0.561853,
-        "mae": 0.956588,
-        "medianRhoRank": 0.264785,
+        "medianRho": 0.426652,
+        "p5": 0.041686,
+        "p95": 0.634578,
+        "mae": 0.940232,
+        "medianRhoRank": 0.320327,
         "offsetUsed": true
       }
     }

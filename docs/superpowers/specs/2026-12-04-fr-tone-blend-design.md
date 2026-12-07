@@ -130,6 +130,12 @@ unmatched or `db_id`-less files are listed for hand matching and not guessed.
    deviation and slope of the error against a target; Olive, Welti &
    Khonsaripour, AES): standard deviation of the error, the slope of the error
    versus log-frequency, and mean absolute error, all over 20 Hz–10 kHz.
+   *Amended 2026-12-07 (Joe asked to fix a closed-back blind spot):* the error's
+   mean **level** over 20–200 Hz is removed first (bass shape still counts), and
+   the slope is taken over 200 Hz–10 kHz. Crinacle tone grades don't track bass
+   level (cans ρ −0.04 excess / −0.11 deficit), but closed-backs carry a ~3 dB
+   shelf over the open-heavy reference, which under-scored them by ~0.75. Chosen
+   after seeing the data, so the post-fix gate numbers are mildly optimistic.
 4. **The coefficients are fitted, not copied.** The published coefficients are
    paywalled and unverified, so fit a small linear model (≤4 parameters) mapping
    the features to `gradeToNumeric(crin_tone)` on a **random half** of the 153

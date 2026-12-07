@@ -16,7 +16,7 @@ export type FrCategory = 'cans' | 'iems'
 export interface FrFeatures {
   /** Standard deviation of the error, dB. */
   sd: number
-  /** Least-squares slope of the error vs log10(Hz), dB per decade. */
+  /** Least-squares slope of the error vs log10(Hz) over 200 Hz–10 kHz, dB per decade. */
   slope: number
   /** Mean absolute error, dB. */
   mae: number
@@ -52,6 +52,17 @@ const FEATURE_BAND: [number, number] = [20, 10000]
 const BAND_IDX = FR_GRID.map((hz, i) => (hz >= FEATURE_BAND[0] && hz <= FEATURE_BAND[1] ? i : -1)).filter((i) => i >= 0)
 const LOG_HZ = BAND_IDX.map((i) => Math.log10(FR_GRID[i]))
 
+/**
+ * Bass-level band. The error's mean over it is removed before features: Crinacle
+ * tone grades don't track bass *level* (cans: ρ −0.04 for excess, −0.11 for
+ * deficit, n = 91), but closed-backs carry a ~3 dB shelf over the open-heavy
+ * reference, which used to sink them. Shape within the band still counts.
+ */
+const BASS_LEVEL_BAND: [number, number] = [20, 200]
+const BASS_IDX = BAND_IDX.map((i, k) => (FR_GRID[i] >= BASS_LEVEL_BAND[0] && FR_GRID[i] < BASS_LEVEL_BAND[1] ? k : -1)).filter((k) => k >= 0)
+/** Tilt is measured above the bass band, so bass level can't bend it. */
+const SLOPE_IDX = BAND_IDX.map((i, k) => (FR_GRID[i] >= BASS_LEVEL_BAND[1] ? k : -1)).filter((k) => k >= 0)
+
 /** Average channels, validate, resample to FR_GRID, normalize at 500 Hz–1 kHz. Null if invalid. */
 export function curveToGrid(c: StoredCurve): number[] | null {
   const avg = averageChannels(c)
@@ -60,14 +71,17 @@ export function curveToGrid(c: StoredCurve): number[] | null {
 
 export function extractFeatures(grid: number[], reference: number[], offset: number[] | null): FrFeatures {
   const err = BAND_IDX.map((i) => grid[i] - (reference[i] + (offset ? offset[i] : 0)))
+  const bassLevel = BASS_IDX.reduce((s, k) => s + err[k], 0) / BASS_IDX.length
+  for (const k of BASS_IDX) err[k] -= bassLevel
   const n = err.length
   const mean = err.reduce((s, v) => s + v, 0) / n
   const sd = Math.sqrt(err.reduce((s, v) => s + (v - mean) ** 2, 0) / n)
-  const mx = LOG_HZ.reduce((s, v) => s + v, 0) / n
+  const mx = SLOPE_IDX.reduce((s, k) => s + LOG_HZ[k], 0) / SLOPE_IDX.length
+  const my = SLOPE_IDX.reduce((s, k) => s + err[k], 0) / SLOPE_IDX.length
   let sxy = 0
   let sxx = 0
-  for (let k = 0; k < n; k++) {
-    sxy += (LOG_HZ[k] - mx) * (err[k] - mean)
+  for (const k of SLOPE_IDX) {
+    sxy += (LOG_HZ[k] - mx) * (err[k] - my)
     sxx += (LOG_HZ[k] - mx) ** 2
   }
   const mae = err.reduce((s, v) => s + Math.abs(v), 0) / n
@@ -223,4 +237,18 @@ export function buildModel(samples: FrSample[], gate: Record<FrCategory, GateSta
     categories[category] = { ...m, ...gateDecision(g), gate: g }
   }
   return { version, fittedAt: new Date().toISOString(), categories }
+}
+
+// ─── Choosing among several measurements of one product ────────────────────
+
+/** Deterministic pick: trust 'imported' first, then the newest fetched_at (nulls last), then the first row. */
+export function pickMeasurement<T extends { trust: string; fetched_at: string | null }>(rows: T[]): T | null {
+  if (rows.length === 0) return null
+  const time = (r: T) => (r.fetched_at ? Date.parse(r.fetched_at) : -Infinity)
+  return rows.reduce((best, r) => {
+    const bi = best.trust === 'imported'
+    const ri = r.trust === 'imported'
+    if (ri !== bi) return ri ? r : best
+    return time(r) > time(best) ? r : best
+  })
 }

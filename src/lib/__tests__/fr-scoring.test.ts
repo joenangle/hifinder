@@ -8,6 +8,7 @@ import {
   runGate,
   gateDecision,
   buildModel,
+  pickMeasurement,
   type FrModel,
   type FrSample,
   type GateStats,
@@ -51,6 +52,19 @@ describe('extractFeatures', () => {
     expect(f.slope).toBeCloseTo(3.32, 1)
     expect(Math.abs(f.slope - 3.32)).toBeLessThan(0.05)
     expect(f.sd).toBeGreaterThan(0)
+  })
+  it('forgives a bass shelf: a level change below 200 Hz is not tonal error', () => {
+    // Crinacle tone grades don't track bass level (cans ρ ≈ −0.04 excess / −0.11 deficit), but a
+    // closed-back's +3 dB shelf used to inflate sd/mae and sink its score.
+    const shelf = ref.map((v, i) => v + (FR_GRID[i] < 200 ? 6 : 0))
+    const f = extractFeatures(shelf, ref, null)
+    expect(Math.abs(f.sd)).toBeLessThan(1e-9)
+    expect(Math.abs(f.slope)).toBeLessThan(1e-9)
+    expect(Math.abs(f.mae)).toBeLessThan(1e-9)
+  })
+  it('still counts bass shape: a bump inside the bass band is error', () => {
+    const bump = ref.map((v, i) => v + (FR_GRID[i] >= 60 && FR_GRID[i] < 120 ? 6 : 0))
+    expect(extractFeatures(bump, ref, null).mae).toBeGreaterThan(0.5)
   })
   it('subtracts the offset from the error', () => {
     const offset = FR_GRID.map(() => 2)
@@ -172,5 +186,32 @@ describe('buildModel', () => {
     const flat = { L: FR_GRID.map((hz) => [hz, 80] as [number, number]) }
     const steep = { L: FR_GRID.map((hz) => [hz, 80 + 2 * Math.log2(hz / 1000)] as [number, number]) }
     expect(scoreCurve(flat, 'iems', 'hangout-iem-5128', m)!).toBeGreaterThan(scoreCurve(steep, 'iems', 'hangout-iem-5128', m)!)
+  })
+})
+
+describe('pickMeasurement', () => {
+  it('prefers imported over a newer agent row', () => {
+    const rows = [
+      { id: 'agent', trust: 'agent', fetched_at: '2026-11-01T00:00:00Z' },
+      { id: 'imp', trust: 'imported', fetched_at: '2025-01-01T00:00:00Z' },
+    ]
+    expect(pickMeasurement(rows)?.id).toBe('imp')
+  })
+  it('then prefers the newest fetched_at', () => {
+    const rows = [
+      { id: 'jan', trust: 'agent', fetched_at: '2026-01-01T00:00:00Z' },
+      { id: 'jun', trust: 'agent', fetched_at: '2026-06-01T00:00:00Z' },
+    ]
+    expect(pickMeasurement(rows)?.id).toBe('jun')
+  })
+  it('puts a null fetched_at last', () => {
+    const rows = [
+      { id: 'null', trust: 'agent', fetched_at: null },
+      { id: 'jan', trust: 'agent', fetched_at: '2026-01-01T00:00:00Z' },
+    ]
+    expect(pickMeasurement(rows)?.id).toBe('jan')
+  })
+  it('is null for no rows', () => {
+    expect(pickMeasurement([])).toBeNull()
   })
 })
