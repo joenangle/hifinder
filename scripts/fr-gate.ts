@@ -16,7 +16,7 @@ import type { Database } from '../src/types/supabase'
 
 const SPLITS = 200
 const SEED = 20261204
-const VERSION = 'fr-1'
+const VERSION = 'fr-2' // fr-1 (270b59e) predates the bass-level fix; it never scored the DB
 const MODEL_FILE = join(__dirname, '..', 'src', 'lib', 'fr-scoring.model.json')
 
 async function main() {

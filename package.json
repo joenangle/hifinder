@@ -50,7 +50,8 @@
     "prepare": "husky",
     "import:fr": "tsx scripts/import-fr-measurements.ts",
     "fr:snapshot": "tsx scripts/fr-matcher/snapshot-catalog.ts",
-    "fr:gate": "tsx scripts/fr-gate.ts"
+    "fr:gate": "tsx scripts/fr-gate.ts",
+    "fr:recompute": "tsx scripts/fr-recompute-scores.ts"
   },
   "dependencies": {
     "@next/third-parties": "^16.0.7",
