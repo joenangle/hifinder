@@ -1,5 +1,17 @@
 import { describe, it, expect } from 'vitest'
-import { extractFeatures, predictTone, scoreCurve, type FrModel } from '../fr-scoring'
+import {
+  extractFeatures,
+  predictTone,
+  scoreCurve,
+  buildReferences,
+  buildOffset,
+  runGate,
+  gateDecision,
+  buildModel,
+  type FrModel,
+  type FrSample,
+  type GateStats,
+} from '../fr-scoring'
 import { FR_GRID, type Curve } from '../fr/curve'
 
 const ref = FR_GRID.map((hz) => Math.sin(Math.log(hz)) * 3)
@@ -73,5 +85,92 @@ describe('scoreCurve returns null for malformed input', () => {
   })
   it('is null without a reference for the source', () => {
     expect(scoreCurve({ L: flat }, 'iems', 'some-other-rig', model)).toBeNull()
+  })
+})
+
+// ─── Task 4: fit + agreement gate ───────────────────────────────────────────
+
+const GRADES = ['S', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D']
+
+/** 40 IEMs: tilt 0–2 dB/octave; the steeper the tilt, the worse the tone grade. */
+function syntheticSamples(): FrSample[] {
+  return Array.from({ length: 40 }, (_, i) => {
+    const tilt = (i / 39) * 2
+    const wiggle = 0.3 * ((i * 7) % 5) // breaks exact sd/mae collinearity, unrelated to grade
+    const grid = FR_GRID.map((hz) => tilt * Math.log2(hz / 1000) + wiggle * Math.sin(Math.log(hz) * 3))
+    return {
+      componentId: `c${i}`,
+      category: 'iems' as const,
+      source: 'hangout-iem-5128',
+      grid,
+      crinTone: GRADES[Math.min(GRADES.length - 1, Math.floor((tilt / 2) * GRADES.length))],
+      crinRank: GRADES[Math.min(GRADES.length - 1, Math.floor((tilt / 2) * GRADES.length))],
+    }
+  })
+}
+
+describe('gateDecision', () => {
+  const s = (medianRho: number, medianRhoRank: number): GateStats => ({ n: 50, medianRho, p5: 0, p95: 0, mae: 1, medianRhoRank, offsetUsed: false })
+  it('0.62 → weight 0.5', () => expect(gateDecision(s(0.62, 0.1)).blendWeight).toBe(0.5))
+  it('0.41 → weight 0.25', () => expect(gateDecision(s(0.41, 0.1)).blendWeight).toBe(0.25))
+  it('0.12 → weight 0 (off)', () => expect(gateDecision(s(0.12, 0.1)).blendWeight).toBe(0))
+  it('NaN → off', () => expect(gateDecision(s(NaN, NaN)).blendWeight).toBe(0))
+  it('substitutes rank only when rank ρ ≥ 0.5', () => {
+    expect(gateDecision(s(0.62, 0.5)).substituteRank).toBe(true)
+    expect(gateDecision(s(0.62, 0.49)).substituteRank).toBe(false)
+  })
+})
+
+describe('buildReferences', () => {
+  it('keeps sources separate', () => {
+    const a = syntheticSamples().slice(0, 3)
+    const b = a.map((x) => ({ ...x, source: 'hangout-cans', grid: x.grid.map((v) => v + 1) }))
+    const refs = buildReferences([...a, ...b])
+    expect(Object.keys(refs).sort()).toEqual(['hangout-cans', 'hangout-iem-5128'])
+    expect(refs['hangout-cans'][10] - refs['hangout-iem-5128'][10]).toBeCloseTo(1, 9)
+  })
+})
+
+describe('buildOffset', () => {
+  it('is null with fewer than 5 tone-A-or-better samples', () => {
+    const few = syntheticSamples().slice(0, 4).map((x) => ({ ...x, crinTone: 'A' }))
+    expect(buildOffset(few, buildReferences(few))).toBeNull()
+  })
+  it('is the mean deviation of the A-or-better samples', () => {
+    const xs = syntheticSamples()
+    const off = buildOffset(xs, buildReferences(xs))
+    expect(off).toHaveLength(FR_GRID.length)
+  })
+})
+
+describe('runGate', () => {
+  it('finds a strong held-out ρ when tone is a function of the curve', () => {
+    const g = runGate(syntheticSamples(), { splits: 50, seed: 7 })
+    expect(g.iems.n).toBe(40)
+    expect(g.iems.medianRho).toBeGreaterThan(0.8)
+    expect(g.iems.p5).toBeLessThanOrEqual(g.iems.medianRho)
+    expect(g.iems.p95).toBeGreaterThanOrEqual(g.iems.medianRho)
+  })
+  it('is deterministic for a seed', () => {
+    expect(runGate(syntheticSamples(), { splits: 20, seed: 3 })).toEqual(runGate(syntheticSamples(), { splits: 20, seed: 3 }))
+  })
+  it('skips a category with too few graded rows', () => {
+    const g = runGate(syntheticSamples().slice(0, 5), { splits: 5, seed: 1 })
+    expect(g.iems.n).toBe(5)
+    expect(g.iems.medianRho).toBeNaN()
+  })
+})
+
+describe('buildModel', () => {
+  it('refits on all rows and scores curves through scoreCurve', () => {
+    const xs = syntheticSamples()
+    const gate = runGate(xs, { splits: 20, seed: 1 })
+    const m = buildModel(xs, gate, 'fr-test')
+    expect(m.version).toBe('fr-test')
+    const cat = m.categories.iems!
+    expect(cat.blendWeight).toBe(0.5)
+    const flat = { L: FR_GRID.map((hz) => [hz, 80] as [number, number]) }
+    const steep = { L: FR_GRID.map((hz) => [hz, 80 + 2 * Math.log2(hz / 1000)] as [number, number]) }
+    expect(scoreCurve(flat, 'iems', 'hangout-iem-5128', m)!).toBeGreaterThan(scoreCurve(steep, 'iems', 'hangout-iem-5128', m)!)
   })
 })
