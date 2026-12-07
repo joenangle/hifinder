@@ -14,9 +14,15 @@ import {
 import {
   calculateExpertScore,
   calculateExpertConfidence,
+  computeHeadphoneExpertScore,
+  FR_OFF,
   sinadToScore,
+  type FrCategoryConfig,
   type ScoringComponent,
 } from "@/lib/crinacle-scoring";
+import { FR_SOURCES } from "@/lib/fr/curve";
+import type { FrModel } from "@/lib/fr-scoring";
+import frModelJson from "@/lib/fr-scoring.model.json";
 import { getCached, generateCacheKey } from "@/lib/cache-recommendations";
 
 // Route handles dynamic query params; caching is managed by getCached() in cache-recommendations.ts
@@ -33,6 +39,22 @@ import { getCached, generateCacheKey } from "@/lib/cache-recommendations";
 // (cheaper = better) and `proximity` no longer penalizes being under budget.
 // Through v3.4 both terms rewarded spending near the top of the budget, so
 // their 0.20 combined weight biased results toward max-spend.
+/** Per-category FR blend wiring from the fitted model (`npm run fr:gate -- --write`). */
+const frModel = frModelJson as unknown as FrModel;
+function frConfigFor(category: string | undefined): FrCategoryConfig {
+  if (category !== "cans" && category !== "iems") return FR_OFF;
+  const m = frModel.categories[category];
+  return { blendWeight: m?.blendWeight ?? 0, substituteRank: m?.substituteRank ?? false };
+}
+
+/** The measurement database a stored score came from, as a link for the UI. */
+function frSourceUrl(meta: unknown): string | null {
+  const source = (meta as { source?: unknown } | null)?.source;
+  return typeof source === "string" && source in FR_SOURCES
+    ? FR_SOURCES[source as keyof typeof FR_SOURCES]
+    : null;
+}
+
 export const SCORING_CONFIG = {
   weights: {
     expert: 0.55,
@@ -61,6 +83,9 @@ export const SCORING_CONFIG = {
   expertDefault: 5.0,
   /** Discount applied to headphones with no expert grades at all. */
   noExpertDataMultiplier: 0.85,
+  /** v3.6: headphones with no Crinacle grades but a measured tuning score
+   *  (spec §5c). Between "no data" (0.85) and full confidence. */
+  frOnlyMultiplier: 0.9,
   /** Discount applied to DACs/amps with no SINAD measurement. */
   noSinadMultiplier: 0.8,
   diversity: { maxPerBrand: 2 },
@@ -754,6 +779,8 @@ export function filterAndScoreComponents(
         crin_value?: number;
         driver_type?: string;
         power_output?: string;
+        fr_tone_score?: number | null;
+        fr_score_meta?: unknown;
         [key: string]: unknown;
       };
 
@@ -778,6 +805,7 @@ export function filterAndScoreComponents(
         crin_tech: component.crin_tech,
         crin_value: component.crin_value,
         asr_sinad: (component as { asr_sinad?: number }).asr_sinad,
+        fr_tone_score: component.fr_tone_score ?? null,
       };
       const rawExpertScore = calculateExpertScore(scoringData);
 
@@ -790,18 +818,20 @@ export function filterAndScoreComponents(
       let hasThinExpertData = false;
 
       let expertScore: number;
-      if (isHeadphone && confidence > 0) {
-        // Apply confidence penalty for headphones/IEMs with partial Crinacle data
-        expertScore = rawExpertScore * confidence;
-        if (confidence < 0.75) hasThinExpertData = true;
-      } else if (isHeadphone) {
-        // Headphone with zero Crinacle data: down-weight the neutral default so
-        // items with even partial grades sort above it at the same price.
-        // Kept mild (0.85) — this is the ~20% of the catalogue with no expert
-        // coverage, and at a 55% weight a harsher discount made them
-        // unrecommendable regardless of how well they fit the user's request.
-        expertScore = rawExpertScore * SCORING_CONFIG.noExpertDataMultiplier;
-        hasThinExpertData = true;
+      let frOnly = false;
+      if (isHeadphone) {
+        // v3.6: Crinacle grades × confidence, with the tone slot blended with the
+        // measured tuning score where the category's gate passed. No grades at
+        // all: the measured score stands in (×0.9), else the neutral default
+        // ×0.85 — kept mild because at a 55% weight a harsher discount made
+        // ungraded items unrecommendable regardless of fit.
+        const r = computeHeadphoneExpertScore(scoringData, frConfigFor(component.category), {
+          noExpertData: SCORING_CONFIG.noExpertDataMultiplier,
+          frOnly: SCORING_CONFIG.frOnlyMultiplier,
+        });
+        expertScore = r.expertScore;
+        hasThinExpertData = r.hasThinExpertData;
+        frOnly = r.frOnly;
       } else if (isElectronics && scoringData.asr_sinad != null) {
         // For electronics with SINAD data: use SINAD as quality signal
         // SINAD is the primary objective measurement for DACs/amps
@@ -844,6 +874,9 @@ export function filterAndScoreComponents(
         expertScore, // Add comprehensive expert score (0-10)
         hasThinExpertData, // Flag so UI can surface a "Limited data" chip
         expertConfidence: confidence, // 0-1, for downstream display
+        frOnly, // scored from the measured curve alone (no Crinacle grades)
+        frToneScore: isHeadphone ? component.fr_tone_score ?? null : null,
+        frSourceUrl: isHeadphone ? frSourceUrl(component.fr_score_meta) : null,
         // Add amplification assessment for headphones
         ...(component.category === "cans" || component.category === "iems"
           ? {
@@ -855,7 +888,14 @@ export function filterAndScoreComponents(
               ),
             }
           : {}),
-      } as RecommendationComponent & { expertScore: number; hasThinExpertData: boolean; expertConfidence: number };
+      } as RecommendationComponent & {
+        expertScore: number;
+        hasThinExpertData: boolean;
+        expertConfidence: number;
+        frOnly: boolean;
+        frToneScore: number | null;
+        frSourceUrl: string | null;
+      };
     })
     .filter((c, index, arr) => {
       // Remove duplicates
@@ -1278,7 +1318,8 @@ export async function GET(request: NextRequest) {
           power_output,
           crin_rank, crin_tone, crin_tech, crin_value, crin_comments, crin_signature,
           driver_type, fit,
-          expert_grade_numeric, asr_sinad
+          expert_grade_numeric, asr_sinad,
+          fr_tone_score, fr_score_meta
         `)
         .in("category", requestedCategories)
         .order("price_used_min")

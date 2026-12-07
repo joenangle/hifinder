@@ -85,10 +85,14 @@ export type { ScoringComponent } from '@/types/audio'
 /** Midpoint of Crinacle's 0–3 value scale; the equivalent of a C grade. */
 const NEUTRAL_VALUE_RATING = 1.5;
 
-export function calculateExpertScore(component: ScoringComponent): number {
-  // Convert letter grades to 0-10 numeric scores
-  const rankScore = gradeToNumeric(component.crin_rank);
-  const toneScore = gradeToNumeric(component.crin_tone);
+export function calculateExpertScore(
+  component: ScoringComponent,
+  overrides?: { tone?: number; rank?: number },
+): number {
+  // Convert letter grades to 0-10 numeric scores. Overrides (v3.6) replace a
+  // slot with an already-numeric value, e.g. the blended measured tone.
+  const rankScore = overrides?.rank ?? gradeToNumeric(component.crin_rank);
+  const toneScore = overrides?.tone ?? gradeToNumeric(component.crin_tone);
   const techScore = gradeToNumeric(component.crin_tech);
 
   // Scale value rating (0-3) to 0-10 range
@@ -160,4 +164,61 @@ export function calculateExpertConfidence(component: ScoringComponent): number {
   };
 
   return confidenceMap[fieldsPresent] ?? 0;
+}
+
+// ─── Measured tuning blend (v3.6) ───────────────────────────────────────────
+// Spec: docs/superpowers/specs/2026-12-04-fr-tone-blend-design.md §5.
+
+/** Per-category FR wiring, from src/lib/fr-scoring.model.json (written by `npm run fr:gate`). */
+export interface FrCategoryConfig {
+  /** Share of the tone slot taken by the measured score; 0 = off (exact v3.5 behavior). */
+  blendWeight: number;
+  /** FR-only products also use the FR score in the rank slot (gate: ρ vs rank ≥ 0.5). */
+  substituteRank: boolean;
+}
+
+export const FR_OFF: FrCategoryConfig = { blendWeight: 0, substituteRank: false };
+
+/**
+ * The tone slot's 0–10 value from Crinacle's tone grade and the measured score.
+ * The tone slot is 30% of the expert score, so this is where the blend lands.
+ */
+export function blendTone(
+  crinTone: string | null | undefined,
+  frTone: number | null | undefined,
+  weight: number,
+): number {
+  // No measurement, or blend off: exactly the Crinacle-only value (v3.5).
+  if (frTone == null || weight === 0) return gradeToNumeric(crinTone);
+  // No tone grade: the measurement alone, not diluted by gradeToNumeric's neutral 5.0.
+  if (!crinTone) return frTone;
+  return weight * frTone + (1 - weight) * gradeToNumeric(crinTone);
+}
+
+/**
+ * Expert score for a headphone/IEM. With `FR_OFF` it is exactly the v3.5 route
+ * math. Confidence keeps counting Crinacle fields only (spec §5b); FR-only
+ * products take their own branch with no confidence factor (§5c).
+ */
+export function computeHeadphoneExpertScore(
+  c: ScoringComponent,
+  cfg: FrCategoryConfig,
+  m: { noExpertData: number; frOnly: number },
+): { expertScore: number; hasThinExpertData: boolean; frOnly: boolean } {
+  const confidence = calculateExpertConfidence(c);
+  const fr = cfg.blendWeight > 0 && c.fr_tone_score != null ? c.fr_tone_score : null;
+
+  if (confidence > 0) {
+    const tone = fr === null ? undefined : blendTone(c.crin_tone, fr, cfg.blendWeight);
+    return {
+      expertScore: calculateExpertScore(c, { tone }) * confidence,
+      hasThinExpertData: confidence < 0.75,
+      frOnly: false,
+    };
+  }
+  if (fr !== null) {
+    const substituted = calculateExpertScore(c, { tone: fr, rank: cfg.substituteRank ? fr : undefined });
+    return { expertScore: substituted * m.frOnly, hasThinExpertData: true, frOnly: true };
+  }
+  return { expertScore: calculateExpertScore(c) * m.noExpertData, hasThinExpertData: true, frOnly: false };
 }

@@ -3,6 +3,9 @@ import {
   gradeToNumeric,
   calculateExpertScore,
   calculateExpertConfidence,
+  blendTone,
+  computeHeadphoneExpertScore,
+  FR_OFF,
   type ScoringComponent,
 } from '../crinacle-scoring'
 
@@ -238,4 +241,77 @@ describe('calculateExpertConfidence', () => {
       })
     ).toBe(0.9)
   })
+})
+
+// ─── FR tone blend (v3.6) ───────────────────────────────────────────────────
+
+describe('computeHeadphoneExpertScore', () => {
+  const m = { noExpertData: 0.85, frOnly: 0.9 }
+  /** Today's route math for headphones, before v3.6. */
+  const legacy = (c: ScoringComponent) => {
+    const conf = calculateExpertConfidence(c)
+    return conf > 0 ? calculateExpertScore(c) * conf : calculateExpertScore(c) * 0.85
+  }
+
+  describe('legacy parity (FR_OFF ranks exactly as v3.5)', () => {
+    const cases: [string, ScoringComponent][] = [
+      ['Susvara S/S/S/1', { crin_rank: 'S', crin_tone: 'S', crin_tech: 'S', crin_value: 1 }],
+      ['two fields', { crin_rank: 'B', crin_tone: 'A' }],
+      ['no data', {}],
+      ['no data but an FR score', { fr_tone_score: 8 }],
+      ['full grades plus an FR score', { crin_rank: 'A', crin_tone: 'A', crin_tech: 'B', crin_value: 2, fr_tone_score: 3 }],
+    ]
+    it.each(cases)('%s', (_label, c) => {
+      const r = computeHeadphoneExpertScore(c, FR_OFF, m)
+      expect(r.expertScore).toBe(legacy(c))
+      expect(r.frOnly).toBe(false)
+    })
+    it('no data scores 5 × 0.85 = 4.25', () => {
+      expect(computeHeadphoneExpertScore({}, FR_OFF, m).expertScore).toBeCloseTo(4.25, 10)
+    })
+    it('ignores fr on electronics: a SINAD-only row matches the legacy expression', () => {
+      const c: ScoringComponent = { asr_sinad: 110, fr_tone_score: 9 }
+      expect(computeHeadphoneExpertScore(c, FR_OFF, m).expertScore).toBe(legacy(c))
+    })
+  })
+
+  describe('FR-only products', () => {
+    it('substituting rank: FR 8 → 6.8 × 0.9 = 6.12', () => {
+      const r = computeHeadphoneExpertScore({ fr_tone_score: 8 }, { blendWeight: 0.5, substituteRank: true }, m)
+      expect(r.expertScore).toBeCloseTo(6.12, 10)
+      expect(r.frOnly).toBe(true)
+      expect(r.hasThinExpertData).toBe(true)
+    })
+    it('neutral rank: FR 8 → 5.9 × 0.9 = 5.31', () => {
+      const r = computeHeadphoneExpertScore({ fr_tone_score: 8 }, { blendWeight: 0.5, substituteRank: false }, m)
+      expect(r.expertScore).toBeCloseTo(5.31, 10)
+      expect(r.frOnly).toBe(true)
+    })
+    it('any FR ≥ 5 ranks above no data', () => {
+      const r = computeHeadphoneExpertScore({ fr_tone_score: 5 }, { blendWeight: 0.25, substituteRank: false }, m)
+      expect(r.expertScore).toBeGreaterThan(4.25)
+    })
+  })
+
+  it('both present: tone slot takes the blend, confidence unchanged', () => {
+    const c: ScoringComponent = { crin_rank: 'A', crin_tone: 'A', crin_tech: 'A', crin_value: 2, fr_tone_score: 6 }
+    const r = computeHeadphoneExpertScore(c, { blendWeight: 0.5, substituteRank: true }, m)
+    expect(r.expertScore).toBeCloseTo(calculateExpertScore(c, { tone: 7.0 }) * 1.0, 10)
+    expect(r.frOnly).toBe(false)
+  })
+})
+
+describe('calculateExpertScore overrides', () => {
+  it('replaces the tone and rank slots', () => {
+    const c: ScoringComponent = { crin_rank: 'C', crin_tone: 'C', crin_tech: 'C', crin_value: 1.5 }
+    expect(calculateExpertScore(c, { tone: 8, rank: 8 })).toBeCloseTo(8 * 0.3 + 8 * 0.3 + 5 * 0.2 + 5 * 0.2, 10)
+  })
+})
+
+describe('blendTone', () => {
+  it('both present at weight 0.5 → midpoint', () => expect(blendTone('A', 6, 0.5)).toBeCloseTo(7.0, 10))
+  it('no FR → Crinacle only', () => expect(blendTone('A', null, 0.5)).toBe(8.0))
+  it('no Crinacle → FR only', () => expect(blendTone(null, 6, 0.5)).toBe(6.0))
+  it('neither → neutral C (5.0)', () => expect(blendTone(null, null, 0.5)).toBe(5.0))
+  it('weight 0 → Crinacle only', () => expect(blendTone('A', 6, 0)).toBe(8.0))
 })

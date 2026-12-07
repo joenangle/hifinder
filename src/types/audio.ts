@@ -32,4 +32,6 @@ export interface ScoringComponent {
   crin_tech?: string | null;
   crin_value?: number | null;
   asr_sinad?: number | null;
+  /** Measured tuning score, 0–10 (v3.6, `components.fr_tone_score`). Headphones/IEMs only. */
+  fr_tone_score?: number | null;
 }
