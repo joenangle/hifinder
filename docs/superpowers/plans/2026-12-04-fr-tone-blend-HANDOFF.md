@@ -2,7 +2,40 @@
 
 Written 2026-12-04 at the end of the design session. Branch: **`claude/fr-tone-blend`** (off `main` at `afb4150`).
 
-## Start here (new session)
+## Resume here (status 2026-12-07)
+
+**Done and pushed** (through `8acdcef`): Plan A Tasks 1–6, Plan B B1. **Next: Plan B B2, Joe's hand-off.**
+
+| Done | Commit | Result |
+|---|---|---|
+| A1 storage | 179bcea | `fr_measurements` table + `components.fr_tone_score` / `fr_score_meta` (migration applied) |
+| A2 import | 1e85372 | **187** exact matches imported (113 cans / 74 IEMs), not 216. 65 near-misses → `data/fr-matcher/import-review.json` (B3/B4 test material) |
+| B1 snapshot | 3d39c2d | Tool catalog 2026-12-06: IEM 489 entries (was 452 in March, still growing), cans 292 (static) |
+| A3–A4 score + gate | 931ef07, 270b59e | Fitted 4-parameter model, 200-split gate |
+| Bass-level fix | a7352c9 | Joe asked to fix closed-back/wireless under-scoring. Spec §3.3 amended. Chosen after seeing data, so gate numbers are mildly optimistic: **disclose in the PR** |
+| A5 recompute | 2c52ee6 | Model **fr-2**: cans ρ 0.534 → weight 0.5; IEMs ρ 0.427 → weight 0.25; no rank substitution. Joe approved the lists; 187 scores written to the DB |
+| A6 blend | 8acdcef | Route v3.6 wired. Weights at 0 → rankings byte-identical to before (`_rank-snapshot`, 10 scenarios × top 20). Weights on → one top-5 swap (cans-300-neutral: +HD 620S, −BLON B20), two reorders |
+
+**Next steps, in order:**
+
+1. **B2 (Joe):** in `scripts/fr-matcher/fr-matcher.agent.md`, replace the `TODO(human)` under "## What counts as the same product" with 4–8 plain-English rules. The draft and its contracts are committed; only the rules are missing. Re-issue the Learn by Doing request with the real near-misses from `import-review.json` (Aria vs Aria 2/SE, DT880 Pro vs `(32Ω)`, HE6 vs `(Velour)`, Auteur vs `(perflamb)`, Thror vs Bog Oak, SR-404 vs Limited, MEST vs Mini MEST). Then install the copy to `.claude/agents/fr-matcher.md` and commit `feat(fr-matcher): agent definition`.
+2. B3 (Joe grades 5 hand runs). **Also check empirically that the agent has only `Glob`** (see ruling below).
+3. B4 (Joe: flag vs reject, test-set pass mark). The test set uses the 187 accepted matches, not the plan's "252".
+4. A7 (Joe: gold labels, ≥ 5 per headphone/IEM scenario). **Important:** `eval:reco` has no gold labels yet, so it grades on a Crinacle-derived proxy that `scripts/eval/fixtures.ts` itself calls circular for expert-score changes. That's why blend-on reads nDCG@5 −0.006 / P@5 −0.02. The merge bar (gold nDCG@5 drop ≤ 0.02) only means something once the gold labels exist.
+5. A8 (CLAUDE.md v3.6, UI: `frOnly`, `frToneScore`, `frSourceUrl` are already in the route output), then B5 (Joe: per-run budget), then B6 (Joe: "When to alert me").
+6. Final whole-branch review, then superpowers:finishing-a-development-branch.
+
+**Rulings made during execution** (full list in the git-ignored ledgers `.superpowers/sdd/2026-12-04-*/progress.md`; trust those + `git log`):
+
+- **B2, security:** the plan said an empty `tools:` makes a tool-less agent. Claude Code docs say an omitted `tools` field **inherits every tool**, and there's no documented zero-tool option. The draft uses `tools: Glob` (lists file names only) plus "do not call any". Verify in B3.
+- A2: exact-name matches only, including a file-stem match whose display name carries a config label (S2, pads, switch setting). Never guessed.
+- A4: references use all curves in a category (labels unused). NaN ρ counts as 0; < 12 graded rows → not gated.
+- A5: tilt measured over 200 Hz–10 kHz after the bass fix. Cans weight follows the gate mechanically (0.5), with A7's gold-label bar as the backstop (halve the weight if gold nDCG@5 drops > 0.02).
+- A6: `frSourceUrl` is derived from `fr_score_meta.source` via `FR_SOURCES` (no extra join), so future agent rows from a new source show no link. `npm run eval:reco -- --json > f` captures npm's banner; use `npx tsx scripts/eval-recommendations.ts --json > f`.
+
+**Known issues, out of scope (pre-existing, tell Joe; not fixed):** `components.fr_data` graphs may show wrong-product curves (225 rows). `components.fit` / `driver_type` hold shifted `crin_comments` text on about 40 cans.
+
+## Start here (original, 2026-12-04)
 
 1. `git checkout claude/fr-tone-blend`
 2. Read, in order:
@@ -57,5 +90,6 @@ Written 2026-12-04 at the end of the design session. Branch: **`claude/fr-tone-b
 
 ## Housekeeping
 
-- `package-lock.json` showed as modified at the end of the design session, not made by Claude. Check `git diff package-lock.json` and ask Joe before committing or discarding it.
-- Nothing has been pushed. Pushing `claude/*` branches is pre-approved by CLAUDE.md.
+- ~~`package-lock.json` drift~~: discarded with Joe's OK, 2026-12-06.
+- The branch is pushed through `8acdcef` plus this handoff update. Pushing `claude/*` branches is pre-approved by CLAUDE.md.
+- Playwright needs its Chromium shell: `npx playwright install --only-shell chromium` (done once on this machine).
