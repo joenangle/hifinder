@@ -13,5 +13,3 @@
 @layer components {
   @import "../styles/design-system-components.css";
 }
-
-@import "../styles/color-overrides.css";
